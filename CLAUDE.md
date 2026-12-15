@@ -174,6 +174,16 @@ inside the mobile block, prefix the selector with its element type — `div#food
 `article#map-main-article`, `div.tip-div`. Immediately following rules for that same element
 may omit the type (`#foodCard p`, `.tip-div p b`).
 
+**Ids for unique elements, classes for repeated ones.** An element that can only appear once
+on the page gets an `id`, never a class — a screen title, a panel, a counter, a single table
+cell the JS fills in. A class is only for elements that can appear more than once (a list
+item, an item button, a title repeated in two panels), for shared components from `main.css`,
+and for state or variant classes that JS adds and removes (`showing`, `selected-…`,
+`…-click-animation`). This applies to HTML written in the page and to HTML built in JS alike;
+the JS reaches a unique element with `getElementById`. An id selector outweighs a class, so
+when a state class has to override a rule written on an id, scope it to that id
+(`#trade-counter-div.positive-trade-counter h2`).
+
 One CSS file serves both the PT and the EN version of a page, and Portuguese strings usually
 run longer than their English ones. When a rule should apply to one language only, scope it
 with the root `lang` attribute — `html[lang='pt-br'] …` / `html[lang='en'] …` — instead of
@@ -207,6 +217,10 @@ dropping it quietly and meeting it again later as a bug.
   `text-align: center` on the parent to center-and-wrap a row; `font-size: 0` on the parent
   to kill inline whitespace gaps; `white-space: nowrap` to keep two blocks side by side
   (reset to `normal` on the children).
+  `font-size: 0` is only for gaps that come from whitespace between the inline-blocks in
+  hand-written HTML (the line breaks and indentation between tags). Elements built in JS with
+  `createElement` + `appendChild` have no whitespace text nodes between them, so there is no
+  gap to kill: leave `font-size: 0` off their parent.
 - **Icon beside text inside a `<button>`** → `position: absolute` on the icon plus a matching
   `padding-left` on the button. **Never `float`** — a float inside a button is ignored by
   shrink-to-fit width, so the button comes out too narrow and the label overflows the plaque.
@@ -525,6 +539,25 @@ why a `setTimeout` exists). No narration.
 
   The only exceptions are `document` and `document.documentElement`, which are already named
   and may be used inline.
+- **A call that takes a callback among several arguments puts each argument on its own
+  line**, one level deeper than the call, with the closing `)` back on the call's
+  indentation:
+
+  ```js
+  infectedButton.addEventListener(
+      'click',
+      function () {
+          animateElementClick(infectedButton, 'app-button-click-animation');
+      }
+  );
+
+  setTimeout(
+      function () {
+          tradeAppSection.removeChild(npcTypeSelectionScreenDiv);
+      },
+      500
+  );
+  ```
 - **Avoid globals.** Wrap page scope in `(function () { … })()`. Functions invoked from inline
   `onclick` handlers, and enums those handlers reference, genuinely cannot be scoped — leave
   those global, as `assets/pages/index/index.js` does.
