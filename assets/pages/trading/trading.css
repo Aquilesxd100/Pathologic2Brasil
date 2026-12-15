@@ -870,6 +870,11 @@
         box-shadow: 0 0 10px 5px #000000;
     }
 
+    #npc-trade-back-button:hover, #npc-trade-reset-button:hover {
+        filter: none;
+        -webkit-filter: none;
+    }
+
     div#may-have-panel-div, div#wants-panel-div {
         float: none;
         width: 100%;
