@@ -4,13 +4,14 @@ Bilingual (PT-BR / EN) static site about the game Pathologic 2. Plain HTML/CSS/J
 step, no framework. Every page exists twice: the PT version at the repo root and the EN
 version under `en/`, both served by the same CSS and JS files.
 
-## ⚠️ Project status: mid-refactor
+## Project status: refactor complete
 
-This project is in the middle of a large refactoring effort. Most pages in the repo
-still use the **old** structure/style and have not been migrated yet. Do not use them
-as a reference for how new or refactored code should look.
+The large refactoring effort is finished: every page in the repo, PT and EN, now uses the
+current structure and style, and all of them can serve as a reference for new code. The
+old-style pages and their `_js/` scripts are gone from this branch (they live on only on
+`master`).
 
-**Pages that reflect the current, correct structure and style:**
+**Pages and their files:**
 
 - `index.html` / `en/index.html` — `assets/pages/index/index.css`, `assets/pages/index/index.js`
 - `resultados.html` / `en/results.html` and `tudo.html` / `en/all.html` — `assets/shared/css/guide-card-listing.css`, `assets/shared/js/guide-card-listing.js`
@@ -23,7 +24,9 @@ as a reference for how new or refactored code should look.
 - `combate.html` / `en/combat.html` — `assets/pages/combat/combat.css`, no page JS *(the
   reference for `ol.step-list` with videos and for section headers without a day box)*
 - `receitas.html` / `en/recipes.html` — `assets/pages/recipes/recipes.css`,
-  `assets/pages/recipes/recipes.js` *(most recent)*
+  `assets/pages/recipes/recipes.js`
+- `trocas.html` / `en/trading.html` — `assets/pages/trading/trading.css`,
+  `assets/pages/trading/trading.js` *(the trade app; most recent)*
 
 All of them use the shared `assets/shared/css/main.css`, `assets/shared/js/globalVariables.js`,
 `assets/shared/js/utils.js` and the template component in `assets/shared/P2B-Template/`.
@@ -37,11 +40,12 @@ Commit `32185b6` (`git show 32185b6`, the index refactor) is the **primary** tem
 file organization, section ordering, banner comment style and naming. If a reference page
 disagrees with that commit, the commit wins.
 
-Do **not** copy patterns from the not-yet-refactored pages (`trocas.html`, etc.) or their
-CSS/JS — they are the old style and are pending migration.
+Do **not** copy patterns from the old-style code still on `master` (old pages, `_js/`,
+`_css/estrutura.css`) — it predates the refactor.
 
-`.claude/commands/refactor-page.md` holds the full step-by-step procedure for migrating a
-page; this file holds the conventions that apply to all work in the repo.
+`.claude/commands/refactor-page.md` holds the step-by-step procedure that was used to
+migrate each page — still useful for a new page; this file holds the conventions that
+apply to all work in the repo.
 
 ---
 
@@ -405,7 +409,7 @@ beyond page-specific layout.
 
 - **NPC trade table — `table.npc-trade-table`.** Replaces the old nested
   `div.troca-resumida > table.tabela-primaria > … table.tabela-secundaria` NPC tables
-  (`comida.html`, `trocas.html`; already migrated in `podinzins.html`). One table per NPC.
+  (now migrated in `podinzins.html` and `comida.html`). One table per NPC.
   Rules:
   - `thead` holds one row of three `th scope='col'`: the character title, the "interest in"
     title with `colspan='6'` and the "may have" title with `colspan='3'`.
@@ -590,20 +594,16 @@ the item images of the trade app (`trocas.html` / `en/trading.html`). Pages and 
 app all read them from there; no page keeps item images in its own
 `assets/pages/<page>/img/` folder, except for required items (below).
 
-- **Moved as pages get refactored.** There is no bulk migration: when a page is refactored,
-  every item image it uses moves into `items/` (with `git mv`, kebab-case name, Portuguese
-  name kept: `sucata_metalica.jpg` → `sucata-metalica.jpg`), even when other pages also use
-  it. The old sources are `_imagens/_icones/`, `_imagens/_icones/itens_catalogados/` and,
-  for the trade app, `_imagens/app_trocas/itens/`.
+- **Naming.** Every item image was moved into `items/` during the refactor (with `git mv`,
+  kebab-case name, Portuguese name kept: `sucata_metalica.jpg` → `sucata-metalica.jpg`). A
+  new item image follows the same naming.
 - **One file per item.** If the item is already in `items/`, point at that file instead of
-  moving a second copy. If two old copies of the same item differ (size, crop, artwork),
+  adding a second copy. If two versions of the same item differ (size, crop, artwork),
   ask which one to keep.
-- **Update every reference** to a moved image in the same step — in every page, refactored
-  or not, PT and EN, and in CSS and JS. That includes path-only edits to the reference
-  pages, which are otherwise read-only. A script that builds item paths from a folder prefix
-  (`_js/trocas.js`) cannot point at two folders: leave the images that
-  script needs where they are, list them in the report, and move them when that page is
-  refactored.
+- **Update every reference** to a moved or renamed image in the same step — in every page,
+  PT and EN, and in CSS and JS. That includes path-only edits to the reference pages, which
+  are otherwise read-only. The trade app builds item paths from the `items/` prefix in
+  `assets/pages/trading/trading.js`.
 - NPC portraits and map markers are not items. Portraits go in the page's `img/portraits/`,
   or in `assets/shared/img/portraits/` when more than one page uses the portrait. The
   page's `img/icons/` holds real icons only, like the map marker icons in `mapa.html`'s
