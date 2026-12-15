@@ -119,14 +119,6 @@
     }
 }
 
-/* |-------------------------| 📃 Text With Image 📃 |-------------------------------|📱|  */
-
-@media screen and (max-width: 800px) {
-    div.text-with-image-wrapper img {
-        width: 1460rem;
-    }
-}
-
 /* |-------------------------| 🎬 Text With Video 🎬 |-------------------------------|📱|  */
 
 @media screen and (max-width: 800px) {
