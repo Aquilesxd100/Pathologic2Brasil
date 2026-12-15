@@ -1,40 +1,41 @@
 # Pathologic2Brasil
-Esse é o meu site informativo sobre o jogo Pathologic 2.
-This is my informative website about Pathologic 2.
 
---------------------------------------------------------------------------------------------------------------------------------------------------------------
-I was refactoring by hand the main page, should check the responsiveness on all devices
+An informative website about the game Pathologic 2, built with plain HTML, CSS and JavaScript,
+with no framework and no build step. Created around April 2022; the last refactor ended at
+the end of 2026.
 
-Parei refatorando a página PT-BR de mapa.html
-estava arrecem decidindo qual será a estrutura HTML semántica para depois arrumar o resto
+## Objectives
 
-Trello filled with cards for the refactor effort
-https://trello.com/b/TsS7yYIh/p2b-2026-refactor
---------------------------------------------------------------------------------------------------------------------------------------------------------------
+1. **Learn web development.** Build a cool-looking website about one of my favorite games as
+   my first big project in the web development profession, to really learn HTML, CSS and JS.
+2. **Run on my old TV.** The site is responsive and has to work on my old
+   TV, which runs a Tizen browser. That is why it avoids many modern features (see the rules
+   below).
 
-------------------- Reminders -------------------
-Old browsers doesn't support some newer features, some of them even prevent the script from loading at all.
-Some that I found are:
-JS
-- let variables
-- `` string templates
-- class
+Along the way, I made the pages easier to maintain with a replica of a web component
+(`assets/shared/P2B-Template/`), since my TV does not support real web components, and
+added an English version of every page (under `en/`) to practice my English.
+
+## Old browser rules
+
+Old browsers don't support some newer features, and some of them even prevent the script
+from loading at all. These are the ones I found:
+
+**JS**
+- `let` variables
+- `` ` ` `` template strings
+- `class`
 - arrow functions
-- replaceAll
-- contains
-- async/await
-- fetch
-- [""] as object property name
-- conversion falsy value to bool with "!!"
-- null/undefined treatment "a?.a"
-- find array method
+- `replaceAll`
+- `contains`
+- `async` / `await`
+- `fetch`
+- `[""]` as an object property name
+- converting a falsy value to a boolean with `!!`
+- null/undefined handling with `a?.a`
+- the `find` array method
 
-CSS
-- display: flex
-- filter
-- :has() pseudo
-
-
-
-Parei alterando links de imagens no index EN de Template -------------------------------------------------------------------------------
-
+**CSS**
+- `display: flex`
+- `filter`
+- the `:has()` pseudo-class
