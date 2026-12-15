@@ -191,7 +191,7 @@
 		height: 190rem;	
 		top: -55rem;
 		left: 0;
-		background-image: url('{BASE-PATH}/images/barra_espinhos.png');
+		background-image: url('{BASE-PATH}/images/thorns-bar.png');
 		background-size: 100% 100%;
 		pointer-events: none;	
 		z-index: 1;	
@@ -213,19 +213,19 @@
 	button#home-desktop {
 		width: 22%;
 		margin-left: -3rem;
-		background-image: url('{BASE-PATH}/images/barra_1.png');
+		background-image: url('{BASE-PATH}/images/bar-1.png');
 	}	
 
 	button#trading-desktop {
 		width: 25%;
 		margin-left: -1rem;	
-		background-image: url('{BASE-PATH}/images/barra_2.png');
+		background-image: url('{BASE-PATH}/images/bar-2.png');
 	}		
 
 	button#videos-desktop {
 		width: 25%;	
 		margin-left: -3rem;	
-		background-image: url('{BASE-PATH}/images/barra_3.png');
+		background-image: url('{BASE-PATH}/images/bar-3.png');
 	}	
 
 	.navigation-button-desktop-click-animation {
@@ -243,7 +243,7 @@
 		position: relative;
 		width: calc((100% + 3rem + 1rem + 3rem) - (22% + 25% + 25%));
 		margin-left: -2rem;		
-		background-image: url('{BASE-PATH}/images/barra_4.png');
+		background-image: url('{BASE-PATH}/images/bar-4.png');
 	}	
 
 	div#more-dropdown-menu-desktop {
@@ -276,20 +276,20 @@
 
 	button#combat-desktop {
 		z-index: 1;
-		background-image: url('{BASE-PATH}/images/sub_barra_1.png');
+		background-image: url('{BASE-PATH}/images/sub-bar-1.png');
 	}
 	button#food-desktop {
 		z-index: 2;
-		background-image: url('{BASE-PATH}/images/sub_barra_2.png');
+		background-image: url('{BASE-PATH}/images/sub-bar-2.png');
 	}	
 	button#map-desktop {
 		z-index: 3;
-		background-image: url('{BASE-PATH}/images/sub_barra_3.png');
+		background-image: url('{BASE-PATH}/images/sub-bar-3.png');
 	}		
 	button#show-everything-desktop {
 		z-index: 2;
 		margin-top: -8rem;
-		background-image: url('{BASE-PATH}/images/sub_barra_4.png');
+		background-image: url('{BASE-PATH}/images/sub-bar-4.png');
 	}		
 
 /* ========================================================================================================
@@ -303,7 +303,7 @@
 		background-attachment: fixed;
 		background-size: 2000rem 1000rem;	
 		background-repeat: no-repeat;		
-		background-image: url('{BASE-PATH}/images/fundo.jpg');
+		background-image: url('{BASE-PATH}/images/background.jpg');
 		background-color: #000000;
 	}
 
@@ -455,7 +455,7 @@
 		height: 340rem;		
 		margin-top: -15rem;
 		padding: 65rem 70rem 0 70rem;
-		background-image: url('{BASE-PATH}/images/barra_mobile.png');
+		background-image: url('{BASE-PATH}/images/bar-mobile.png');
 	}
 
 	header.top-bar-mobile-fixed #top-bar-mobile {
@@ -504,11 +504,11 @@
 	}
 
 	.switch-to-english-language {
-		background-image: url('{BASE-PATH}/images/botao-linguagem-ingles-mobile.jpg');		
+		background-image: url('{BASE-PATH}/images/english-language-button-mobile.jpg');		
 	}
 
 	.switch-to-portuguese-language {
-		background-image: url('{BASE-PATH}/images/botao-linguagem-portugues-mobile.jpg');		
+		background-image: url('{BASE-PATH}/images/portuguese-language-button-mobile.jpg');		
 	}	
 
 	.language-switcher-mobile-click-animation {
@@ -629,7 +629,7 @@
 		width: 1000rem;
 		height: 100%;	
 		z-index: 1;
-		background-image: url('{BASE-PATH}/images/menu_lateral_fundo.jpg');
+		background-image: url('{BASE-PATH}/images/side-menu-background.jpg');
 		background-size: 665px 490px;
 	}
 
@@ -643,7 +643,7 @@
 		width: 420rem;
 		height: 100vh;	
 		right: -210rem;
-		background-image: url('{BASE-PATH}/images/menu_lateral_borda.png');
+		background-image: url('{BASE-PATH}/images/side-menu-border.png');
 		background-size: 100% 100%;
 		pointer-events: none;	
 		z-index: 5;
@@ -653,7 +653,7 @@
 		position: relative;
 		width: 100%;
 		height: 320rem;
-		background-image: url('{BASE-PATH}/images/menu_lateral_titulo_fundo.jpg');
+		background-image: url('{BASE-PATH}/images/side-menu-title-background.jpg');
 	}
 
 	#menu-mobile-title-wrapper::after {
@@ -662,7 +662,7 @@
 		width: 100%;
 		height: 280rem;	
 		bottom: -155rem;
-		background-image: url('{BASE-PATH}/images/menu_lateral_divisao.png');
+		background-image: url('{BASE-PATH}/images/side-menu-divider.png');
 		background-size: 100% 100%;
 		pointer-events: none;
 		z-index: 5;
@@ -691,19 +691,19 @@
 
 	button#home-mobile {
 		z-index: 4;
-		background-image: url('{BASE-PATH}/images/menu_lateral_botao1.png');
+		background-image: url('{BASE-PATH}/images/side-menu-button-1.png');
 	}	
 
 	button#trading-mobile {
 		z-index: 3;
 		top: -25rem;
-		background-image: url('{BASE-PATH}/images/menu_lateral_botao2.png');
+		background-image: url('{BASE-PATH}/images/side-menu-button-2.png');
 	}		
 
 	button#videos-mobile {
 		z-index: 2;		
 		top: -45rem;
-		background-image: url('{BASE-PATH}/images/menu_lateral_botao3.png');
+		background-image: url('{BASE-PATH}/images/side-menu-button-3.png');
 		background-color: #000000;
 	}	
 
@@ -712,7 +712,7 @@
 		top: -65rem;		
 		line-height: 280rem;
 		z-index: 2;		
-		background-image: url('{BASE-PATH}/images/menu_lateral_botao4.png');
+		background-image: url('{BASE-PATH}/images/side-menu-button-4.png');
 		transition: filter 0.22s;
 	}	
 
@@ -765,20 +765,20 @@
 	}	
 
 	button#combat-mobile {
-		background-image: url('{BASE-PATH}/images/sub_barra_1.png');
+		background-image: url('{BASE-PATH}/images/sub-bar-1.png');
 	}
 	button#food-mobile {
 		top: -15rem;
-		background-image: url('{BASE-PATH}/images/sub_barra_2.png');
+		background-image: url('{BASE-PATH}/images/sub-bar-2.png');
 	}	
 	button#map-mobile {
 		top: -35rem;
 		z-index: 1;
-		background-image: url('{BASE-PATH}/images/sub_barra_3.png');
+		background-image: url('{BASE-PATH}/images/sub-bar-3.png');
 	}		
 	button#show-everything-mobile {
 		top: -60rem;
-		background-image: url('{BASE-PATH}/images/sub_barra_4.png');
+		background-image: url('{BASE-PATH}/images/sub-bar-4.png');
 	}		
 
 	.navigation-button-mobile-click-animation {
@@ -820,7 +820,7 @@
 @media screen and (max-width: 800px) {
    body {
 		background-size: 2000rem 1900rem;		
-		background-image: url('{BASE-PATH}/images/fundo_mobile.jpg');
+		background-image: url('{BASE-PATH}/images/background-mobile.jpg');
 	}   
 }
 

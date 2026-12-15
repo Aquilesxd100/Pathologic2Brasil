@@ -6,7 +6,7 @@
     section#trade-app-section {
         height: 900rem;
         background-color: #000000;
-        background-image: url('img/fundo_aplicativo.jpg');
+        background-image: url('img/app-background.jpg');
         background-size: 100% 100%;
     }
 
@@ -88,7 +88,7 @@
         padding: 15rem 0;
         border: 12rem solid #000000;
         border-radius: 11rem;
-        background-image: url('img/fundo_menu_app.jpg');
+        background-image: url('img/app-menu-background.jpg');
         background-size: contain;
         background-repeat: repeat-x;
     }
@@ -153,15 +153,15 @@
     }
 
     button#npc-type-children-button {
-        background-image: url('img/npc-type-cards/criancas.jpg');
+        background-image: url('img/npc-type-cards/children.jpg');
     }
 
     button#npc-type-adults-button {
-        background-image: url('img/npc-type-cards/adultos.jpg');
+        background-image: url('img/npc-type-cards/adults.jpg');
     }
 
     button#npc-type-infected-button {
-        background-image: url('img/npc-type-cards/infectados.jpg');
+        background-image: url('img/npc-type-cards/infected.jpg');
     }
 
     #npc-type-selection-screen-div button.unselected-button {
@@ -199,7 +199,7 @@
         padding: 15.2rem 0;
         border: 12rem solid #000000;
         border-radius: 11rem;
-        background-image: url('img/fundo_menu_app.jpg');
+        background-image: url('img/app-menu-background.jpg');
         background-size: contain;
         background-repeat: repeat-x;
     }
@@ -335,7 +335,7 @@
         width: 1524.5rem;
         height: 100%;
         margin: 0 auto;
-        background-image: url('img/fundo_aplicativo.jpg');
+        background-image: url('img/app-background.jpg');
         background-size: 100% 100%;
         transition: width 0.5s, opacity 0.5s;
     }
@@ -418,7 +418,7 @@
     header.trade-panel-header {
         padding: 12.5rem 8.5rem 8.5rem 8.5rem;
         border-bottom: 12rem solid #000000;
-        background-image: url('img/fundo_menu_app.jpg');
+        background-image: url('img/app-menu-background.jpg');
         background-size: cover;
     }
 
@@ -459,7 +459,7 @@
         height: calc(12px + 19.5rem);
         border: 1px solid #292929;
         background-color: #292929;
-        background-image: url('img/botao-fechar-item.svg');
+        background-image: url('img/close-item-button.svg');
         filter: grayscale(1);
         -webkit-filter: grayscale(1);
     }
@@ -610,7 +610,7 @@
         /* Without a min-height, this container remains empty while the content loads  */
         min-height: calc(280px + 360rem);
         /* Uses an additional infinite Sky Background to fill the remaining vertical space  */
-        background-image: url('img/fundo_aplicativo_mobile.jpg'), url('img/fundo_aplicativo_mobile_top.jpg');
+        background-image: url('img/app-background-mobile.jpg'), url('img/app-background-mobile-top.jpg');
         background-size: 100% 473px, 100% 408px;
         background-repeat: no-repeat, repeat-y;
         background-position: 0 100%, 0 calc(100% - 473px);
@@ -650,7 +650,7 @@
         padding: calc(7px + 18rem) calc(3.5px + 9rem);
         border-width: 6px;
         border-radius: 8px;
-        background-image: url('img/fundo_titulo.jpg');
+        background-image: url('img/title-background.jpg');
         background-size: auto 100%;
     }
 
@@ -663,7 +663,7 @@
         padding: calc(7px + 18rem);
         border-width: 6px;
         border-radius: 10px;
-        background-image: url('img/fundo_botoes.jpg');
+        background-image: url('img/buttons-background.jpg');
         background-size: auto 100%;
         background-repeat: repeat-x;
         color: #EAEADF;
@@ -729,7 +729,7 @@
         padding: 10px 5px;
         border-width: 6px;
         border-radius: 8px;
-        background-image: url('img/fundo_titulo.jpg');
+        background-image: url('img/title-background.jpg');
         background-size: auto 100%;
     }
 

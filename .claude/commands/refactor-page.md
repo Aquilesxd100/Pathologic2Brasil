@@ -408,7 +408,7 @@ assets/
     img/items/         every item image on the site, for all pages and the trade app
     img/required-items/  required-item icons used by more than one page
     img/portraits/     NPC portraits used by more than one page
-    img/conclusao.jpg  the guides' closing picture (+ conclusao-mobile.jpg), shared by all pages
+    img/conclusion.jpg  the guides' closing picture (+ conclusion-mobile.jpg), shared by all pages
   pages/<page>/        used only by this page; <page> is the EN filename (money, food, map…)
     <page>.css
     <page>.js
@@ -440,8 +440,8 @@ assets/
   required-item image, it goes in `assets/shared/img/required-items/` instead (same
   search-by-full-path rule as below).
 
-- **The conclusion picture is shared: `assets/shared/img/conclusao.jpg`** (desktop) and
-  `assets/shared/img/conclusao-mobile.jpg`. Every page that closes with the conclusion
+- **The conclusion picture is shared: `assets/shared/img/conclusion.jpg`** (desktop) and
+  `assets/shared/img/conclusion-mobile.jpg`. Every page that closes with the conclusion
   picture points at these two files. Never move a copy into the page's `img/` folder. If
   the old page uses its own copy (`_imagens/_guias/conclusao*.jpg`,
   `_imagens/_guias/<page>/conclusao*.jpg`), compare it with the shared file (`md5sum`). If
@@ -468,22 +468,22 @@ assets/
   list each move as a rename (`R`).
 - **Map images go to `img/maps/` only when they match one format:** a picture of the
   game map with a text label drawn inside the image, usually together with a red marker
-  around an area (for example `maps/mapa-sacrificio.jpg` on the food page or
-  `maps/parquinho-area.jpg` on the Shmowders page). Language variants (`-en`) and mobile
+  around an area (for example `maps/sacrifice-map.jpg` on the food page or
+  `maps/playground-area.jpg` on the Shmowders page). Language variants (`-en`) and mobile
   versions (`-mobile`) go with it. Any other map picture stays directly in `img/`, even
-  when its name starts with `mapa-`: full or zoomed town maps (`mapa-completo.png`), maps
-  with only markers or icons and no label (`mapa-criancas.jpg`), and screenshots that
+  when its name starts with `mapa-`: full or zoomed town maps (`full-map.png`), maps
+  with only markers or icons and no label (`children-map.jpg`), and screenshots that
   combine a map crop with game footage (`cache-1.jpg`). Look at each image before moving
   it, and ask when unsure.
 - **Icons go to `img/icons/` only when they really are icons:** small symbols with a
   transparent background, like the map marker icons in the map page's option buttons
-  (`assets/pages/map/img/icons/noite-mercador.png`, `ervas.png`, about 75px). Item images
+  (`assets/pages/map/img/icons/night-merchant.png`, `bloody-roots.png`, about 75px). Item images
   go to `assets/shared/img/items/`, NPC portraits to `img/portraits/`, and screenshots,
   photos and map pictures stay in `img/` (or `img/maps/`), however small they are or
   whatever the old folder they came from was called (`_imagens/_icones/`). A page with
   no real icons has no `icons/` folder.
 - **Kebab-case file names.** Underscores become hyphens and the Portuguese name stays
-  (hard rule 1): `mesa_mobile.jpg` → `img/mesa-mobile.jpg`,
+  (hard rule 1): `mesa_mobile.jpg` → `img/surgical-table-mobile.jpg`,
   `garrafa_vazia.jpg` → `assets/shared/img/items/garrafa-vazia.jpg`.
 - **Page CSS / JS.** They live at `assets/pages/<page>/<page>.css` and `<page>.js`. Both
   were already created there in step 1; only the CSS `url()` paths and the image paths the

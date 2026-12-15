@@ -105,7 +105,7 @@ apply to all work in the repo.
 
     ```html
     <td>
-    	<img src='./assets/shared/img/items/sino.jpg' alt='Sino'>
+    	<img src='./assets/shared/img/items/bell.jpg' alt='Sino'>
     </td>
     ```
 11. **No accented characters in `batukapur` text.** The `batukapur` font has no accented
@@ -340,7 +340,7 @@ beyond page-specific layout.
 - **Step-by-step list — `ol.step-list`.** One `li` per step, holding a `header > h2` with
   the step title, a `ul` of tip plaques, and an optional `div.video-wrapper`. The step
   number is **not** in the HTML: a CSS counter draws it on `header::before` over the
-  `assets/shared/img/fundo-numeros.png` plaque, and `h2::before` adds the ` - ` separator. Each inner `li` is
+  `assets/shared/img/numbers-background.png` plaque, and `h2::before` adds the ` - ` separator. Each inner `li` is
   a text plaque (`step-list-note-upper-part` / `-middle-part` / `-lower-part.png`) with the arrow icon on
   `li::before`. On desktop the plaques and the video sit side by side; on mobile they
   stack.
@@ -397,7 +397,7 @@ beyond page-specific layout.
   			<img src='./assets/shared/img/items/twyre.jpg' alt='Twyre Marrom'>
   		</td>
   		<td>
-  			<img src='./assets/shared/img/items/garrafa-agua.jpg' alt='Garrafa de Água'>
+  			<img src='./assets/shared/img/items/water-bottle.jpg' alt='Garrafa de Água'>
   		</td>
   		<td class='equal-cell'>=</td>
   		<td>
@@ -443,20 +443,20 @@ beyond page-specific layout.
   	<tbody>
   		<tr>
   			<th scope='rowgroup' rowspan='2'>
-  				<img src='./assets/pages/food/img/portraits/guarda.jpg' alt='Guarda'>
+  				<img src='./assets/pages/food/img/portraits/guard.jpg' alt='Guarda'>
   			</th>
   			<td>
-  				<img src='./assets/shared/img/items/gazua.jpg' alt='Gazua'>
+  				<img src='./assets/shared/img/items/lockpick.jpg' alt='Gazua'>
   			</td>
   			<td>Gazua</td>
   			<td class='item-value-range'>1-12</td>
   			<td>
-  				<img src='./assets/shared/img/items/faca.jpg' alt='Faca'>
+  				<img src='./assets/shared/img/items/knife.jpg' alt='Faca'>
   			</td>
   			<td>Faca</td>
   			<td class='item-value-range'>1-24</td>
   			<td>
-  				<img src='./assets/shared/img/items/torrada.jpg' alt='Torrada'>
+  				<img src='./assets/shared/img/items/toast.jpg' alt='Torrada'>
   			</td>
   			<td>Torrada</td>
   			<td>5</td>
@@ -595,7 +595,7 @@ app all read them from there; no page keeps item images in its own
 `assets/pages/<page>/img/` folder, except for required items (below).
 
 - **Naming.** Every item image was moved into `items/` during the refactor (with `git mv`,
-  kebab-case name, Portuguese name kept: `sucata_metalica.jpg` → `sucata-metalica.jpg`). A
+  kebab-case name, Portuguese name kept: `sucata_metalica.jpg` → `metal-scrap.jpg`). A
   new item image follows the same naming.
 - **One file per item.** If the item is already in `items/`, point at that file instead of
   adding a second copy. If two versions of the same item differ (size, crop, artwork),
@@ -611,11 +611,11 @@ app all read them from there; no page keeps item images in its own
 - **Required items go in the page's `img/required-items/`.** The icons of the items a task
   requires — the item-list rows of a `table.items-table` (`quantity-cell` + icon + name) —
   are not moved to `items/`. They go in the page's own `img/required-items/`, like
-  `assets/pages/money/img/required-items/` (`revolver.jpg`, `municao.jpg`, `bisturi.jpg`,
-  `garrafa-vazia.jpg`). When more than one page uses the same required-item image, it goes
+  `assets/pages/money/img/required-items/` (`revolver.jpg`, `ammo.jpg`, `scalpel.jpg`,
+  `empty-bottle.jpg`). When more than one page uses the same required-item image, it goes
   in `assets/shared/img/required-items/` instead.
 - The conclusion picture that closes the guides is shared too:
-  `assets/shared/img/conclusao.jpg` and `conclusao-mobile.jpg`. Pages point at these files
+  `assets/shared/img/conclusion.jpg` and `conclusion-mobile.jpg`. Pages point at these files
   and never keep their own copy.
 
 ---

@@ -137,82 +137,82 @@ const itemList = (function () {
 
     return [
         // 🍞 Food
-        { type: ItemsEnum.Walnuts, nameEn: 'Walnuts', namePtBr: 'Três Nozes', imgPath: itemImgBasePath + 'tres-nozes.jpg' },
-        { type: ItemsEnum.Chestnuts, nameEn: 'Chestnuts', namePtBr: 'Castanhas', imgPath: itemImgBasePath + 'castanhas.jpg' },
-        { type: ItemsEnum.Peanuts, nameEn: 'Peanuts', namePtBr: 'Nozes Amarelas', imgPath: itemImgBasePath + 'nozes-amarelas.jpg' },
-        { type: ItemsEnum.Hazelnuts, nameEn: 'Hazelnuts', namePtBr: 'Avelãs', imgPath: itemImgBasePath + 'avelas.jpg' },
-        { type: ItemsEnum.Raisins, nameEn: 'Raisins', namePtBr: 'Passas', imgPath: itemImgBasePath + 'passas.jpg' },
-        { type: ItemsEnum.Lemon, nameEn: 'Lemon', namePtBr: 'Limão', imgPath: itemImgBasePath + 'limao.jpg' },
-        { type: ItemsEnum.Apple, nameEn: 'Apple', namePtBr: 'Maça', imgPath: itemImgBasePath + 'maca.jpg' },
-        { type: ItemsEnum.Egg, nameEn: 'Egg', namePtBr: 'Ovo', imgPath: itemImgBasePath + 'ovo.jpg' },
-        { type: ItemsEnum.Toast, nameEn: 'Toast', namePtBr: 'Torrada', imgPath: itemImgBasePath + 'torrada.jpg' },
+        { type: ItemsEnum.Walnuts, nameEn: 'Walnuts', namePtBr: 'Três Nozes', imgPath: itemImgBasePath + 'walnuts.jpg' },
+        { type: ItemsEnum.Chestnuts, nameEn: 'Chestnuts', namePtBr: 'Castanhas', imgPath: itemImgBasePath + 'chestnuts.jpg' },
+        { type: ItemsEnum.Peanuts, nameEn: 'Peanuts', namePtBr: 'Nozes Amarelas', imgPath: itemImgBasePath + 'peanuts.jpg' },
+        { type: ItemsEnum.Hazelnuts, nameEn: 'Hazelnuts', namePtBr: 'Avelãs', imgPath: itemImgBasePath + 'hazelnuts.jpg' },
+        { type: ItemsEnum.Raisins, nameEn: 'Raisins', namePtBr: 'Passas', imgPath: itemImgBasePath + 'raisins.jpg' },
+        { type: ItemsEnum.Lemon, nameEn: 'Lemon', namePtBr: 'Limão', imgPath: itemImgBasePath + 'lemon.jpg' },
+        { type: ItemsEnum.Apple, nameEn: 'Apple', namePtBr: 'Maça', imgPath: itemImgBasePath + 'apple.jpg' },
+        { type: ItemsEnum.Egg, nameEn: 'Egg', namePtBr: 'Ovo', imgPath: itemImgBasePath + 'egg.jpg' },
+        { type: ItemsEnum.Toast, nameEn: 'Toast', namePtBr: 'Torrada', imgPath: itemImgBasePath + 'toast.jpg' },
         { type: ItemsEnum.Kashk, nameEn: 'Kashk', namePtBr: 'Qurut', imgPath: itemImgBasePath + 'qurut.jpg' },
         { type: ItemsEnum.Pemmican, nameEn: 'Pemmican', namePtBr: 'Pemmican', imgPath: itemImgBasePath + 'pemmican.jpg' },
-        { type: ItemsEnum.SmokedFish, nameEn: 'Smoked Fish', namePtBr: 'Peixe Defumado', imgPath: itemImgBasePath + 'peixe-defumado.jpg' },
-        { type: ItemsEnum.SmokedMeat, nameEn: 'Smoked Meat', namePtBr: 'Carne Defumada', imgPath: itemImgBasePath + 'carne-defumada.jpg' },
-        { type: ItemsEnum.Coffee, nameEn: 'Coffee', namePtBr: 'Café', imgPath: itemImgBasePath + 'cafe.jpg' },
+        { type: ItemsEnum.SmokedFish, nameEn: 'Smoked Fish', namePtBr: 'Peixe Defumado', imgPath: itemImgBasePath + 'smoked-fish.jpg' },
+        { type: ItemsEnum.SmokedMeat, nameEn: 'Smoked Meat', namePtBr: 'Carne Defumada', imgPath: itemImgBasePath + 'smoked-meat.jpg' },
+        { type: ItemsEnum.Coffee, nameEn: 'Coffee', namePtBr: 'Café', imgPath: itemImgBasePath + 'coffee.jpg' },
         { type: ItemsEnum.Tan, nameEn: 'Tan', namePtBr: 'Ayran', imgPath: itemImgBasePath + 'ayran.jpg' },
 
         // 💍 Valuables
-        { type: ItemsEnum.PocketWatch, nameEn: 'Pocket Watch', namePtBr: 'Relógio de Bolso', imgPath: itemImgBasePath + 'relogio.jpg' },
-        { type: ItemsEnum.Ring, nameEn: 'Ring', namePtBr: 'Anel', imgPath: itemImgBasePath + 'anel.jpg' },
-        { type: ItemsEnum.Bracelet, nameEn: 'Bracelet', namePtBr: 'Bracelete', imgPath: itemImgBasePath + 'bracelete.jpg' },
-        { type: ItemsEnum.Charm, nameEn: 'Charm', namePtBr: 'Talismã', imgPath: itemImgBasePath + 'talisma.jpg' },
+        { type: ItemsEnum.PocketWatch, nameEn: 'Pocket Watch', namePtBr: 'Relógio de Bolso', imgPath: itemImgBasePath + 'pocket-watch.jpg' },
+        { type: ItemsEnum.Ring, nameEn: 'Ring', namePtBr: 'Anel', imgPath: itemImgBasePath + 'ring.jpg' },
+        { type: ItemsEnum.Bracelet, nameEn: 'Bracelet', namePtBr: 'Bracelete', imgPath: itemImgBasePath + 'bracelet.jpg' },
+        { type: ItemsEnum.Charm, nameEn: 'Charm', namePtBr: 'Talismã', imgPath: itemImgBasePath + 'charm.jpg' },
 
         // 🔫 Weapons and ammo
-        { type: ItemsEnum.Lockpick, nameEn: 'Lockpick', namePtBr: 'Gazua', imgPath: itemImgBasePath + 'gazua.jpg' },
-        { type: ItemsEnum.Knife, nameEn: 'Knife', namePtBr: 'Faca', imgPath: itemImgBasePath + 'faca.jpg' },
+        { type: ItemsEnum.Lockpick, nameEn: 'Lockpick', namePtBr: 'Gazua', imgPath: itemImgBasePath + 'lockpick.jpg' },
+        { type: ItemsEnum.Knife, nameEn: 'Knife', namePtBr: 'Faca', imgPath: itemImgBasePath + 'knife.jpg' },
         { type: ItemsEnum.Revolver, nameEn: 'Revolver', namePtBr: 'Revólver', imgPath: itemImgBasePath + 'revolver.jpg' },
         { type: ItemsEnum.Rifle, nameEn: 'Rifle', namePtBr: 'Rifle', imgPath: itemImgBasePath + 'rifle.jpg' },
-        { type: ItemsEnum.RevolverAmmo, nameEn: 'Revolver Ammo', namePtBr: 'Munição Revólver', imgPath: itemImgBasePath + 'municao-revolver.jpg' },
-        { type: ItemsEnum.RifleAmmo, nameEn: 'Rifle Ammo', namePtBr: 'Munição Rifle', imgPath: itemImgBasePath + 'municao-rifle.jpg' },
-        { type: ItemsEnum.ShotgunAmmo, nameEn: 'Shotgun Ammo', namePtBr: 'Munição Escopeta', imgPath: itemImgBasePath + 'municao-escopeta.jpg' },
+        { type: ItemsEnum.RevolverAmmo, nameEn: 'Revolver Ammo', namePtBr: 'Munição Revólver', imgPath: itemImgBasePath + 'revolver-ammo.jpg' },
+        { type: ItemsEnum.RifleAmmo, nameEn: 'Rifle Ammo', namePtBr: 'Munição Rifle', imgPath: itemImgBasePath + 'rifle-ammo.jpg' },
+        { type: ItemsEnum.ShotgunAmmo, nameEn: 'Shotgun Ammo', namePtBr: 'Munição Escopeta', imgPath: itemImgBasePath + 'shotgun-ammo.jpg' },
 
         // 💊 Medicine
-        { type: ItemsEnum.Bandage, nameEn: 'Bandage', namePtBr: 'Bandagem', imgPath: itemImgBasePath + 'bandagem.jpg' },
-        { type: ItemsEnum.Tourniquet, nameEn: 'Tourniquet', namePtBr: 'Garrote', imgPath: itemImgBasePath + 'garrote.jpg' },
-        { type: ItemsEnum.ImmunityBoosters, nameEn: 'Immunity Boosters', namePtBr: 'Reforço de Imunidade', imgPath: itemImgBasePath + 'reforco-de-imunidade.jpg' },
-        { type: ItemsEnum.Morphine, nameEn: 'Morphine', namePtBr: 'Morfina', imgPath: itemImgBasePath + 'morfina.jpg' },
-        { type: ItemsEnum.Painkiller, nameEn: 'Painkiller', namePtBr: 'Analgésico Caseiro', imgPath: itemImgBasePath + 'analgesico-caseiro.jpg' },
-        { type: ItemsEnum.Shmowder, nameEn: 'Shmowder', namePtBr: 'Podinzin', imgPath: itemImgBasePath + 'podinzin.jpg' },
-        { type: ItemsEnum.Tincture, nameEn: 'Tincture', namePtBr: 'Infusão', imgPath: itemImgBasePath + 'infusao.jpg' },
-        { type: ItemsEnum.TincturePlus, nameEn: 'Tincture (+)', namePtBr: 'Infusão (+)', imgPath: itemImgBasePath + 'infusao-mais.jpg' },
-        { type: ItemsEnum.AnyTincture, nameEn: 'Any Tincture', namePtBr: 'Infusão Qualquer', imgPath: itemImgBasePath + 'infusao-qualquer.jpg' },
-        { type: ItemsEnum.Antibiotic, nameEn: 'Antibiotic', namePtBr: 'Antibiótico', imgPath: itemImgBasePath + 'antibiotico.jpg' },
-        { type: ItemsEnum.AntibioticPlus, nameEn: 'Antibiotic (+)', namePtBr: 'Antibiótico (+)', imgPath: itemImgBasePath + 'antibiotico-mais.jpg' },
-        { type: ItemsEnum.HomemadeAntibiotic, nameEn: 'Homemade Antibiotic', namePtBr: 'Antibiótico Caseiro', imgPath: itemImgBasePath + 'antibiotico-caseiro.jpg' },
+        { type: ItemsEnum.Bandage, nameEn: 'Bandage', namePtBr: 'Bandagem', imgPath: itemImgBasePath + 'bandage.jpg' },
+        { type: ItemsEnum.Tourniquet, nameEn: 'Tourniquet', namePtBr: 'Garrote', imgPath: itemImgBasePath + 'tourniquet.jpg' },
+        { type: ItemsEnum.ImmunityBoosters, nameEn: 'Immunity Boosters', namePtBr: 'Reforço de Imunidade', imgPath: itemImgBasePath + 'immunity-boosters.jpg' },
+        { type: ItemsEnum.Morphine, nameEn: 'Morphine', namePtBr: 'Morfina', imgPath: itemImgBasePath + 'morphine.jpg' },
+        { type: ItemsEnum.Painkiller, nameEn: 'Painkiller', namePtBr: 'Analgésico Caseiro', imgPath: itemImgBasePath + 'homemade-painkiller.jpg' },
+        { type: ItemsEnum.Shmowder, nameEn: 'Shmowder', namePtBr: 'Podinzin', imgPath: itemImgBasePath + 'shmowder.jpg' },
+        { type: ItemsEnum.Tincture, nameEn: 'Tincture', namePtBr: 'Infusão', imgPath: itemImgBasePath + 'tincture.jpg' },
+        { type: ItemsEnum.TincturePlus, nameEn: 'Tincture (+)', namePtBr: 'Infusão (+)', imgPath: itemImgBasePath + 'tincture-plus.jpg' },
+        { type: ItemsEnum.AnyTincture, nameEn: 'Any Tincture', namePtBr: 'Infusão Qualquer', imgPath: itemImgBasePath + 'any-tincture.jpg' },
+        { type: ItemsEnum.Antibiotic, nameEn: 'Antibiotic', namePtBr: 'Antibiótico', imgPath: itemImgBasePath + 'antibiotic.jpg' },
+        { type: ItemsEnum.AntibioticPlus, nameEn: 'Antibiotic (+)', namePtBr: 'Antibiótico (+)', imgPath: itemImgBasePath + 'antibiotic-plus.jpg' },
+        { type: ItemsEnum.HomemadeAntibiotic, nameEn: 'Homemade Antibiotic', namePtBr: 'Antibiótico Caseiro', imgPath: itemImgBasePath + 'homemade-antibiotic.jpg' },
         { type: ItemsEnum.Ferromycinium, nameEn: 'Ferromycinium', namePtBr: 'Ferromycinium', imgPath: itemImgBasePath + 'ferromycinium.jpg' },
-        { type: ItemsEnum.FerromyciniumPlus, nameEn: 'Ferromycinium (+)', namePtBr: 'Ferromycinium (+)', imgPath: itemImgBasePath + 'ferromycinium-mais.jpg' },
+        { type: ItemsEnum.FerromyciniumPlus, nameEn: 'Ferromycinium (+)', namePtBr: 'Ferromycinium (+)', imgPath: itemImgBasePath + 'ferromycinium-plus.jpg' },
         { type: ItemsEnum.Monomycinium, nameEn: 'Monomycinium', namePtBr: 'Monomycinium', imgPath: itemImgBasePath + 'monomycinium.jpg' },
         { type: ItemsEnum.Neomycinium, nameEn: 'Neomycinium', namePtBr: 'Neomycinium', imgPath: itemImgBasePath + 'neomycinium.jpg' },
-        { type: ItemsEnum.NeomyciniumPlus, nameEn: 'Neomycinium (+)', namePtBr: 'Neomycinium (+)', imgPath: itemImgBasePath + 'neomycinium-mais.jpg' },
+        { type: ItemsEnum.NeomyciniumPlus, nameEn: 'Neomycinium (+)', namePtBr: 'Neomycinium (+)', imgPath: itemImgBasePath + 'neomycinium-plus.jpg' },
 
         // 📦 Misc
-        { type: ItemsEnum.Beetle, nameEn: 'Beetle', namePtBr: 'Besouro', imgPath: itemImgBasePath + 'besouro.jpg' },
-        { type: ItemsEnum.Chalk, nameEn: 'Chalk', namePtBr: 'Giz', imgPath: itemImgBasePath + 'giz.jpg' },
-        { type: ItemsEnum.Button, nameEn: 'Button', namePtBr: 'Botão', imgPath: itemImgBasePath + 'botao.jpg' },
-        { type: ItemsEnum.Marbles, nameEn: 'Marbles', namePtBr: 'Bolas de Gude', imgPath: itemImgBasePath + 'bolas-de-gude.jpg' },
-        { type: ItemsEnum.ScrapName, nameEn: 'Scrap Name', namePtBr: 'Nome em Rascunho', imgPath: itemImgBasePath + 'nome-rascunho.jpg' },
-        { type: ItemsEnum.Package, nameEn: 'Package', namePtBr: 'Embrulho', imgPath: itemImgBasePath + 'embrulho.jpg' },
-        { type: ItemsEnum.Fingernail, nameEn: 'Fingernail', namePtBr: 'Unha', imgPath: itemImgBasePath + 'unha.jpg' },
-        { type: ItemsEnum.Needle, nameEn: 'Needle', namePtBr: 'Agulha', imgPath: itemImgBasePath + 'agulha.jpg' },
-        { type: ItemsEnum.Thread, nameEn: 'Thread', namePtBr: 'Fios', imgPath: itemImgBasePath + 'fio.jpg' },
-        { type: ItemsEnum.Thimble, nameEn: 'Thimble', namePtBr: 'Dedal', imgPath: itemImgBasePath + 'dedal.jpg' },
-        { type: ItemsEnum.Spindle, nameEn: 'Spindle', namePtBr: 'Fuso de Fiar', imgPath: itemImgBasePath + 'fuso-de-fiar.jpg' },
-        { type: ItemsEnum.SafetyPin, nameEn: 'Safety Pin', namePtBr: 'Alfinete', imgPath: itemImgBasePath + 'alfinete.jpg' },
-        { type: ItemsEnum.FishingHooks, nameEn: 'Fishing Hooks', namePtBr: 'Anzóis de Pesca', imgPath: itemImgBasePath + 'anzois.jpg' },
-        { type: ItemsEnum.Scissors, nameEn: 'Scissors', namePtBr: 'Tesoura', imgPath: itemImgBasePath + 'tesoura.jpg' },
-        { type: ItemsEnum.Razor, nameEn: 'Razor', namePtBr: 'Navalha', imgPath: itemImgBasePath + 'navalha.jpg' },
-        { type: ItemsEnum.Tweezers, nameEn: 'Tweezers', namePtBr: 'Pinça', imgPath: itemImgBasePath + 'pinca.jpg' },
-        { type: ItemsEnum.Grindstone, nameEn: 'Grindstone', namePtBr: 'Pedra de Amolar', imgPath: itemImgBasePath + 'pedra-amolar.jpg' },
-        { type: ItemsEnum.Chisel, nameEn: 'Chisel', namePtBr: 'Formão', imgPath: itemImgBasePath + 'formao.jpg' },
-        { type: ItemsEnum.Spring, nameEn: 'Spring', namePtBr: 'Mola', imgPath: itemImgBasePath + 'mola.jpg' },
-        { type: ItemsEnum.MetalScrap, nameEn: 'Metal Scrap', namePtBr: 'Sucata Metálica', imgPath: itemImgBasePath + 'sucata-metalica.jpg' },
-        { type: ItemsEnum.Match, nameEn: 'Match', namePtBr: 'Palito de Fósforo', imgPath: itemImgBasePath + 'palito-fosforo.jpg' },
-        { type: ItemsEnum.Candle, nameEn: 'Candle', namePtBr: 'Vela', imgPath: itemImgBasePath + 'vela.jpg' },
-        { type: ItemsEnum.Soap, nameEn: 'Soap', namePtBr: 'Sabão', imgPath: itemImgBasePath + 'sabonete.jpg' },
-        { type: ItemsEnum.Bell, nameEn: 'Bell', namePtBr: 'Sino', imgPath: itemImgBasePath + 'sino.jpg' },
-        { type: ItemsEnum.WaterBottle, nameEn: 'Water Bottle', namePtBr: 'Garrafa de Água', imgPath: itemImgBasePath + 'garrafa-agua.jpg' }
+        { type: ItemsEnum.Beetle, nameEn: 'Beetle', namePtBr: 'Besouro', imgPath: itemImgBasePath + 'beetle.jpg' },
+        { type: ItemsEnum.Chalk, nameEn: 'Chalk', namePtBr: 'Giz', imgPath: itemImgBasePath + 'chalk.jpg' },
+        { type: ItemsEnum.Button, nameEn: 'Button', namePtBr: 'Botão', imgPath: itemImgBasePath + 'button.jpg' },
+        { type: ItemsEnum.Marbles, nameEn: 'Marbles', namePtBr: 'Bolas de Gude', imgPath: itemImgBasePath + 'marbles.jpg' },
+        { type: ItemsEnum.ScrapName, nameEn: 'Scrap Name', namePtBr: 'Nome em Rascunho', imgPath: itemImgBasePath + 'scrap-name.jpg' },
+        { type: ItemsEnum.Package, nameEn: 'Package', namePtBr: 'Embrulho', imgPath: itemImgBasePath + 'package.jpg' },
+        { type: ItemsEnum.Fingernail, nameEn: 'Fingernail', namePtBr: 'Unha', imgPath: itemImgBasePath + 'fingernail.jpg' },
+        { type: ItemsEnum.Needle, nameEn: 'Needle', namePtBr: 'Agulha', imgPath: itemImgBasePath + 'needle.jpg' },
+        { type: ItemsEnum.Thread, nameEn: 'Thread', namePtBr: 'Fios', imgPath: itemImgBasePath + 'thread.jpg' },
+        { type: ItemsEnum.Thimble, nameEn: 'Thimble', namePtBr: 'Dedal', imgPath: itemImgBasePath + 'thimble.jpg' },
+        { type: ItemsEnum.Spindle, nameEn: 'Spindle', namePtBr: 'Fuso de Fiar', imgPath: itemImgBasePath + 'spindle.jpg' },
+        { type: ItemsEnum.SafetyPin, nameEn: 'Safety Pin', namePtBr: 'Alfinete', imgPath: itemImgBasePath + 'safety-pin.jpg' },
+        { type: ItemsEnum.FishingHooks, nameEn: 'Fishing Hooks', namePtBr: 'Anzóis de Pesca', imgPath: itemImgBasePath + 'fishing-hooks.jpg' },
+        { type: ItemsEnum.Scissors, nameEn: 'Scissors', namePtBr: 'Tesoura', imgPath: itemImgBasePath + 'scissors.jpg' },
+        { type: ItemsEnum.Razor, nameEn: 'Razor', namePtBr: 'Navalha', imgPath: itemImgBasePath + 'razor.jpg' },
+        { type: ItemsEnum.Tweezers, nameEn: 'Tweezers', namePtBr: 'Pinça', imgPath: itemImgBasePath + 'tweezers.jpg' },
+        { type: ItemsEnum.Grindstone, nameEn: 'Grindstone', namePtBr: 'Pedra de Amolar', imgPath: itemImgBasePath + 'grindstone.jpg' },
+        { type: ItemsEnum.Chisel, nameEn: 'Chisel', namePtBr: 'Formão', imgPath: itemImgBasePath + 'chisel.jpg' },
+        { type: ItemsEnum.Spring, nameEn: 'Spring', namePtBr: 'Mola', imgPath: itemImgBasePath + 'spring.jpg' },
+        { type: ItemsEnum.MetalScrap, nameEn: 'Metal Scrap', namePtBr: 'Sucata Metálica', imgPath: itemImgBasePath + 'metal-scrap.jpg' },
+        { type: ItemsEnum.Match, nameEn: 'Match', namePtBr: 'Palito de Fósforo', imgPath: itemImgBasePath + 'match.jpg' },
+        { type: ItemsEnum.Candle, nameEn: 'Candle', namePtBr: 'Vela', imgPath: itemImgBasePath + 'candle.jpg' },
+        { type: ItemsEnum.Soap, nameEn: 'Soap', namePtBr: 'Sabão', imgPath: itemImgBasePath + 'soap.jpg' },
+        { type: ItemsEnum.Bell, nameEn: 'Bell', namePtBr: 'Sino', imgPath: itemImgBasePath + 'bell.jpg' },
+        { type: ItemsEnum.WaterBottle, nameEn: 'Water Bottle', namePtBr: 'Garrafa de Água', imgPath: itemImgBasePath + 'water-bottle.jpg' }
     ];
 })();
 
@@ -220,15 +220,15 @@ const audioList = (function () {
     const audioBasePath = basePath + 'assets/pages/trading/audio/';
 
     return [
-        { type: AudioTypesEnum.AddItem, filePath: audioBasePath + 'colocando_item1.mp3' },
-        { type: AudioTypesEnum.AddItem, filePath: audioBasePath + 'colocando_item2.mp3' },
-        { type: AudioTypesEnum.AddItem, filePath: audioBasePath + 'colocando_item3.mp3' },
-        { type: AudioTypesEnum.AddItem, filePath: audioBasePath + 'colocando_item4.mp3' },
-        { type: AudioTypesEnum.AddItem, filePath: audioBasePath + 'colocando_item5.mp3' },
-        { type: AudioTypesEnum.RemoveItem, filePath: audioBasePath + 'tirando_item1.mp3' },
-        { type: AudioTypesEnum.RemoveItem, filePath: audioBasePath + 'tirando_item2.mp3' },
-        { type: AudioTypesEnum.RemoveItem, filePath: audioBasePath + 'tirando_item3.mp3' },
-        { type: AudioTypesEnum.Reset, filePath: audioBasePath + 'lixeira.mp3' }
+        { type: AudioTypesEnum.AddItem, filePath: audioBasePath + 'add-item-1.mp3' },
+        { type: AudioTypesEnum.AddItem, filePath: audioBasePath + 'add-item-2.mp3' },
+        { type: AudioTypesEnum.AddItem, filePath: audioBasePath + 'add-item-3.mp3' },
+        { type: AudioTypesEnum.AddItem, filePath: audioBasePath + 'add-item-4.mp3' },
+        { type: AudioTypesEnum.AddItem, filePath: audioBasePath + 'add-item-5.mp3' },
+        { type: AudioTypesEnum.RemoveItem, filePath: audioBasePath + 'remove-item-1.mp3' },
+        { type: AudioTypesEnum.RemoveItem, filePath: audioBasePath + 'remove-item-2.mp3' },
+        { type: AudioTypesEnum.RemoveItem, filePath: audioBasePath + 'remove-item-3.mp3' },
+        { type: AudioTypesEnum.Reset, filePath: audioBasePath + 'trash.mp3' }
     ];
 })();
 
@@ -442,8 +442,8 @@ const npcList = [
     createNPC({
         persona: PersonaEnum.ShmowdersGirl,
         type: NPCTypesEnum.Kid,
-        portraitImgFileName: 'garota_podinzin',
-        backgroundImgFileName: 'garota_podinzin_fundo',
+        portraitImgFileName: 'shmowders-girl',
+        backgroundImgFileName: 'shmowders-girl-background',
         wants: [
             Items.Spindle(5), Items.Bell(6), Items.Walnuts(5), Items.Chestnuts(4),
             Items.Peanuts(2), Items.Hazelnuts(2), Items.Ring(7), Items.Beetle(2),
@@ -460,7 +460,7 @@ const npcList = [
         persona: PersonaEnum.Junior,
         type: NPCTypesEnum.Kid,
         portraitImgFileName: 'junior',
-        backgroundImgFileName: 'junior_fundo',
+        backgroundImgFileName: 'junior-background',
         wants: [
             Items.Spring(3), Items.MetalScrap(1), Items.Scissors(3), Items.Thimble(4),
             Items.SafetyPin(2), Items.Marbles(3), Items.Walnuts(2), Items.Peanuts(4),
@@ -475,8 +475,8 @@ const npcList = [
     createNPC({
         persona: PersonaEnum.SuspendersBoy,
         type: NPCTypesEnum.Kid,
-        portraitImgFileName: 'suspensorios',
-        backgroundImgFileName: 'suspensorios_fundo',
+        portraitImgFileName: 'suspenders-boy',
+        backgroundImgFileName: 'suspenders-boy-background',
         wants: [
             Items.Bell(4), Items.MetalScrap(4), Items.SafetyPin(2), Items.Chalk(2),
             Items.Marbles(2), Items.Walnuts(2), Items.Charm(5), Items.ScrapName(4),
@@ -492,8 +492,8 @@ const npcList = [
     createNPC({
         persona: PersonaEnum.PopularBoy,
         type: NPCTypesEnum.Kid,
-        portraitImgFileName: 'popular',
-        backgroundImgFileName: 'popular_fundo',
+        portraitImgFileName: 'popular-boy',
+        backgroundImgFileName: 'popular-boy-background',
         wants: [
             Items.FishingHooks(3), Items.Scissors(4), Items.Razor(5), Items.Needle(2),
             Items.Match(1), Items.Charm(6), Items.PocketWatch(7)
@@ -506,8 +506,8 @@ const npcList = [
     createNPC({
         persona: PersonaEnum.PigtailsGirl,
         type: NPCTypesEnum.Kid,
-        portraitImgFileName: 'chiquinha',
-        backgroundImgFileName: 'chiquinha_fundo',
+        portraitImgFileName: 'pigtails-girl',
+        backgroundImgFileName: 'pigtails-girl-background',
         wants: [
             Items.Candle(4), Items.Match(1), Items.Thread(2), Items.Thimble(3),
             Items.Scissors(3), Items.Needle(3), Items.SafetyPin(4), Items.Button(4),
@@ -522,8 +522,8 @@ const npcList = [
     createNPC({
         persona: PersonaEnum.SteppeGirl,
         type: NPCTypesEnum.Kid,
-        portraitImgFileName: 'menina_estepe',
-        backgroundImgFileName: 'menina_estepe_fundo',
+        portraitImgFileName: 'steppe-girl',
+        backgroundImgFileName: 'steppe-girl-background',
         wants: [
             Items.Thimble(3), Items.Thread(3), Items.Needle(1), Items.Candle(4),
             Items.Scissors(4), Items.Marbles(4), Items.FishingHooks(2), Items.Charm(6),
@@ -539,8 +539,8 @@ const npcList = [
     createNPC({
         persona: PersonaEnum.Drunk,
         type: NPCTypesEnum.Adult,
-        portraitImgFileName: 'bebado',
-        backgroundImgFileName: 'bebado_fundo',
+        portraitImgFileName: 'drunk',
+        backgroundImgFileName: 'drunk-background',
         wants: [
             Items.WaterBottle(1)
         ],
@@ -552,8 +552,8 @@ const npcList = [
     createNPC({
         persona: PersonaEnum.Guard,
         type: NPCTypesEnum.Adult,
-        portraitImgFileName: 'guarda',
-        backgroundImgFileName: 'guarda_fundo',
+        portraitImgFileName: 'guard',
+        backgroundImgFileName: 'guard-background',
         wants: [
             Items.Lockpick(1, 12), Items.Knife(1, 24)
         ],
@@ -565,8 +565,8 @@ const npcList = [
     createNPC({
         persona: PersonaEnum.SteppeMan,
         type: NPCTypesEnum.Adult,
-        portraitImgFileName: 'homem_estepe',
-        backgroundImgFileName: 'homem_estepe_fundo',
+        portraitImgFileName: 'steppe-man',
+        backgroundImgFileName: 'steppe-man-background',
         wants: [
             Items.Spring(2), Items.Tweezers(4), Items.MetalScrap(3), Items.Candle(4),
             Items.Charm(6)
@@ -580,8 +580,8 @@ const npcList = [
     createNPC({
         persona: PersonaEnum.SteppeWoman,
         type: NPCTypesEnum.Adult,
-        portraitImgFileName: 'mulher_estepe',
-        backgroundImgFileName: 'mulher_estepe_fundo',
+        portraitImgFileName: 'steppe-woman',
+        backgroundImgFileName: 'steppe-woman-background',
         wants: [
             Items.Bell(4), Items.Soap(4), Items.Spindle(6), Items.ImmunityBoosters(4),
             Items.Tourniquet(4), Items.Bandage(6), Items.Charm(5), Items.Bracelet(6),
@@ -596,8 +596,8 @@ const npcList = [
     createNPC({
         persona: PersonaEnum.HerbBride,
         type: NPCTypesEnum.Adult,
-        portraitImgFileName: 'dancarina_das_ervas',
-        backgroundImgFileName: 'dancarina_das_ervas_fundo',
+        portraitImgFileName: 'herb-bride',
+        backgroundImgFileName: 'herb-bride-background',
         wants: [
             Items.Bell(6), Items.Candle(5), Items.Thread(4), Items.Tincture(4),
             Items.TincturePlus(6), Items.Thimble(3), Items.Match(1)
@@ -612,8 +612,8 @@ const npcList = [
     createNPC({
         persona: PersonaEnum.HumbleWoman,
         type: NPCTypesEnum.Adult,
-        portraitImgFileName: 'mulher_humilde',
-        backgroundImgFileName: 'mulher_humilde_fundo',
+        portraitImgFileName: 'humble-woman',
+        backgroundImgFileName: 'humble-woman-background',
         wants: [
             Items.Soap(3), Items.Tourniquet(3), Items.Bandage(4), Items.Spindle(5),
             Items.ImmunityBoosters(3), Items.Charm(6), Items.Bracelet(6), Items.Ring(6)
@@ -627,8 +627,8 @@ const npcList = [
     createNPC({
         persona: PersonaEnum.CommonMan,
         type: NPCTypesEnum.Adult,
-        portraitImgFileName: 'homem_padrao',
-        backgroundImgFileName: 'homem_padrao_fundo',
+        portraitImgFileName: 'common-man',
+        backgroundImgFileName: 'common-man-background',
         wants: [
             Items.Grindstone(3), Items.Chisel(2), Items.Razor(4), Items.Match(1),
             Items.Charm(6), Items.PocketWatch(8)
@@ -642,8 +642,8 @@ const npcList = [
     createNPC({
         persona: PersonaEnum.StylishWoman,
         type: NPCTypesEnum.Adult,
-        portraitImgFileName: 'mulher_estilosa',
-        backgroundImgFileName: 'mulher_estilosa_fundo',
+        portraitImgFileName: 'stylish-woman',
+        backgroundImgFileName: 'stylish-woman-background',
         wants: [
             Items.Soap(4), Items.ImmunityBoosters(3), Items.Spindle(4), Items.Tourniquet(3),
             Items.Bandage(5), Items.Charm(6), Items.Bracelet(7), Items.Ring(7)
@@ -657,8 +657,8 @@ const npcList = [
     createNPC({
         persona: PersonaEnum.StylishMan,
         type: NPCTypesEnum.Adult,
-        portraitImgFileName: 'homem_estiloso',
-        backgroundImgFileName: 'homem_estiloso_fundo',
+        portraitImgFileName: 'stylish-man',
+        backgroundImgFileName: 'stylish-man-background',
         wants: [
             Items.Fingernail(4), Items.Razor(3), Items.Match(1), Items.PocketWatch(8)
         ],
@@ -670,8 +670,8 @@ const npcList = [
     createNPC({
         persona: PersonaEnum.ClassyWoman,
         type: NPCTypesEnum.Adult,
-        portraitImgFileName: 'mulher_classe',
-        backgroundImgFileName: 'mulher_classe_fundo',
+        portraitImgFileName: 'classy-woman',
+        backgroundImgFileName: 'classy-woman-background',
         wants: [
             Items.Thimble(2), Items.Thread(2), Items.Candle(3), Items.ImmunityBoosters(3),
             Items.Tourniquet(3), Items.Bandage(4), Items.Fingernail(5), Items.Spindle(3),
@@ -686,8 +686,8 @@ const npcList = [
     createNPC({
         persona: PersonaEnum.InfectedDrunk,
         type: NPCTypesEnum.Infected,
-        portraitImgFileName: 'bebado_infectado',
-        backgroundImgFileName: 'bebado_infectado_fundo',
+        portraitImgFileName: 'infected-drunk',
+        backgroundImgFileName: 'infected-drunk-background',
         wants: [
             Items.AnyTincture(3), Items.ImmunityBoosters(3), Items.Morphine(4), Items.HomemadeAntibiotic(5, 9),
             Items.Antibiotic(7), Items.AntibioticPlus(10), Items.Painkiller(3, 8)
@@ -701,8 +701,8 @@ const npcList = [
     createNPC({
         persona: PersonaEnum.InfectedSteppeMan,
         type: NPCTypesEnum.Infected,
-        portraitImgFileName: 'homem_estepe_infectado',
-        backgroundImgFileName: 'homem_estepe_infectado_fundo',
+        portraitImgFileName: 'infected-steppe-man',
+        backgroundImgFileName: 'infected-steppe-man-background',
         wants: [
             Items.Tincture(3), Items.TincturePlus(4), Items.HomemadeAntibiotic(6, 10), Items.Painkiller(3, 7)
         ],
@@ -715,8 +715,8 @@ const npcList = [
     createNPC({
         persona: PersonaEnum.InfectedSteppeWoman,
         type: NPCTypesEnum.Infected,
-        portraitImgFileName: 'mulher_estepe_infectado',
-        backgroundImgFileName: 'mulher_estepe_infectado_fundo',
+        portraitImgFileName: 'infected-steppe-woman',
+        backgroundImgFileName: 'infected-steppe-woman-background',
         wants: [
             Items.Tincture(3), Items.TincturePlus(4), Items.HomemadeAntibiotic(7, 11), Items.Painkiller(5, 10)
         ],
@@ -729,8 +729,8 @@ const npcList = [
     createNPC({
         persona: PersonaEnum.InfectedHumbleWoman,
         type: NPCTypesEnum.Infected,
-        portraitImgFileName: 'mulher_humilde_infectado',
-        backgroundImgFileName: 'mulher_humilde_infectado_fundo',
+        portraitImgFileName: 'infected-humble-woman',
+        backgroundImgFileName: 'infected-humble-woman-background',
         wants: [
             Items.Morphine(4), Items.ImmunityBoosters(3), Items.Tincture(2), Items.TincturePlus(3),
             Items.Antibiotic(7), Items.AntibioticPlus(10), Items.Painkiller(3, 8), Items.HomemadeAntibiotic(5, 9)
@@ -743,8 +743,8 @@ const npcList = [
     createNPC({
         persona: PersonaEnum.InfectedCommonMan,
         type: NPCTypesEnum.Infected,
-        portraitImgFileName: 'homem_padrao_infectado',
-        backgroundImgFileName: 'homem_padrao_infectado_fundo',
+        portraitImgFileName: 'infected-common-man',
+        backgroundImgFileName: 'infected-common-man-background',
         wants: [
             Items.AnyTincture(3), Items.ImmunityBoosters(3), Items.Morphine(4), Items.HomemadeAntibiotic(5, 9),
             Items.Antibiotic(7), Items.AntibioticPlus(10), Items.Painkiller(3, 8)
@@ -758,8 +758,8 @@ const npcList = [
     createNPC({
         persona: PersonaEnum.InfectedStylishWoman,
         type: NPCTypesEnum.Infected,
-        portraitImgFileName: 'mulher_estilosa_infectado',
-        backgroundImgFileName: 'mulher_estilosa_infectado_fundo',
+        portraitImgFileName: 'infected-stylish-woman',
+        backgroundImgFileName: 'infected-stylish-woman-background',
         wants: [
             Items.ImmunityBoosters(3), Items.Morphine(4), Items.Antibiotic(7), Items.AntibioticPlus(10),
             Items.Tincture(2), Items.TincturePlus(3), Items.HomemadeAntibiotic(5, 9), Items.Painkiller(3, 8)
@@ -772,8 +772,8 @@ const npcList = [
     createNPC({
         persona: PersonaEnum.InfectedStylishMan,
         type: NPCTypesEnum.Infected,
-        portraitImgFileName: 'homem_estiloso_infectado',
-        backgroundImgFileName: 'homem_estiloso_infectado_fundo',
+        portraitImgFileName: 'infected-stylish-man',
+        backgroundImgFileName: 'infected-stylish-man-background',
         wants: [
             Items.ImmunityBoosters(3), Items.Morphine(4), Items.Antibiotic(7), Items.AntibioticPlus(10)
         ],
@@ -785,8 +785,8 @@ const npcList = [
     createNPC({
         persona: PersonaEnum.InfectedClassyWoman,
         type: NPCTypesEnum.Infected,
-        portraitImgFileName: 'mulher_classe_infectado',
-        backgroundImgFileName: 'mulher_classe_infectado_fundo',
+        portraitImgFileName: 'infected-classy-woman',
+        backgroundImgFileName: 'infected-classy-woman-background',
         wants: [
             Items.ImmunityBoosters(3), Items.Morphine(4), Items.Antibiotic(7), Items.AntibioticPlus(10)
         ],
@@ -897,7 +897,7 @@ function openNPCSelectionScreen(npcType) {
                     + '<h2>' + getNPCTypeName(npcType) + '</h2>'
                 + '</div>'
                 + "<button id='npc-selection-back-button' onclick='backToNPCTypeSelectionScreen(this)'>"
-                    + "<img src='" + tradeAppImgBasePath + "botao-voltar.svg' alt='" + (isPageInPortuguese ? 'Voltar' : 'Back') + "'>"
+                    + "<img src='" + tradeAppImgBasePath + "back-button.svg' alt='" + (isPageInPortuguese ? 'Voltar' : 'Back') + "'>"
                 + '</button>'
             + '</header>'
             + npcButtonsHTML +
@@ -1045,10 +1045,10 @@ function openNPCTradeScreen(npcPersonaToShow) {
                 + "<img src='" + npcData.portraitImgPath + "' alt='" + npcData.name + "'>"
             + '</picture>'
             + "<button id='npc-trade-back-button' onclick='backToNPCSelectionScreen(" + npcData.type + ", this)'>"
-                + "<img src='" + tradeAppImgBasePath + "botao-voltar.svg' alt='" + (isPageInPortuguese ? 'Voltar' : 'Back') + "'>"
+                + "<img src='" + tradeAppImgBasePath + "back-button.svg' alt='" + (isPageInPortuguese ? 'Voltar' : 'Back') + "'>"
             + '</button>'
             + "<button id='npc-trade-reset-button' onclick='resetTrade(this)'>"
-                + "<img src='" + tradeAppImgBasePath + "botao-reset.svg' alt='" + (isPageInPortuguese ? 'Reiniciar troca' : 'Reset trade') + "'>"
+                + "<img src='" + tradeAppImgBasePath + "reset-button.svg' alt='" + (isPageInPortuguese ? 'Reiniciar troca' : 'Reset trade') + "'>"
             + '</button>'
             + "<div id='may-have-panel-div'>"
                 + "<header class='trade-panel-header'>"
@@ -1347,9 +1347,9 @@ function hideItemInfoModal() {
         const npcTypeCardsBasePath = basePath + 'assets/pages/trading/img/npc-type-cards/';
 
         const npcTypeCardImgPathList = [
-            npcTypeCardsBasePath + 'criancas.jpg',
-            npcTypeCardsBasePath + 'adultos.jpg',
-            npcTypeCardsBasePath + 'infectados.jpg'
+            npcTypeCardsBasePath + 'children.jpg',
+            npcTypeCardsBasePath + 'adults.jpg',
+            npcTypeCardsBasePath + 'infected.jpg'
         ];
 
         for (idx = 0; idx < npcTypeCardImgPathList.length; idx++) {
@@ -1382,13 +1382,13 @@ function hideItemInfoModal() {
 
         // App interface images
         const genericAppImgFileNames = [
-            'botao-fechar-item.svg',
+            'close-item-button.svg',
             'item-info-modal.svg',
-            'botao-voltar.svg',
-            'botao-reset.svg',
-            'fundo_botoes.jpg',
-            'fundo_menu_app.jpg',
-            'fundo_titulo.jpg'
+            'back-button.svg',
+            'reset-button.svg',
+            'buttons-background.jpg',
+            'app-menu-background.jpg',
+            'title-background.jpg'
         ];
 
         for (idx = 0; idx < genericAppImgFileNames.length; idx++) {

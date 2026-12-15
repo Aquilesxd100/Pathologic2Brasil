@@ -55,17 +55,17 @@ function playPausePainkillerCombinationsRotation(playPauseButton) {
     ];
 
     const healthyOrgansList = [
-        { type: OrganEnum.Kidney, fileName: 'rim', namePtBr: 'Rim', nameEn: 'Kidney' },
-        { type: OrganEnum.Liver, fileName: 'figado', namePtBr: 'Fígado', nameEn: 'Liver' },
-        { type: OrganEnum.Heart, fileName: 'coracao', namePtBr: 'Coração', nameEn: 'Heart' },
-        { type: OrganEnum.Brain, fileName: 'cerebro', namePtBr: 'Cérebro', nameEn: 'Brain' },
-        { type: OrganEnum.Blood, fileName: 'sangue', namePtBr: 'Sangue', nameEn: 'Blood' }
+        { type: OrganEnum.Kidney, fileName: 'kidney', namePtBr: 'Rim', nameEn: 'Kidney' },
+        { type: OrganEnum.Liver, fileName: 'liver', namePtBr: 'Fígado', nameEn: 'Liver' },
+        { type: OrganEnum.Heart, fileName: 'heart', namePtBr: 'Coração', nameEn: 'Heart' },
+        { type: OrganEnum.Brain, fileName: 'brain', namePtBr: 'Cérebro', nameEn: 'Brain' },
+        { type: OrganEnum.Blood, fileName: 'blood', namePtBr: 'Sangue', nameEn: 'Blood' }
     ]; 
 
     const painkillersList = [
-        { tinctureType: TinctureEnum.Yas, fileName: 'analgesico-yas', namePtBr: 'Analgésico "Yas"', nameEn: '"Yas" Painkiller' },
-        { tinctureType: TinctureEnum.Medrel, fileName: 'analgesico-medrel', namePtBr: 'Analgésico "Medrel"', nameEn: '"Medrel" Painkiller' },
-        { tinctureType: TinctureEnum.Zurkh, fileName: 'analgesico-zurkh', namePtBr: 'Analgésico "Zurkh"', nameEn: '"Zurkh" Painkiller' }
+        { tinctureType: TinctureEnum.Yas, fileName: 'painkiller-yas', namePtBr: 'Analgésico "Yas"', nameEn: '"Yas" Painkiller' },
+        { tinctureType: TinctureEnum.Medrel, fileName: 'painkiller-medrel', namePtBr: 'Analgésico "Medrel"', nameEn: '"Medrel" Painkiller' },
+        { tinctureType: TinctureEnum.Zurkh, fileName: 'painkiller-zurkh', namePtBr: 'Analgésico "Zurkh"', nameEn: '"Zurkh" Painkiller' }
     ];    
 
     const commonHerbsList = [
@@ -81,11 +81,11 @@ function playPausePainkillerCombinationsRotation(playPauseButton) {
     ];   
 
     const infectedOrgansList = [
-        { fileName: 'rim-infectado', namePtBr: 'Rim Infectado', nameEn: 'Infected Kidney' },
-        { fileName: 'figado-infectado', namePtBr: 'Fígado Infectado', nameEn: 'Infected Liver' },
-        { fileName: 'coracao-infectado', namePtBr: 'Coração Infectado', nameEn: 'Infected Heart' },
-        { fileName: 'cerebro-infectado', namePtBr: 'Cérebro Infectado', nameEn: 'Infected Brain' },
-        { fileName: 'sangue-infectado', namePtBr: 'Sangue Infectado', nameEn: 'Infected Blood' }
+        { fileName: 'infected-kidney', namePtBr: 'Rim Infectado', nameEn: 'Infected Kidney' },
+        { fileName: 'infected-liver', namePtBr: 'Fígado Infectado', nameEn: 'Infected Liver' },
+        { fileName: 'infected-heart', namePtBr: 'Coração Infectado', nameEn: 'Infected Heart' },
+        { fileName: 'infected-brain', namePtBr: 'Cérebro Infectado', nameEn: 'Infected Brain' },
+        { fileName: 'infected-blood', namePtBr: 'Sangue Infectado', nameEn: 'Infected Blood' }
     ];
 
 // |---------------------| 🔄 Ingredients/Combinations Rotation 🔄 |----------------------|
