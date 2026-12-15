@@ -1,0 +1,951 @@
+/* ========================================================================================================
+   | 📑 Page Content [DESKTOP] | ==========================================================================
+   ========================================================================================================  */
+
+/* |-----------------------------| 🔄 Trade App 🔄 |----------------------------------|💻|  */
+    section#trade-app-section {
+        height: 900rem;
+        background-color: #000000;
+        background-image: url('img/fundo_aplicativo.jpg');
+        background-size: 100% 100%;
+    }
+
+    #trade-app-section h2 {
+        font-family: batukapur;
+        font-size: calc(8px + 43rem);
+        letter-spacing: 3.1rem;
+        text-shadow: 5rem 0 0 rgb(0, 0, 0), -5rem 0 0 rgb(0, 0, 0), 0 5rem 0 rgb(0, 0, 0), 0 -5rem 0 rgb(0, 0, 0), 3rem 3rem 0 rgb(0, 0, 0), -3rem -3rem 0 rgb(0, 0, 0), 3rem -3rem 0 rgb(0, 0, 0), -3rem 3rem 0 rgb(0, 0, 0);
+        user-select: none;
+        -webkit-user-select: none;
+    }
+
+    .app-button-click-animation {
+        animation: app-button-click-animation 0.3s none;
+    }
+
+    @keyframes app-button-click-animation {
+        0% {
+            transform: scale(1);
+            -webkit-transform: scale(1);
+        }
+        50% {
+            transform: scale(0.9);
+            -webkit-transform: scale(0.9);
+        }
+        100% {
+            transform: scale(1);
+            -webkit-transform: scale(1);
+        }
+    }
+
+/* |--------------------------| ⏳ Loading Screen ⏳ |--------------------------------|💻|  */
+    div#loading-screen-div {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        display: table;
+        background-color: #0C0C0C;
+    }
+
+    #loading-screen-div div {
+        display: table-cell;
+        vertical-align: middle;
+        filter: drop-shadow(3rem 3rem 2.5rem rgba(0, 0, 0, 0.7));
+        -webkit-filter: drop-shadow(3rem 3rem 2.5rem rgba(0, 0, 0, 0.7));
+    }
+
+    #loading-screen-div img {
+        display: block;
+        margin: 0 auto;
+        width: 320rem;
+        min-width: 150px;
+        animation: loading-spinner-animation 1.2s cubic-bezier(0.6, 0.1, 0.4, 0.9) infinite;
+    }
+
+    @keyframes loading-spinner-animation {
+        100% {
+            transform: rotate(360deg);
+            -webkit-transform: rotate(360deg);
+        }
+    }
+
+/* |------------------| 🗂️ NPC Type Selection Screen (1st Screen) 🗂️ |----------------|💻|  */
+    div#npc-type-selection-screen-div {
+        padding: 36.5rem 20rem 20rem 20rem;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.5s 0.5s;
+    }
+
+    #npc-type-selection-screen-div.showing {
+        opacity: 1;
+        pointer-events: auto;
+        transition-delay: 0s;
+    }
+
+    header#npc-type-title-header {
+        margin: 7.3rem 0 32.5rem 0;
+        padding: 15rem 0;
+        border: 12rem solid #000000;
+        border-radius: 11rem;
+        background-image: url('img/fundo_menu_app.jpg');
+        background-size: contain;
+        background-repeat: repeat-x;
+    }
+
+    #npc-type-selection-screen-div button {
+        position: relative;
+        top: 0;
+        width: 420.5rem;
+        height: 620rem;
+        margin: 0 87rem;
+        border: 12rem solid #000000;
+        border-radius: 11rem;
+        background-color: #000000;
+        color: #FFFFFF;
+        font-family: batukapur;
+        font-size: calc(6px + 42rem);
+        text-shadow: 3.2rem 0 0 rgb(0, 0, 0), -3.2rem 0 0 rgb(0, 0, 0), 0 3.2rem 0 rgb(0, 0, 0), 0 -3.2rem 0 rgb(0, 0, 0), 1.6rem 1.6rem 0 rgb(0, 0, 0), -1.6rem -1.6rem 0 rgb(0, 0, 0), 1.6rem -1.6rem 0 rgb(0, 0, 0), -1.6rem 1.6rem 0 rgb(0, 0, 0);
+        letter-spacing: 1rem;
+        filter: grayscale(1);
+        -webkit-filter: grayscale(1);
+        user-select: none;
+        -webkit-user-select: none;
+    }
+
+    #npc-type-selection-screen-div button span {
+        position: absolute;
+        right: 18rem;
+        bottom: 18rem;
+        left: 18rem;
+    }
+
+    #npc-type-selection-screen-div button:hover {
+        filter: grayscale(0);
+        -webkit-filter: grayscale(0);
+        transform: scale(1.02);
+        -webkit-transform: scale(1.02);
+    }
+
+    .npc-type-button-click-animation {
+        animation: npc-type-button-click-animation 1s forwards;
+    }
+
+    @keyframes npc-type-button-click-animation {
+        0% {
+            transform: translateY(0) scale(1.02);
+            -webkit-transform: translateY(0) scale(1.02);
+            filter: grayscale(0);
+            -webkit-filter: grayscale(0);
+        }
+        50% {
+            transform: translateY(-20rem) scale(1.02);
+            -webkit-transform: translateY(-20rem) scale(1.02);
+            filter: grayscale(0);
+            -webkit-filter: grayscale(0);
+        }
+        100% {
+            transform: translateY(-20rem) scale(1.02);
+            -webkit-transform: translateY(-20rem) scale(1.02);
+            filter: grayscale(0);
+            -webkit-filter: grayscale(0);
+        }
+    }
+
+    button#npc-type-children-button {
+        background-image: url('img/npc-type-cards/criancas.jpg');
+    }
+
+    button#npc-type-adults-button {
+        background-image: url('img/npc-type-cards/adultos.jpg');
+    }
+
+    button#npc-type-infected-button {
+        background-image: url('img/npc-type-cards/infectados.jpg');
+    }
+
+    #npc-type-selection-screen-div button.unselected-button {
+        top: 30rem;
+        opacity: 0;
+        transition: top 0.5s, opacity 0.5s;
+    }
+
+/* |--------------------| 👥 NPC Selection Screen (2nd Screen) 👥 |-------------------|💻|  */
+    div#npc-selection-screen-div {
+        display: table-cell;
+        height: 900rem;
+        padding: 22rem 21rem 0 21rem;
+        vertical-align: middle;
+        pointer-events: none;
+    }
+
+    #npc-selection-screen-div.showing {
+        pointer-events: auto;
+    }
+
+    header#npc-selection-header {
+        position: relative;
+        margin-bottom: 30.5rem;
+        opacity: 0;
+        transition: opacity 0.5s;
+    }
+
+    #npc-selection-screen-div.showing #npc-selection-header {
+        opacity: 1;
+    }
+
+    div#npc-selection-title-div {
+        margin-right: 21rem;
+        padding: 15.2rem 0;
+        border: 12rem solid #000000;
+        border-radius: 11rem;
+        background-image: url('img/fundo_menu_app.jpg');
+        background-size: contain;
+        background-repeat: repeat-x;
+    }
+
+    button#npc-selection-back-button {
+        position: absolute;
+        top: 50%;
+        right: -12rem;
+        width: 148rem;
+        height: 148rem;
+        margin-top: -74rem;
+        border-radius: 50%;
+        background-color: #313131;
+        box-shadow: 0 0 13rem 6.5rem #000000;
+    }
+
+    #npc-selection-back-button img {
+        display: block;
+        width: 100%;
+        height: 100%;
+    }
+
+    #npc-selection-back-button:hover {
+        filter: brightness(1.35);
+        -webkit-filter: brightness(1.35);
+    }
+
+    #npc-selection-screen-div > button {
+        margin: 15rem;
+        border: 12rem solid #000000;
+        border-radius: 9.2rem;
+        background-color: #000000;
+        opacity: 0;
+        filter: grayscale(1);
+        -webkit-filter: grayscale(1);
+        transition: opacity 0.5s;
+    }
+
+    #npc-selection-screen-div > button:hover {
+        filter: grayscale(0);
+        -webkit-filter: grayscale(0);
+        transform: scale(1.04);
+        -webkit-transform: scale(1.04);
+    }
+
+    #npc-selection-screen-div.showing > button {
+        opacity: 1;
+    }
+
+    #npc-selection-screen-div.children-selection-screen > button {
+        width: 402rem;
+        height: 310rem;
+    }
+
+    /* Keep three Kids Portraits and four Infected Portraits per Row */
+    #npc-selection-screen-div.children-selection-screen, #npc-selection-screen-div.infected-selection-screen {
+        padding-right: 170.8rem;
+        padding-left: 170.8rem;
+    }
+    #npc-selection-screen-div.children-selection-screen #npc-selection-header, #npc-selection-screen-div.infected-selection-screen #npc-selection-header {
+        margin-right: -150rem;
+        margin-left: -150rem;
+    }
+
+    #npc-selection-screen-div.adults-selection-screen > button {
+        width: 295rem;
+        height: 230rem;
+    }
+
+    #npc-selection-screen-div.infected-selection-screen > button {
+        width: 320rem;
+        height: 250rem;
+    }
+
+    .npc-button-click-animation {
+        animation: npc-button-click-animation 950ms forwards;
+    }
+
+    @keyframes npc-button-click-animation {
+        0% {
+            transform: scale(1.04);
+            -webkit-transform: scale(1.04);
+            filter: grayscale(0);
+            -webkit-filter: grayscale(0);
+            opacity: 1;
+        }
+        50% {
+            transform: scale(1.1);
+            -webkit-transform: scale(1.1);
+            filter: grayscale(0);
+            -webkit-filter: grayscale(0);
+            opacity: 1;
+        }
+        100% {
+            transform: scale(1.1);
+            -webkit-transform: scale(1.1);
+            filter: grayscale(0);
+            -webkit-filter: grayscale(0);
+            opacity: 0;
+        }
+    }
+
+/* |----------------------| 🤝 NPC Trade Screen (3rd Screen) 🤝 |---------------------|💻|  */
+    div#npc-trade-screen-div {
+        height: 900rem;
+        /* Needed to make both the second and the third screens at the same position during the transition */
+        margin-bottom: -900rem;
+        overflow: hidden;
+        background-color: #000000;
+        background-size: 1525rem 100%;
+        background-position: center;
+        pointer-events: none;
+        transition: background-size 0.5s;
+    }
+
+    #npc-trade-screen-div.showing {
+        background-size: 878rem 100%;
+        pointer-events: auto;
+    }
+
+    /* Used to produce the transition animation */
+    #npc-trade-screen-div.blurred-screen {
+        background-size: 878rem 100%;
+        filter: blur(6px) grayscale(1);
+        -webkit-filter: blur(6px) grayscale(1);
+        transition: filter 0.4s, -webkit-filter 0.4s;
+    }
+    #npc-trade-screen-div::before {
+        content: '';
+        position: absolute;
+        right: 0;
+        left: 0;
+        width: 1524.5rem;
+        height: 100%;
+        margin: 0 auto;
+        background-image: url('img/fundo_aplicativo.jpg');
+        background-size: 100% 100%;
+        transition: width 0.5s, opacity 0.5s;
+    }
+
+    #npc-trade-screen-div.showing::before {
+        width: 878rem;
+        opacity: 0;
+    }
+
+    #npc-trade-screen-div.blurred-screen::before {
+        width: 878rem;
+        opacity: 0;
+        transition: none;
+    }
+
+    #npc-trade-screen-div > * {
+        opacity: 0;
+        transition: opacity 0.4s;
+    }
+
+    #npc-trade-screen-div.showing > * {
+        opacity: 1;
+        transition: opacity 0.3s 530ms;
+    }
+
+    picture#npc-trade-portrait-mobile {
+        display: none;
+    }
+
+    button#npc-trade-back-button, button#npc-trade-reset-button {
+        position: absolute;
+        bottom: 13rem;
+        width: 148rem;
+        height: 148rem;
+        border-radius: 50%;
+        background-color: #313131;
+        box-shadow: 0 0 13rem 6.5rem #000000;
+        user-select: none;
+        -webkit-user-select: none;
+    }
+
+    #npc-trade-back-button {
+        left: 21rem;
+    }
+
+    #npc-trade-reset-button {
+        left: 215rem;
+    }
+
+    #npc-trade-back-button img, #npc-trade-reset-button img {
+        display: block;
+        width: 100%;
+        height: 100%;
+    }
+
+    #npc-trade-back-button:hover, #npc-trade-reset-button:hover {
+        filter: brightness(1.35);
+        -webkit-filter: brightness(1.35);
+    }
+
+    div#may-have-panel-div, div#wants-panel-div {
+        width: 620.5rem;
+        background-color: #191818;
+    }
+
+    #may-have-panel-div {
+        float: left;
+        border-right: 12rem solid #000000;
+        border-bottom: 12rem solid #000000;
+        border-radius: 0 0 15.5rem 0;
+    }
+
+    #wants-panel-div {
+        float: right;
+        border-bottom: 12rem solid #000000;
+        border-left: 12rem solid #000000;
+        border-radius: 0 0 0 15.5rem;
+    }
+
+    header.trade-panel-header {
+        padding: 12.5rem 8.5rem 8.5rem 8.5rem;
+        border-bottom: 12rem solid #000000;
+        background-image: url('img/fundo_menu_app.jpg');
+        background-size: cover;
+    }
+
+    div.trade-item-div {
+        position: relative;
+        display: inline-block;
+        width: 130rem;
+        height: 130rem;
+        margin: 9rem;
+        border: 2.5rem solid #292929;
+    }
+
+    .trade-item-div:hover {
+        border-color: #DDDDDD;
+        filter: brightness(1.1);
+        -webkit-filter: brightness(1.1);
+        z-index: 1;
+    }
+
+    p.trade-item-quantity {
+        position: absolute;
+        right: 8.3rem;
+        bottom: 2.1rem;
+        font-size: calc(10px + 30rem);
+        font-weight: bold;
+        text-shadow: 2.6rem 0 0 rgb(0, 0, 0), -2.6rem 0 0 rgb(0, 0, 0), 0 2.6rem 0 rgb(0, 0, 0), 0 -2.6rem 0 rgb(0, 0, 0), 1.3rem 1.3rem 0 rgb(0, 0, 0), -1.3rem -1.3rem 0 rgb(0, 0, 0), 1.3rem -1.3rem 0 rgb(0, 0, 0), -1.3rem 1.3rem 0 rgb(0, 0, 0);
+        pointer-events: none;
+        user-select: none;
+        -webkit-user-select: none;
+    }
+
+    button.remove-trade-item-button {
+        position: absolute;
+        top: -2.1rem;
+        right: -2.1rem;
+        display: none;
+        width: calc(12px + 19.5rem);
+        height: calc(12px + 19.5rem);
+        border: 1px solid #292929;
+        background-color: #292929;
+        background-image: url('img/botao-fechar-item.svg');
+        filter: grayscale(1);
+        -webkit-filter: grayscale(1);
+    }
+
+    .remove-trade-item-button:hover {
+        filter: grayscale(0);
+        -webkit-filter: grayscale(0);
+    }
+
+    .selected-trade-item-div .remove-trade-item-button {
+        display: block;
+    }
+
+    div#trade-counter-div {
+        position: absolute;
+        left: 50%;
+        bottom: 0;
+        width: calc(62px + 150rem);
+        margin-left: calc(-31px - 75rem);
+        border: 12rem solid #000000;
+        border-bottom-width: 0;
+        border-radius: 30rem 30rem 0 0;
+        background-color: #191818;
+    }
+
+    #trade-counter-div p {
+        font-size: calc(32px + 40rem);
+        letter-spacing: 2.1rem;
+        text-shadow: 3rem 0 0 rgb(0, 0, 0), -3rem 0 0 rgb(0, 0, 0), 0 3rem 0 rgb(0, 0, 0), 0 -3rem 0 rgb(0, 0, 0), 2.1rem 2.1rem 0 rgb(0, 0, 0), -2.1rem -2.1rem 0 rgb(0, 0, 0), 2.1rem -2.1rem 0 rgb(0, 0, 0), -2.1rem 2.1rem 0 rgb(0, 0, 0), 0 0 1.5rem rgb(0, 0, 0);
+        user-select: none;
+        -webkit-user-select: none;
+    }
+
+    .green-color {
+        color: #00FF00;
+    }
+
+    .red-color {
+        color: #FF0000;
+    }
+
+    /* Overly complicated calc values to keep the SVG's aspect ratio, so that no distortion happens */
+    div#item-info-modal-wrapper {
+        position: absolute;
+        width: calc(110px + 330rem);
+        height: calc(52px + 156rem);
+        opacity: 0;
+        pointer-events: none;
+        z-index: 2;
+        transition: opacity 0.5s;
+    }
+
+    #item-info-modal-wrapper.showing-item-info-modal {
+        opacity: 1;
+    }
+
+    #item-info-modal-wrapper::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image: url('img/item-info-modal.svg');
+        background-size: 100% 100%;
+    }
+
+    #item-info-modal-wrapper.tail-on-right {
+        left: 30%;
+        margin-left: calc(-105px - 315rem);
+    }
+
+    #item-info-modal-wrapper.tail-on-left {
+        left: 70%;
+        margin-left: calc(-5px - 14rem);
+    }
+
+    #item-info-modal-wrapper.tail-on-left::before {
+        transform: scaleX(-1);
+        -webkit-transform: scaleX(-1);
+    }
+
+    #item-info-modal-wrapper.tail-on-bottom {
+        top: 30%;
+        margin-top: calc(-52px - 154rem);
+        padding: calc(2.5px + 7rem) calc(4.5px + 14rem) calc(13px + 40rem) calc(5px + 14rem);
+    }
+
+    #item-info-modal-wrapper.tail-on-top {
+        top: 70%;
+        margin-top: calc(-0.5px - 1.5rem);
+        padding: calc(13px + 40rem) calc(5px + 14rem) calc(2.3px + 7rem) calc(5px + 14rem);
+    }
+
+    #item-info-modal-wrapper.tail-on-top::before {
+        transform: scaleY(-1);
+        -webkit-transform: scaleY(-1);
+    }
+
+    #item-info-modal-wrapper.tail-on-left.tail-on-top::before {
+        transform: scale(-1, -1);
+        -webkit-transform: scale(-1, -1);
+    }
+
+    #item-info-modal-wrapper table {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        border-collapse: collapse;
+    }
+
+    #item-info-modal-wrapper th, #item-info-modal-wrapper td {
+        padding: calc(1.5px + 5rem) calc(3px + 8.5rem);
+        font-size: calc(8px + 24rem);
+        text-shadow: 1.8rem 0 0 rgb(0, 0, 0), -1.8rem 0 0 rgb(0, 0, 0), 0 1.8rem 0 rgb(0, 0, 0), 0 -1.8rem 0 rgb(0, 0, 0), 0.9rem 0.9rem 0 rgb(0, 0, 0), -0.9rem -0.9rem 0 rgb(0, 0, 0), 0.9rem -0.9rem 0 rgb(0, 0, 0), -0.9rem 0.9rem 0 rgb(0, 0, 0);
+        text-align: left;
+        user-select: none;
+        -webkit-user-select: none;
+    }
+
+    #item-info-modal-wrapper th {
+        border-right: 3.6rem solid #FFFFFF;
+        font-family: frizquadrata;
+    }
+
+    #item-info-modal-wrapper tr:first-child th, #item-info-modal-wrapper tr:first-child td {
+        border-bottom: 3.6rem solid #FFFFFF;
+    }
+
+    #item-info-modal-wrapper tr:first-child td {
+        width: calc(68px + 205rem);
+    }
+
+/* |-------------------------------| 📝 Details 📝 |----------------------------------|💻|  */
+    .text-with-image-wrapper img {
+        width: 300rem;
+    }
+
+/* ========================================================================================================
+   | 📑 Page Content [MOBILE] | ===========================================================================
+   ========================================================================================================  */
+
+/* |-----------------------------| 🔄 Trade App 🔄 |----------------------------------|📱|  */
+
+@media screen and (max-width: 800px) {
+    section#trade-app-section {
+        height: auto;
+        /* Without a min-height, this container remains empty while the content loads  */
+        min-height: calc(280px + 360rem);
+        /* Uses an additional infinite Sky Background to fill the remaining vertical space  */
+        background-image: url('img/fundo_aplicativo_mobile.jpg'), url('img/fundo_aplicativo_mobile_top.jpg');
+        background-size: 100% 473px, 100% 408px;
+        background-repeat: no-repeat, repeat-y;
+        background-position: 0 100%, 0 calc(100% - 473px);
+    }
+
+    #trade-app-section h2 {
+        font-size: calc(17.5px + 45rem);
+        letter-spacing: calc(0.9px + 2.3rem);
+        text-shadow: 1.9px 0 0 rgb(0, 0, 0), -1.9px 0 0 rgb(0, 0, 0), 0 1.9px 0 rgb(0, 0, 0), 0 -1.9px 0 rgb(0, 0, 0), 0.9px 0.9px 0 rgb(0, 0, 0), -0.9px -0.9px 0 rgb(0, 0, 0), 0.9px -0.9px 0 rgb(0, 0, 0), -0.9px 0.9px 0 rgb(0, 0, 0);
+    }
+}
+
+/* |--------------------------| ⏳ Loading Screen ⏳ |--------------------------------|📱|  */
+
+@media screen and (max-width: 800px) {
+    #loading-screen-div div {
+        filter: drop-shadow(2px 2px 2px rgba(0, 0, 0, 0.7));
+        -webkit-filter: drop-shadow(2px 2px 2px rgba(0, 0, 0, 0.7));
+    }
+
+    #loading-screen-div img {
+        width: calc(105px + 270rem);
+    }
+}
+
+/* |------------------| 🗂️ NPC Type Selection Screen (1st Screen) 🗂️ |----------------|📱|  */
+
+@media screen and (max-width: 800px) {
+    div#npc-type-selection-screen-div {
+        padding: calc(14px + 36rem) 0;
+        transition-delay: 0.3s;
+    }
+
+    header#npc-type-title-header {
+        width: calc(90% + 10px);
+        margin: 0 auto calc(7px + 18rem) auto;
+        padding: calc(7px + 18rem) calc(3.5px + 9rem);
+        border-width: 6px;
+        border-radius: 8px;
+        background-image: url('img/fundo_titulo.jpg');
+        background-size: auto 100%;
+    }
+
+    #npc-type-selection-screen-div button {
+        display: block;
+        width: 73%;
+        max-width: 352px;
+        height: auto;
+        margin: calc(5.6px + 14.4rem) auto;
+        padding: calc(7px + 18rem);
+        border-width: 6px;
+        border-radius: 10px;
+        background-image: url('img/fundo_botoes.jpg');
+        background-size: auto 100%;
+        background-repeat: repeat-x;
+        color: #EAEADF;
+        font-size: calc(17.5px + 45rem);
+        letter-spacing: calc(0.9px + 2.3rem);
+        text-shadow: 1.9px 0 0 rgb(0, 0, 0), -1.9px 0 0 rgb(0, 0, 0), 0 1.9px 0 rgb(0, 0, 0), 0 -1.9px 0 rgb(0, 0, 0), 0.9px 0.9px 0 rgb(0, 0, 0), -0.9px -0.9px 0 rgb(0, 0, 0), 0.9px -0.9px 0 rgb(0, 0, 0), -0.9px 0.9px 0 rgb(0, 0, 0);
+        filter: brightness(0.9);
+        -webkit-filter: brightness(0.9);
+    }
+
+    #npc-type-selection-screen-div button span {
+        position: static;
+    }
+
+    #npc-type-selection-screen-div button:hover {
+        filter: brightness(0.9);
+        -webkit-filter: brightness(0.9);
+        transform: none;
+        -webkit-transform: none;
+    }
+
+    #npc-type-selection-screen-div button.unselected-button {
+        top: 0;
+        opacity: 1;
+    }
+
+    .npc-type-button-click-animation {
+        animation: npc-type-button-mobile-click-animation 0.3s none;
+    }
+
+    @keyframes npc-type-button-mobile-click-animation {
+        0% {
+            transform: scale(1);
+            -webkit-transform: scale(1);
+        }
+        50% {
+            transform: scale(0.9);
+            -webkit-transform: scale(0.9);
+        }
+        100% {
+            transform: scale(1);
+            -webkit-transform: scale(1);
+        }
+    }
+}
+
+/* |--------------------| 👥 NPC Selection Screen (2nd Screen) 👥 |-------------------|📱|  */
+
+@media screen and (max-width: 800px) {
+    div#npc-selection-screen-div {
+        display: block;
+        height: auto;
+        padding: 20px 0 calc(20px + 40rem) 0;
+    }
+
+    header#npc-selection-header {
+        width: calc(1539rem + 29.3px);
+        margin: 0 auto 10px auto;
+    }
+
+    div#npc-selection-title-div {
+        margin-right: 20px;
+        padding: 10px 5px;
+        border-width: 6px;
+        border-radius: 8px;
+        background-image: url('img/fundo_titulo.jpg');
+        background-size: auto 100%;
+    }
+
+    button#npc-selection-back-button {
+        right: calc(9.6rem - 3.6px);
+        width: 233rem;
+        height: 233rem;
+        margin-top: 0;
+        min-width: 62.1px;
+        min-height: 62.1px;
+        max-width: 77.7px;
+        max-height: 77.7px;
+        box-shadow: 0 0 7px 3.5px #000000;
+        transform: translateY(-50%);
+        -webkit-transform: translateY(-50%);
+    }
+
+    #npc-selection-back-button.app-button-click-animation {
+        animation: npc-selection-back-button-mobile-click-animation 0.3s none;
+    }
+
+    @keyframes npc-selection-back-button-mobile-click-animation {
+        0% {
+            transform: translateY(-50%) scale(1);
+            -webkit-transform: translateY(-50%) scale(1);
+        }
+        50% {
+            transform: translateY(-50%) scale(0.9);
+            -webkit-transform: translateY(-50%) scale(0.9);
+        }
+        100% {
+            transform: translateY(-50%) scale(1);
+            -webkit-transform: translateY(-50%) scale(1);
+        }
+    }
+
+    #npc-selection-screen-div > button {
+        min-width: 129px;
+        min-height: 100.7px;
+        margin: 5px;
+        border-width: 6px;
+        border-radius: 5px;
+        filter: grayscale(0);
+        -webkit-filter: grayscale(0);
+    }
+
+    #npc-selection-screen-div > button:hover {
+        transform: none;
+        -webkit-transform: none;
+    }
+
+    .npc-button-click-animation {
+        animation-duration: 0.75s;
+    }
+
+    #npc-selection-screen-div.children-selection-screen > button {
+        width: calc(481rem + 10px);
+        height: calc(362.5rem + 11px);
+        border-width: 7px;
+    }
+
+    #npc-selection-screen-div.children-selection-screen, #npc-selection-screen-div.infected-selection-screen {
+        padding-right: 0;
+        padding-left: 0;
+    }
+
+    #npc-selection-screen-div.children-selection-screen #npc-selection-header, #npc-selection-screen-div.infected-selection-screen #npc-selection-header {
+        margin-right: auto;
+        margin-left: auto;
+    }
+
+    #npc-selection-screen-div.adults-selection-screen > button {
+        width: calc(375.1rem + 10.9px);
+        height: calc(282.7rem + 11.7px);
+    }
+
+    #npc-selection-screen-div.infected-selection-screen > button {
+        width: calc(404rem + 10.7px);
+        height: calc(304.5rem + 11.5px);
+    }
+}
+
+/* |----------------------| 🤝 NPC Trade Screen (3rd Screen) 🤝 |---------------------|📱|  */
+
+@media screen and (max-width: 800px) {
+    div#npc-trade-screen-div {
+        height: auto;
+        margin-bottom: 0;
+        background-color: transparent;
+        background-size: 0 0;
+        padding: 10px 14px 20px 14px;
+    }
+
+    /* The NPC image remains hidden because the mobile version doesn't use it  */
+    #npc-trade-screen-div.showing {
+        background-size: 0 0;
+    }
+    #npc-trade-screen-div.blurred-screen {
+        background-size: 0 0;
+    }
+
+    #npc-trade-screen-div::before {
+        display: none;
+    }
+
+    #npc-trade-screen-div > * {
+        transition: opacity 0.6s;
+    }
+
+    #npc-trade-screen-div.showing > * {
+        transition: opacity 0.4s;
+    }
+
+    picture#npc-trade-portrait-mobile {
+        display: block;
+        width: 100%;
+        max-width: 480px;
+        margin: 0 auto 5px auto;
+    }
+
+    #npc-trade-portrait-mobile img {
+        display: block;
+        width: 100%;
+        border: 6px solid #000000;
+        border-radius: 10px;
+        background-color: #000000;
+    }
+
+    button#npc-trade-back-button, button#npc-trade-reset-button {
+        position: static;
+        vertical-align: top;
+        width: calc(86px + 150rem);
+        height: calc(58px + 98rem);
+        min-width: 110px;
+        min-height: 74px;
+        margin: 11px 7px;
+        border-radius: 12.5px;
+        box-shadow: 0 0 10px 5px #000000;
+    }
+
+    div#may-have-panel-div, div#wants-panel-div {
+        float: none;
+        width: 100%;
+        max-width: 604px;
+        margin: 0 auto;
+        border: 6px solid #000000;
+        border-radius: 15px;
+        overflow: hidden;
+    }
+
+    header.trade-panel-header {
+        border-bottom-width: 6px;
+    }
+
+    #npc-trade-screen-div .trade-panel-header h2 {
+        font-size: calc(24px + 50rem);
+        padding: 5px;
+    }
+
+    div.trade-item-div {
+        width: calc(524rem - 10px); /* Minus Margins */
+        height: calc(524rem - 10px); /* Minus Margins */
+        max-width: 138px;
+        max-height: 138px;
+        margin: 5px;
+        border-width: 2px;
+    }
+
+    .trade-item-div:hover {
+        border-color: #292929;
+        filter: none;
+        -webkit-filter: none;
+    }
+
+    p.trade-item-quantity {
+        right: 5px;
+        bottom: 2px;
+        font-size: calc(20px + 50rem);
+        text-shadow: 1.9px 0 0 rgb(0, 0, 0), -1.9px 0 0 rgb(0, 0, 0), 0 1.9px 0 rgb(0, 0, 0), 0 -1.9px 0 rgb(0, 0, 0), 0.9px 0.9px 0 rgb(0, 0, 0), -0.9px -0.9px 0 rgb(0, 0, 0), 0.9px -0.9px 0 rgb(0, 0, 0), -0.9px 0.9px 0 rgb(0, 0, 0);
+    }
+
+    button.remove-trade-item-button {
+        top: -2px;
+        right: -2px;
+        width: 125rem;
+        height: 125rem;
+        min-width: 24px;
+        min-height: 24px;
+        filter: none;
+        -webkit-filter: none;
+    }
+
+    div#item-info-modal-wrapper {
+        display: none;
+    }
+
+    div#trade-counter-div {
+        position: static;
+        width: 100%;
+        max-width: 604px;
+        margin: 10px auto;
+        border-width: 6px;
+        border-radius: 20px;
+    }
+
+    #trade-counter-div p {
+        font-size: calc(30px + 63rem);
+        letter-spacing: 2px;
+        text-shadow: 2.2px 0 0 rgb(0, 0, 0), -2.2px 0 0 rgb(0, 0, 0), 0 2.2px 0 rgb(0, 0, 0), 0 -2.2px 0 rgb(0, 0, 0), 1.1px 1.1px 0 rgb(0, 0, 0), -1.1px -1.1px 0 rgb(0, 0, 0), 1.1px -1.1px 0 rgb(0, 0, 0), -1.1px 1.1px 0 rgb(0, 0, 0);
+    }
+}
+
+/* |-------------------------------| 📝 Details 📝 |----------------------------------|📱|  */
+
+@media screen and (max-width: 800px) {
+    .text-with-image-wrapper picture:not(:only-of-type) img {
+        width: 550rem;
+    }
+}
