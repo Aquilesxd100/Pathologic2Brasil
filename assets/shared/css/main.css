@@ -37,6 +37,14 @@ html {
 	min-height: 100vh;
 }
 
+/* Keeps everything hidden until the page is loaded */
+html:not(.page-loaded) {
+	background-color: #FFFFFF;
+}
+html:not(.page-loaded) body {
+	visibility: hidden;
+}
+
 div, button {
 	background-size: 100% 100%;
 	background-repeat: no-repeat;
@@ -1126,5 +1134,367 @@ a:hover {
             height: calc(20px + 50rem);
             margin-right: 4px;
             vertical-align: -7.5px;
+        }
+    }
+
+/* ========================================================================================================
+   | ⏳ Skeleton Loading Screen [DESKTOP] | ===============================================================
+   ========================================================================================================  */
+
+    /* |-------------------------------| 🖥️ Overlay 🖥️ |----------------------------------|💻|  */
+
+        div#skeleton-loading-screen {
+            display: none;
+            visibility: visible;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 20;
+            background-color: #111111;
+            cursor: wait;
+        }
+
+        html.showing-skeleton-loading-screen {
+            overflow: hidden;
+        }
+
+        html.showing-skeleton-loading-screen #skeleton-loading-screen {
+            display: block;
+        }
+
+        div.skeleton-animated-bar {
+            background-color: #2C2C2C;
+            background-image: linear-gradient(90deg, #2C2C2C 0%, #2C2C2C 40%, #404040 50%, #2C2C2C 60%, #2C2C2C 100%);
+            background-image: -webkit-linear-gradient(left, #2C2C2C 0%, #2C2C2C 40%, #404040 50%, #2C2C2C 60%, #2C2C2C 100%);
+            background-size: 300% 100%;
+            background-attachment: fixed;
+            animation: skeleton-shimmer-animation 1.8s linear infinite;
+        }
+
+        @keyframes skeleton-shimmer-animation {
+            0% { background-position: 100% 0; }
+            70% { background-position: 0 0; }
+            100% { background-position: 0 0; }
+        }
+
+    /* |--------------------------------| 🖼️ Banner 🖼️ |----------------------------------|💻|  */
+
+        div#skeleton-banner {
+            height: 323rem;
+            padding-top: 77rem;
+            background-color: #0C0C0C;
+        }
+
+        #skeleton-banner div:nth-child(1) {
+            width: 573rem;
+            height: 73rem;
+            margin: 0 auto 21rem auto;
+        }
+
+        #skeleton-banner div:nth-child(2) {
+            width: 417rem;
+            height: 73rem;
+            margin: 0 auto;
+        }
+
+    /* |---------------------------------| 🧭 Menu 🧭 |-----------------------------------|💻|  */
+
+        div#skeleton-menu {
+            padding-top: 20rem;
+            text-align: center;
+            font-size: 0;
+        }
+
+        #skeleton-menu div {
+            display: inline-block;
+            height: 73rem;
+            margin: 0 11rem;
+            border-radius: 15rem;
+        }
+
+        #skeleton-menu div:nth-child(1) {
+            width: 410rem;
+        }
+
+        #skeleton-menu div:nth-child(2) {
+            width: 462rem;
+        }
+
+        #skeleton-menu div:nth-child(3) {
+            width: 475rem;
+        }
+
+        #skeleton-menu div:nth-child(4) {
+            width: 527rem;
+        }
+
+    /* |-------------------------------| 📄 Articles 📄 |---------------------------------|💻|  */
+
+        div.skeleton-article {
+            margin: 23rem 42rem 0 42rem;
+            padding: 21rem 82rem 59rem 82rem;
+            background-color: #1B1B1B;
+        }
+
+        .skeleton-article + .skeleton-article {
+            margin-top: 39rem;
+        }
+
+        .skeleton-article > div:first-child {
+            width: 667rem;
+            height: 66rem;
+            margin: 0 auto 44rem auto;
+            border-radius: 6rem;
+        }
+
+        div.skeleton-article-line-bar {
+            height: 39rem;
+            margin-top: 20rem;
+        }
+
+        .skeleton-article-line-bar:last-child {
+            width: 70%;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .skeleton-article:nth-child(4) > div:first-child {
+            width: 500rem;
+        }
+
+    /* |-------------------------------| 🎠 Carousel 🎠 |---------------------------------|💻|  */
+
+        div#skeleton-carousel-wrapper {
+            text-align: center;
+            font-size: 0;
+        }
+
+        #skeleton-carousel-wrapper div {
+            display: inline-block;
+            width: 540rem;
+            height: 300rem;
+            margin: 0 18rem;
+            border-radius: 6rem;
+        }
+
+    /* |---------------------------| 🍞 Introduction Picture 🍞 |------------------------|💻|  */
+
+        .skeleton-article:nth-child(5) .skeleton-article-line-bar {
+            width: 75%;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        div#skeleton-introduction-pictures {
+            margin-top: 40rem;
+            text-align: center;
+            font-size: 0;
+        }
+
+        #skeleton-introduction-pictures div {
+            display: inline-block;
+            width: 1500rem;
+            height: 500rem;
+            border-radius: 6rem;
+        }
+
+        #skeleton-introduction-pictures div:nth-child(2) {
+            display: none;
+        }
+
+    /* |---------------------------| 🖼️ Text With Image 🖼️ |-----------------------------|💻|  */
+
+        div#skeleton-text-with-image-picture-bar {
+            float: left;
+            width: 360rem;
+            height: 220rem;
+            margin-right: 50rem;
+            border-radius: 6rem;
+        }
+
+        .skeleton-article:nth-child(6) .skeleton-article-line-bar:nth-child(-n+5) {
+            overflow: hidden;
+            height: 60rem;
+        }
+
+        .skeleton-article:nth-child(6) .skeleton-article-line-bar:nth-child(5) {
+            margin-right: 300rem;
+        }
+
+        .skeleton-article:nth-child(6) .skeleton-article-line-bar:nth-child(6) {
+            margin-top: 45rem;
+        }
+
+        .skeleton-article:nth-child(6) .skeleton-article-line-bar:nth-child(n+6) {
+            width: 85%;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .skeleton-article:nth-child(6) .skeleton-article-line-bar:last-child {
+            width: 60%;
+        }
+
+/* ========================================================================================================
+   | ⏳ Skeleton Loading Screen [MOBILE] | ================================================================
+   ========================================================================================================  */
+
+    /* |--------------------------------| 🖼️ Banner 🖼️ |----------------------------------|📱|  */
+
+    @media screen and (max-width: 800px) {
+        div#skeleton-banner {
+            height: 470rem;
+            padding-top: 115rem;
+        }
+
+        #skeleton-banner div:nth-child(1) {
+            width: 1000rem;
+            height: 100rem;
+            margin-bottom: 40rem;
+        }
+
+        #skeleton-banner div:nth-child(2) {
+            width: 730rem;
+            height: 100rem;
+        }
+    }
+
+    /* |---------------------------------| 🧭 Menu 🧭 |-----------------------------------|📱|  */
+
+    @media screen and (max-width: 800px) {
+        div#skeleton-menu {
+            height: 340rem;
+            padding-top: 63rem;
+            text-align: left;
+            background-color: #161616;
+        }
+
+        #skeleton-menu div {
+            height: 194rem;
+            margin: 0 0 0 69rem;
+            border-radius: 6px;
+            vertical-align: top;
+        }
+
+        #skeleton-menu div:nth-child(1) {
+            width: 331rem;
+        }
+
+        #skeleton-menu div:nth-child(2), #skeleton-menu div:nth-child(3) {
+            display: none;
+        }
+
+        #skeleton-menu div:nth-child(4) {
+            width: 1018rem;
+            height: 181rem;
+            margin-left: 513rem;
+        }
+    }
+
+    /* |-------------------------------| 📄 Articles 📄 |---------------------------------|📱|  */
+
+    @media screen and (max-width: 800px) {
+        div.skeleton-article {
+            margin: calc(11px + 28rem) calc(8px + 21rem) 0;
+            padding: calc(11px + 28rem);
+            padding-top: calc(5px + 14rem);
+        }
+
+        .skeleton-article + .skeleton-article {
+            margin-top: calc(11px + 28rem);
+        }
+
+        .skeleton-article > div:first-child {
+            width: 1300rem;
+            height: calc(18px + 46rem);
+            margin-bottom: calc(8px + 21rem);
+            border-radius: 4px;
+        }
+
+        div.skeleton-article-line-bar {
+            height: calc(12px + 32rem);
+            margin-top: calc(4px + 10rem);
+        }
+
+        div.skeleton-article:nth-child(3) {
+            padding-top: calc(11px + 28rem);
+            padding-bottom: calc(16px + 43rem);
+        }
+
+        .skeleton-article:nth-child(3) > div:first-child {
+            margin-bottom: calc(14px + 36rem);
+        }
+
+        .skeleton-article:nth-child(3) .skeleton-article-line-bar {
+            margin-top: calc(7px + 18rem);
+        }
+
+        .skeleton-article:nth-child(4) > div:first-child {
+            width: 1000rem;
+            height: calc(22px + 58rem);
+        }
+    }
+
+    /* |-------------------------------| 🎠 Carousel 🎠 |---------------------------------|📱|  */
+
+    @media screen and (max-width: 800px) {
+        #skeleton-carousel-wrapper div {
+            display: block;
+            width: 75%;
+            height: 620rem;
+            margin: 0 auto;
+            border-radius: 4px;
+        }
+
+        #skeleton-carousel-wrapper div:nth-child(2), #skeleton-carousel-wrapper div:nth-child(3) {
+            display: none;
+        }
+    }
+
+    /* |---------------------------| 🍞 Introduction Picture 🍞 |------------------------|📱|  */
+
+    @media screen and (max-width: 800px) {
+        .skeleton-article:nth-child(5) .skeleton-article-line-bar {
+            width: 100%;
+        }
+
+        div#skeleton-introduction-pictures {
+            margin-top: calc(8px + 21rem);
+        }
+
+        #skeleton-introduction-pictures div {
+            width: 48%;
+            height: 560rem;
+            border-radius: 4px;
+        }
+
+        #skeleton-introduction-pictures div:nth-child(2) {
+            display: inline-block;
+            margin-left: 4%;
+        }
+    }
+
+    /* |---------------------------| 🖼️ Text With Image 🖼️ |-----------------------------|📱|  */
+
+    @media screen and (max-width: 800px) {
+        div#skeleton-text-with-image-picture-bar {
+            width: 600rem;
+            height: 420rem;
+            border-radius: 4px;
+        }
+
+        .skeleton-article:nth-child(6) .skeleton-article-line-bar:nth-child(-n+5) {
+            height: 120rem;
+            margin-top: 30rem;
+        }
+
+        .skeleton-article:nth-child(6) .skeleton-article-line-bar:nth-child(5) {
+            margin-right: 250rem;
+        }
+
+        .skeleton-article:nth-child(6) .skeleton-article-line-bar:nth-child(6) {
+            margin-top: calc(10px + 25rem);
         }
     }

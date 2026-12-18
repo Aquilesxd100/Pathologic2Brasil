@@ -84,6 +84,125 @@
 		+ (isOnGitHub ? '/Pathologic2Brasil' : '')
 		+ '/assets/shared/P2B-Template';
 
+	/**
+	* Removes the skeleton loading screen.
+	*/
+	function hideSkeletonLoadingScreen() {
+		const loadingScreen = document.getElementById('skeleton-loading-screen');
+
+		document.documentElement.classList.remove('showing-skeleton-loading-screen');
+
+		loadingScreen.parentNode.removeChild(loadingScreen);
+	}
+
+	/**
+	* Checks whether a computed style has a background image loaded from a file.
+	* @param {CSSStyleDeclaration} computedStyle - The computed style of an element or pseudo-element.
+	* @return {boolean} Whether its background image has at least one URL.
+	*/
+	function getComputedStyleHasBackgroundImage(computedStyle) {
+		const backgroundImage = computedStyle.backgroundImage;
+
+		return backgroundImage.indexOf('url(') !== -1;
+	}
+
+	/**
+	* Gets the URLs of the background images in a computed style.
+	* @param {CSSStyleDeclaration} computedStyle - The computed style of an element or pseudo-element.
+	* @return {string[]} The background image URLs.
+	*/
+	function getBackgroundImageUrlsFromComputedStyle(computedStyle) {
+		const backgroundImage = computedStyle.backgroundImage;
+		const unwrappedUrls = backgroundImage.replace(/url\(|"|\)/g, '');
+
+		return unwrappedUrls.split(',');
+	}
+
+	/**
+	* Waits for every img element and every background image of the page to load, then reveals the page.
+	* The skeleton loading screen is shown only while some image is still loading, so cached pages reveal straight away without it.
+	* Images that fail to load count as loaded, so a broken image never locks the page.
+	*/
+	function startSkeletonLoadingScreen() {
+		// First it gets all background images
+		const pageElements = document.querySelectorAll('body *:not(img)');
+		var backgroundImageUrls = [];
+
+		for (var elementIdx = 0; elementIdx < pageElements.length; elementIdx++) {
+			const pageElement = pageElements[elementIdx];
+
+			const elementStyle = getComputedStyle(pageElement);
+
+			const beforeStyle = getComputedStyle(pageElement, ':before');
+			const afterStyle = getComputedStyle(pageElement, ':after');
+
+			if (getComputedStyleHasBackgroundImage(elementStyle)) {
+				backgroundImageUrls = 
+					backgroundImageUrls.concat(getBackgroundImageUrlsFromComputedStyle(elementStyle));
+			}
+
+			// Some pseudo-elements on this site use the background-image property
+			if (getComputedStyleHasBackgroundImage(beforeStyle)) {
+				backgroundImageUrls = 
+					backgroundImageUrls.concat(getBackgroundImageUrlsFromComputedStyle(beforeStyle));
+			}
+			if (getComputedStyleHasBackgroundImage(afterStyle)) {
+				backgroundImageUrls = 
+					backgroundImageUrls.concat(getBackgroundImageUrlsFromComputedStyle(afterStyle));
+			}
+		}
+
+		// Removes duplicate URLs
+		backgroundImageUrls = 
+			backgroundImageUrls.filter(function (url, idx) {
+				return backgroundImageUrls.indexOf(url) === idx;
+			});
+
+		var backgroundImgElements = [];
+
+		for (var bgIdx = 0; bgIdx < backgroundImageUrls.length; bgIdx++) {
+			const backgroundImage = new Image();
+			backgroundImage.src = backgroundImageUrls[bgIdx];
+
+			backgroundImgElements.push(backgroundImage);
+		}
+
+		const imgElementsOnThePage = Array.prototype.slice.call(document.querySelectorAll('img'));
+
+		const imgElementsToLoad = 
+			imgElementsOnThePage.concat(backgroundImgElements).filter(function (imgElement) {
+				return !imgElement.complete; // Skips already loaded elements
+			});
+
+		// If everything is already loaded, it doesn't even show the Skeleton Loading Screen
+		if (imgElementsToLoad.length === 0) {
+			document.documentElement.classList.add('page-loaded'); // Shows the page content that starts hidden
+
+			return;
+		}
+
+		// Shows the Skeleton Loading Screen
+		document.documentElement.classList.add('showing-skeleton-loading-screen');
+
+		var imagesToLoadQuantity = imgElementsToLoad.length;
+
+		function onImageLoad() {
+			imagesToLoadQuantity--;
+
+			if (imagesToLoadQuantity === 0) {
+				document.documentElement.classList.add('page-loaded');
+				hideSkeletonLoadingScreen();
+			}
+		}
+
+		for (var idx = 0; idx < imgElementsToLoad.length; idx++) {
+			const imgElementToLoad = imgElementsToLoad[idx];
+
+			imgElementToLoad.addEventListener('load', onImageLoad);
+			imgElementToLoad.addEventListener('error', onImageLoad);
+		}
+	}
+
 	const resourcesToLoad = {
 		htmlContent: null,
 		stylesContent: null	
@@ -140,6 +259,8 @@
 
 		// Replace the Placeholder Template with the real one
 		currentPagePlaceholderElement.parentNode.replaceChild(templateElement, currentPagePlaceholderElement);
+
+		startSkeletonLoadingScreen();
 	}    
 
 	/**
