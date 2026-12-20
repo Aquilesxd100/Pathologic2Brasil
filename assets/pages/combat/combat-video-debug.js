@@ -5,11 +5,11 @@
     const combinedFile = videosBasePath + 'melee-step-1-keep-distance.mp4';
     const videoOnlyFile = videosBasePath + 'debug-melee-step-1-video-only.mp4';
     const audioOnlyFile = videosBasePath + 'debug-melee-step-1-audio-only.mp4';
-
+    const videoOnly720pFile = videosBasePath + 'debug-melee-step-1-video-only-720p.mp4';
     const combinedType = 'video/mp4; codecs="avc1.640028, mp4a.40.2"';
     const videoOnlyType = 'video/mp4; codecs="avc1.640028"';
     const audioOnlyType = 'audio/mp4; codecs="mp4a.40.2"';
-
+    const videoOnly720pType = 'video/mp4; codecs="avc1.4d401f"';
     const mediaErrorNames = { 1: 'ABORTED', 2: 'NETWORK', 3: 'DECODE', 4: 'SRC_NOT_SUPPORTED' };
 
     const MediaSourceType = window.MediaSource || window.WebKitMediaSource;
@@ -92,7 +92,20 @@
     }
 
     function watchVideoEvents() {
-        const eventNames = ['loadstart', 'loadedmetadata', 'canplay', 'play', 'playing', 'pause', 'stalled', 'emptied', 'ended'];
+        const eventNames = ['loadstart', 'loadedmetadata', 'canplay', 'play', 'playing', 'pause', 'waiting', 'stalled', 'emptied', 'ended'];
+        var lastLoggedSecond = -1;
+
+        video.addEventListener(
+            'timeupdate',
+            function () {
+                const currentSecond = Math.floor(video.currentTime);
+
+                if (currentSecond !== lastLoggedSecond) {
+                    lastLoggedSecond = currentSecond;
+                    log('time ' + video.currentTime.toFixed(2) + ' / ' + video.duration.toFixed(2));
+                }
+            }
+        );
 
         for (var i = 0; i < eventNames.length; i++) {
             (function (eventName) {
@@ -194,18 +207,7 @@
                                     logFail(label + ': endOfStream FAILED -> ' + error);
                                 }
 
-                                const playResult = video.play();
-
-                                if (playResult && playResult.then) {
-                                    playResult.then(
-                                        function () {
-                                            logOk(label + ': play() resolved');
-                                        },
-                                        function (error) {
-                                            logFail(label + ': play() rejected -> ' + error);
-                                        }
-                                    );
-                                }
+                                log(label + ': READY - press play on the video', '#FFFF00');
                             }
                         }
                     );
@@ -235,6 +237,13 @@
         mediaSource.addEventListener('sourceopen', onSourceOpen);
         mediaSource.addEventListener('webkitsourceopen', onSourceOpen);
 
+        mediaSource.addEventListener(
+            'sourceclose',
+            function () {
+                logFail(label + ': MediaSource closed');
+            }
+        );
+
         try {
             video.src = urlApi.createObjectURL(mediaSource);
             log(label + ': MediaSource attached');
@@ -257,6 +266,12 @@
         'B. MSE separado (2 arquivos)',
         function () {
             playThroughMediaSource('B', [{ url: videoOnlyFile, type: videoOnlyType }, { url: audioOnlyFile, type: audioOnlyType }]);
+        }
+    );
+    addButton(
+        'C. MSE separado 720p',
+        function () {
+            playThroughMediaSource('C', [{ url: videoOnly720pFile, type: videoOnly720pType }, { url: audioOnlyFile, type: audioOnlyType }]);
         }
     );
     addButton(
@@ -286,7 +301,7 @@
     log('MediaSource: ' + (window.MediaSource ? 'MediaSource' : (window.WebKitMediaSource ? 'WebKitMediaSource' : 'NONE')));
 
     if (MediaSourceType && MediaSourceType.isTypeSupported) {
-        const types = [combinedType, videoOnlyType, audioOnlyType];
+        const types = [combinedType, videoOnlyType, audioOnlyType, videoOnly720pType];
 
         for (var i = 0; i < types.length; i++) {
             const isSupported = MediaSourceType.isTypeSupported(types[i]);
