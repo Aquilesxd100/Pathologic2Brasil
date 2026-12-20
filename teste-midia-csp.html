@@ -2,9 +2,8 @@
 <html lang='pt-br'>
 <head>
 <meta charset='UTF-8'>
-<meta http-equiv='Content-Security-Policy' content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; media-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'none'; object-src 'none'">
-
-<title>Teste de midia - COM CSP</title>
+<meta http-equiv='Content-Security-Policy' content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; media-src 'self' blob:; connect-src 'self'; form-action 'self'; base-uri 'none'; object-src 'none'">
+<title>Teste de midia - COM CSP (media-src + blob:)</title>
 	<style>
 		body { background: #111111; color: #FFFFFF; font-family: Arial, sans-serif; font-size: 22px; padding: 20px; }
 		button { font-size: 24px; padding: 12px 20px; margin: 6px; }
@@ -22,6 +21,8 @@
 	<button onclick='testVideoBlob()'>3. Video via XHR + blob</button>
 	<button onclick='testAudioBlob()'>4. Audio via XHR + blob</button>
 	<button onclick='testAudioWebAudio()'>5. Audio via Web Audio</button>
+	<button onclick='testMse(true)'>6. Video via MSE (video + audio)</button>
+	<button onclick='testMse(false)'>7. Video via MSE (so video)</button>
 	<button onclick='clearLog()'>Limpar</button>
 	<video id='test-video' controls preload='none'></video>
 	<audio id='test-audio'></audio>
@@ -145,6 +146,103 @@
 				audio.src = blobUrl;
 				playMedia(audio, 'Teste 4');
 			});
+		}
+
+		var mseVideoUrl = './teste-midia-mse/mse-test-video.mp4';
+		var mseAudioUrl = './teste-midia-mse/mse-test-audio.mp4';
+		var mseVideoType = 'video/mp4; codecs="avc1.640028"';
+		var mseAudioType = 'audio/mp4; codecs="mp4a.40.2"';
+		var MediaSourceType = window.MediaSource || window.WebKitMediaSource;
+
+		(function () {
+			if (!MediaSourceType) {
+				log('MSE: MediaSource NOT available', 'fail');
+				return;
+			}
+			log('MSE: ' + (window.MediaSource ? 'MediaSource' : 'WebKitMediaSource') + ' available', 'ok');
+			var typesToCheck = [
+				mseVideoType,
+				mseAudioType,
+				'video/mp4; codecs="avc1.4d401f"',
+				'video/mp4; codecs="avc1.42E01E"',
+				'video/webm; codecs="vp9"'
+			];
+			for (var i = 0; i < typesToCheck.length; i++) {
+				var supported = MediaSourceType.isTypeSupported ? MediaSourceType.isTypeSupported(typesToCheck[i]) : 'unknown';
+				log('MSE isTypeSupported ' + typesToCheck[i] + ': ' + supported, supported === true ? 'ok' : 'fail');
+			}
+		})();
+
+		function appendToSourceBuffer(sourceBuffer, arrayBuffer) {
+			if (sourceBuffer.appendBuffer) {
+				sourceBuffer.appendBuffer(arrayBuffer);
+			} else {
+				sourceBuffer.append(new Uint8Array(arrayBuffer));
+			}
+		}
+
+		function testMse(withAudio) {
+			var label = withAudio ? 'Teste 6' : 'Teste 7';
+			if (!MediaSourceType) {
+				log(label + ': MediaSource not available', 'fail');
+				return;
+			}
+			var urlApi = window.URL || window.webkitURL;
+			var mediaSource = new MediaSourceType();
+			var video = document.getElementById('test-video');
+			var started = false;
+			watchMedia(video, label);
+
+			function onSourceOpen() {
+				if (started) {
+					return;
+				}
+				started = true;
+				log(label + ': sourceopen');
+				var tracks = [{ url: mseVideoUrl, type: mseVideoType }];
+				if (withAudio) {
+					tracks.push({ url: mseAudioUrl, type: mseAudioType });
+				}
+				var pending = tracks.length;
+				for (var i = 0; i < tracks.length; i++) {
+					(function (track) {
+						var sourceBuffer;
+						try {
+							sourceBuffer = mediaSource.addSourceBuffer(track.type);
+						} catch (error) {
+							log(label + ': addSourceBuffer failed for ' + track.type + ': ' + error, 'fail');
+							return;
+						}
+						sourceBuffer.addEventListener('updateend', function () {
+							log(label + ': appended ' + track.type);
+							pending = pending - 1;
+							if (pending === 0) {
+								try {
+									mediaSource.endOfStream();
+								} catch (error) {
+									log(label + ': endOfStream failed: ' + error, 'fail');
+								}
+								playMedia(video, label);
+							}
+						});
+						sourceBuffer.addEventListener('error', function () {
+							log(label + ': SourceBuffer error for ' + track.type, 'fail');
+						});
+						downloadAsBlob(track.url, label, track.type, function (arrayBuffer) {
+							try {
+								appendToSourceBuffer(sourceBuffer, arrayBuffer);
+							} catch (error) {
+								log(label + ': append failed: ' + error, 'fail');
+							}
+						});
+					})(tracks[i]);
+				}
+			}
+
+			mediaSource.addEventListener('sourceopen', onSourceOpen);
+			mediaSource.addEventListener('webkitsourceopen', onSourceOpen);
+			video.src = urlApi.createObjectURL(mediaSource);
+			log(label + ': MediaSource attached');
 		}
 
 		var audioContext = null;
