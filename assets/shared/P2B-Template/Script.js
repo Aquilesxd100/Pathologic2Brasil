@@ -258,3 +258,97 @@ function closePrivacyModal() {
         800
     );
 };
+
+// |----------------------------| Video MSE Fallback |-----------------------------|
+
+(function () {
+    const mediaSourceType = window.MediaSource || window.WebKitMediaSource;
+    const urlApi = window.URL || window.webkitURL;
+
+    if (!mediaSourceType || !urlApi || !urlApi.createObjectURL) {
+        return;
+    }
+
+    function hasClass(element, className) {
+        return (' ' + element.className + ' ').indexOf(' ' + className + ' ') !== -1;
+    }
+
+    function downloadVideo(videoUrl, onDownloaded) {
+        const request = new XMLHttpRequest();
+
+        request.open('GET', videoUrl, true);
+        request.responseType = 'arraybuffer';
+
+        request.onload = function () {
+            if (request.status === 200 && request.response) {
+                onDownloaded(request.response);
+            }
+        };
+
+        request.send();
+    }
+
+    function appendToSourceBuffer(sourceBuffer, videoData) {
+        sourceBuffer.appendBuffer
+        ? sourceBuffer.appendBuffer(videoData)
+        : sourceBuffer.append(new Uint8Array(videoData));
+    }
+
+    const videoMimeType = 'video/mp4; codecs="avc1.640028, mp4a.40.2"';    
+
+    function playVideoThroughMediaSource(video) {
+        const videoUrl = video.getAttribute('src');
+        const mediaSource = new mediaSourceType();
+
+        function onMediaSourceOpen() {
+            const sourceBuffer = mediaSource.addSourceBuffer(videoMimeType);
+
+            sourceBuffer.addEventListener(
+                'updateend',
+                function () {
+                    mediaSource.endOfStream();
+                    video.play();
+                }
+            );
+
+            downloadVideo(
+                videoUrl,
+                function (videoData) {
+                    appendToSourceBuffer(sourceBuffer, videoData);
+                }
+            );
+        }
+
+        mediaSource.addEventListener('sourceopen', onMediaSourceOpen);
+        mediaSource.addEventListener('webkitsourceopen', onMediaSourceOpen);
+
+        video.src = urlApi.createObjectURL(mediaSource);
+    }
+
+    const sourceNotSupportedErrorCode = 4;
+
+    function watchVideoForSourceError(video) {
+        video.addEventListener(
+            'error',
+            function () {
+                const isSourceNotSupported = video.error && video.error.code === sourceNotSupportedErrorCode;
+
+                if (!isSourceNotSupported || hasClass(video, 'mse-fallback')) {
+                    return;
+                }
+
+                video.classList.add('mse-fallback');
+
+                playVideoThroughMediaSource(video);
+            }
+        );
+    }
+
+    const videos = document.querySelectorAll('video');
+
+    for (var i = 0; i < videos.length; i++) {
+        const video = videos[i];
+
+        watchVideoForSourceError(video);
+    }
+})();
