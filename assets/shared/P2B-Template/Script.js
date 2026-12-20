@@ -262,12 +262,15 @@ function closePrivacyModal() {
 // |----------------------------| Video MSE Fallback |-----------------------------|
 
 (function () {
-    const mediaSourceType = window.MediaSource || window.WebKitMediaSource;
+    const MediaSourceType = window.MediaSource || window.WebKitMediaSource;
     const urlApi = window.URL || window.webkitURL;
 
-    if (!mediaSourceType || !urlApi || !urlApi.createObjectURL) {
+    if (!MediaSourceType || !urlApi || !urlApi.createObjectURL) {
         return;
     }
+
+    const videoMimeType = 'video/mp4; codecs="avc1.640028, mp4a.40.2"';
+    const sourceNotSupportedErrorCode = 4;
 
     function hasClass(element, className) {
         return (' ' + element.className + ' ').indexOf(' ' + className + ' ') !== -1;
@@ -294,13 +297,27 @@ function closePrivacyModal() {
         : sourceBuffer.append(new Uint8Array(videoData));
     }
 
-    const videoMimeType = 'video/mp4; codecs="avc1.640028, mp4a.40.2"';    
+    function switchVideoToMediaSource(video) {
+        const isSourceNotSupported = video.error && video.error.code === sourceNotSupportedErrorCode;
 
-    function playVideoThroughMediaSource(video) {
+        if (!isSourceNotSupported || hasClass(video, 'mse-fallback')) {
+            return;
+        }
+
+        video.classList.add('mse-fallback');
+
         const videoUrl = video.getAttribute('src');
-        const mediaSource = new mediaSourceType();
+        const mediaSource = new MediaSourceType();
 
-        function onMediaSourceOpen() {
+        // Read before the new src is set, which resets paused to true
+        const wasPlayRequested = !video.paused;
+
+        // The download only starts on play, so the TV doesn't fetch every video of the page at once
+        function loadVideoIntoMediaSource() {
+            if (mediaSource.readyState !== 'open' || mediaSource.sourceBuffers.length > 0) {
+                return;
+            }
+
             const sourceBuffer = mediaSource.addSourceBuffer(videoMimeType);
 
             sourceBuffer.addEventListener(
@@ -319,29 +336,29 @@ function closePrivacyModal() {
             );
         }
 
+        function onMediaSourceOpen() {
+            if (wasPlayRequested) {
+                loadVideoIntoMediaSource();
+            }
+        }
+
+        video.addEventListener('play', loadVideoIntoMediaSource);
         mediaSource.addEventListener('sourceopen', onMediaSourceOpen);
         mediaSource.addEventListener('webkitsourceopen', onMediaSourceOpen);
 
         video.src = urlApi.createObjectURL(mediaSource);
     }
 
-    const sourceNotSupportedErrorCode = 4;
-
     function watchVideoForSourceError(video) {
         video.addEventListener(
             'error',
             function () {
-                const isSourceNotSupported = video.error && video.error.code === sourceNotSupportedErrorCode;
-
-                if (!isSourceNotSupported || hasClass(video, 'mse-fallback')) {
-                    return;
-                }
-
-                video.classList.add('mse-fallback');
-
-                playVideoThroughMediaSource(video);
+                switchVideoToMediaSource(video);
             }
         );
+
+        // The video may have failed before this script ran
+        switchVideoToMediaSource(video);
     }
 
     const videos = document.querySelectorAll('video');
