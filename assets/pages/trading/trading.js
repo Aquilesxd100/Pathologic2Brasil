@@ -1386,9 +1386,7 @@ function hideItemInfoModal() {
             'item-info-modal.svg',
             'back-button.svg',
             'reset-button.svg',
-            'buttons-background.jpg',
-            'app-menu-background.jpg',
-            'title-background.jpg'
+            'app-menu-background.jpg'
         ];
 
         for (idx = 0; idx < genericAppImgFileNames.length; idx++) {

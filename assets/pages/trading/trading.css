@@ -650,7 +650,7 @@
         padding: calc(7px + 18rem) calc(3.5px + 9rem);
         border-width: 6px;
         border-radius: 8px;
-        background-image: url('img/title-background.jpg');
+        background-image: url('img/app-menu-background.jpg');
         background-size: auto 100%;
     }
 
@@ -663,7 +663,7 @@
         padding: calc(7px + 18rem);
         border-width: 6px;
         border-radius: 10px;
-        background-image: url('img/buttons-background.jpg');
+        background-image: url('img/app-menu-background.jpg');
         background-size: auto 100%;
         background-repeat: repeat-x;
         color: #EAEADF;
@@ -729,7 +729,7 @@
         padding: 10px 5px;
         border-width: 6px;
         border-radius: 8px;
-        background-image: url('img/title-background.jpg');
+        background-image: url('img/app-menu-background.jpg');
         background-size: auto 100%;
     }
 
