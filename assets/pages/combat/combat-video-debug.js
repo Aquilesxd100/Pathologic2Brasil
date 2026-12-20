@@ -21,32 +21,56 @@
 
     const debugPanel = document.createElement('div');
     debugPanel.style.cssText =
-        'position: fixed; left: 0; right: 0; bottom: 0; height: 40%; overflow: auto; z-index: 99999;'
-        + 'background: rgba(0, 0, 0, 0.9); color: #FFFFFF; font: 18px Arial, sans-serif; padding: 10px;'
-        + 'border-top: 3px solid #FFFF00;';
+        'position: fixed; left: 0; right: 0; bottom: 0; height: 50%; overflow: hidden; z-index: 99999;'
+        + 'background-color: #101010; color: #FFFFFF; font: 22px Arial, sans-serif; padding: 12px;'
+        + 'border-top: 4px solid #FFFF00;';
 
     const debugLog = document.createElement('div');
+    const maxLogLines = 10;
 
     function log(text, color) {
         const line = document.createElement('p');
 
-        line.style.margin = '2px 0';
-        line.style.color = color || '#FFFFFF';
+        line.style.cssText = 'margin: 3px 0; font: 22px Arial, sans-serif; color: ' + (color || '#FFFFFF') + ';';
         line.innerHTML = (new Date().toLocaleTimeString()) + ' - ' + text;
 
         debugLog.insertBefore(line, debugLog.firstChild);
+
+        while (debugLog.children.length > maxLogLines) {
+            debugLog.removeChild(debugLog.lastChild);
+        }
     }
 
     function logOk(text) { log(text, '#00FF00'); }
 
     function logFail(text) { log(text, '#FF5050'); }
 
+    const buttonNormalStyle =
+        'font: bold 26px Arial, sans-serif; color: #000000; background-color: #FFD700;'
+        + 'border: 4px solid #FFFFFF; padding: 10px 18px; margin: 0 12px 10px 0; cursor: pointer;';
+
+    const buttonFocusedStyle =
+        'font: bold 26px Arial, sans-serif; color: #FFFFFF; background-color: #0060FF;'
+        + 'border: 4px solid #FFFF00; padding: 10px 18px; margin: 0 12px 10px 0; cursor: pointer;';
+
     function addButton(label, onClick) {
         const button = document.createElement('button');
 
         button.innerHTML = label;
-        button.style.cssText = 'font-size: 20px; padding: 8px 14px; margin: 0 8px 8px 0;';
-        button.onclick = onClick;
+        button.style.cssText = buttonNormalStyle;
+
+        button.onfocus = function () {
+            button.style.cssText = buttonFocusedStyle;
+        };
+
+        button.onblur = function () {
+            button.style.cssText = buttonNormalStyle;
+        };
+
+        button.onclick = function () {
+            log('>>> button pressed: ' + label, '#FFFF00');
+            onClick();
+        };
 
         debugPanel.appendChild(button);
     }
@@ -223,7 +247,6 @@
 
     // |------------------------------| Start |---------------------------------|
 
-    debugPanel.appendChild(document.createElement('br'));
     addButton(
         'A. MSE combinado (1 arquivo)',
         function () {
