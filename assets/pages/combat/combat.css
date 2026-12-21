@@ -38,6 +38,16 @@
         width: 306rem;
     }
 
+/* |---------------------------| 🎬 Video Height 🎬 |---------------------------------|💻|  */
+
+    .step-list li div.video-wrapper video {
+        min-height: 519rem;
+    }
+
+    .text-with-video-wrapper div.video-wrapper video {
+        min-height: 455rem;
+    }
+
 /* |-------------------------| 🎬 Text With Video 🎬 |-------------------------------|💻|  */
 
     div.text-with-video-wrapper p {
@@ -116,6 +126,14 @@
         min-width: 280px;
         vertical-align: middle;
         text-align: justify;
+    }
+}
+
+/* |---------------------------| 🎬 Video Height 🎬 |---------------------------------|📱|  */
+
+@media screen and (max-width: 800px) {
+    .step-list li div.video-wrapper video, .text-with-video-wrapper div.video-wrapper video {
+        min-height: calc(1072rem - 33px);
     }
 }
 

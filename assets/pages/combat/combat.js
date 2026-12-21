@@ -1,3 +1,70 @@
+// |------------------------| 🎬 Video Source On Play 🎬 |--------------------------|
+
+(function () {
+    // const urlApi = window.URL || window.webkitURL;
+    const videos = document.querySelectorAll('video');
+
+    // function releaseVideo(video) {
+        // const videoSource = video.getAttribute('src');
+
+        // if (!videoSource) {
+            // return;
+        // }
+
+        // video.pause();
+
+        // if (videoSource.indexOf('blob:') === 0 && urlApi && urlApi.revokeObjectURL) {
+            // urlApi.revokeObjectURL(videoSource);
+        // }
+
+        // video.classList.remove('mse-fallback');
+        // video.removeAttribute('src');
+        // video.load();
+    // }
+
+    function loadVideoOnPlay(playedVideo) {
+        if (playedVideo.getAttribute('src')) {
+            return;
+        }
+
+        // for (var i = 0; i < videos.length; i++) {
+            // const video = videos[i];
+
+            // if (video !== playedVideo) {
+                // releaseVideo(video);
+            // }
+        // }
+
+        playedVideo.setAttribute('src', playedVideo.getAttribute('data-src'));
+        playedVideo.play();
+    }
+
+    // The TV sets up a media player for every video with a src in the HTML, and the playing one freezes without them
+    function watchVideoPlay(video) {
+        video.addEventListener(
+            'play',
+            function () {
+                loadVideoOnPlay(video);
+            }
+        );
+
+        // A video without a src has its controls disabled, so only a click on it reaches the page
+        video.addEventListener(
+            'click',
+            function () {
+                loadVideoOnPlay(video);
+            }
+        );
+    }
+
+    for (var i = 0; i < videos.length; i++) {
+        const video = videos[i];
+
+        watchVideoPlay(video);
+        video.setAttribute('src', video.getAttribute('data-src'));
+    }
+})();
+
 // |---------------------------| 🎬 Video MSE Fallback 🎬 |---------------------------|
 
 (function () {
@@ -102,6 +169,10 @@
         var hasAppendedFirstChunk = false;
 
         function requestNextChunk() {
+            if (mediaSource.readyState !== 'open') {
+                return;
+            }
+
             if (fileTotalBytes !== null && nextByte >= fileTotalBytes) {
                 onTrackFinished();
                 return;
@@ -124,6 +195,10 @@
                         if (durationInSeconds) {
                             onDurationFound(durationInSeconds);
                         }
+                    }
+
+                    if (mediaSource.readyState !== 'open') {
+                        return;
                     }
 
                     fileTotalBytes = totalBytes;
