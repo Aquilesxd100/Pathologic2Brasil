@@ -10,6 +10,11 @@
     const videoOnlyType = 'video/mp4; codecs="avc1.640028"';
     const audioOnlyType = 'audio/mp4; codecs="mp4a.40.2"';
     const videoOnly720pType = 'video/mp4; codecs="avc1.4d401f"';
+
+    const firearmsMp4boxVideoFile = videosBasePath + 'debug-firearms-step-2-mp4box-video-only.mp4';
+    const firearmsMp4boxAudioFile = videosBasePath + 'debug-firearms-step-2-mp4box-audio-only.mp4';
+    const meleeMp4boxVideoFile = videosBasePath + 'debug-melee-step-1-mp4box-video-only.mp4';
+    const meleeMp4boxAudioFile = videosBasePath + 'debug-melee-step-1-mp4box-audio-only.mp4';
     const mediaErrorNames = { 1: 'ABORTED', 2: 'NETWORK', 3: 'DECODE', 4: 'SRC_NOT_SUPPORTED' };
 
     const MediaSourceType = window.MediaSource || window.WebKitMediaSource;
@@ -160,7 +165,7 @@
         : sourceBuffer.append(new Uint8Array(data));
     }
 
-    function playThroughMediaSource(label, tracks) {
+    function playThroughMediaSource(label, tracks, shouldAutoplay) {
         if (!MediaSourceType) {
             logFail(label + ': no MediaSource');
             return;
@@ -207,7 +212,23 @@
                                     logFail(label + ': endOfStream FAILED -> ' + error);
                                 }
 
-                                log(label + ': READY - press play on the video', '#FFFF00');
+                                if (!shouldAutoplay) {
+                                    log(label + ': READY - press play on the video', '#FFFF00');
+                                    return;
+                                }
+
+                                const playResult = video.play();
+
+                                if (playResult && playResult.then) {
+                                    playResult.then(
+                                        function () {
+                                            logOk(label + ': play() resolved');
+                                        },
+                                        function (error) {
+                                            logFail(label + ': play() rejected -> ' + error);
+                                        }
+                                    );
+                                }
                             }
                         }
                     );
@@ -272,6 +293,18 @@
         'C. MSE separado 720p',
         function () {
             playThroughMediaSource('C', [{ url: videoOnly720pFile, type: videoOnly720pType }, { url: audioOnlyFile, type: audioOnlyType }]);
+        }
+    );
+    addButton(
+        'D. Copia do teste 6 (autoplay)',
+        function () {
+            playThroughMediaSource('D', [{ url: firearmsMp4boxVideoFile, type: videoOnlyType }, { url: firearmsMp4boxAudioFile, type: audioOnlyType }], true);
+        }
+    );
+    addButton(
+        'E. Video 1 via mp4box.js',
+        function () {
+            playThroughMediaSource('E', [{ url: meleeMp4boxVideoFile, type: videoOnlyType }, { url: meleeMp4boxAudioFile, type: audioOnlyType }]);
         }
     );
     addButton(
