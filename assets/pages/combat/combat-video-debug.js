@@ -275,6 +275,197 @@
         video.scrollIntoView();
     }
 
+    // |--------------------------| Chunked MSE |---------------------------------|
+
+    const chunkSizeInBytes = 1024 * 1024;
+    const maxSecondsBufferedAhead = 20;
+
+    function downloadRange(url, startByte, endByte, onDownloaded) {
+        const request = new XMLHttpRequest();
+
+        request.open('GET', url, true);
+        request.responseType = 'arraybuffer';
+        request.setRequestHeader('Range', 'bytes=' + startByte + '-' + endByte);
+
+        request.onload = function () {
+            const byteCount = request.response ? request.response.byteLength : 0;
+
+            if ((request.status !== 206 && request.status !== 200) || !byteCount) {
+                logFail('Range XHR ' + url + ' status ' + request.status + ', ' + byteCount + ' bytes');
+                return;
+            }
+
+            const contentRange = request.getResponseHeader('Content-Range');
+            const totalBytes = contentRange ? parseInt(contentRange.split('/')[1], 10) : byteCount;
+
+            onDownloaded(request.response, totalBytes);
+        };
+
+        request.onerror = function () {
+            logFail('Range XHR ' + url + ' network error');
+        };
+
+        request.send();
+    }
+
+    function getBufferedSecondsAhead() {
+        const bufferedRanges = video.buffered;
+
+        if (!bufferedRanges.length) {
+            return 0;
+        }
+
+        return bufferedRanges.end(bufferedRanges.length - 1) - video.currentTime;
+    }
+
+    function streamTrackInChunks(label, mediaSource, track, onFirstChunkAppended, onTrackFinished) {
+        const trackName = track.type.indexOf('video') === 0 ? 'video' : 'audio';
+        var sourceBuffer;
+
+        try {
+            sourceBuffer = mediaSource.addSourceBuffer(track.type);
+            logOk(label + ': addSourceBuffer OK ' + trackName);
+        } catch (error) {
+            logFail(label + ': addSourceBuffer FAILED ' + trackName + ' -> ' + error);
+            return;
+        }
+
+        var nextByte = 0;
+        var totalBytes = null;
+        var chunkCount = 0;
+        var hasAppendedFirstChunk = false;
+
+        function requestNextChunk() {
+            if (totalBytes !== null && nextByte >= totalBytes) {
+                logOk(label + ': ' + trackName + ' fully appended (' + chunkCount + ' chunks)');
+                onTrackFinished();
+                return;
+            }
+
+            if (getBufferedSecondsAhead() > maxSecondsBufferedAhead) {
+                setTimeout(requestNextChunk, 1000);
+                return;
+            }
+
+            downloadRange(
+                track.url,
+                nextByte,
+                nextByte + chunkSizeInBytes - 1,
+                function (chunkData, fileTotalBytes) {
+                    totalBytes = fileTotalBytes;
+                    nextByte = nextByte + chunkData.byteLength;
+                    chunkCount = chunkCount + 1;
+
+                    try {
+                        appendToSourceBuffer(sourceBuffer, chunkData);
+                    } catch (error) {
+                        logFail(label + ': ' + trackName + ' chunk ' + chunkCount + ' append FAILED -> ' + error);
+                    }
+                }
+            );
+        }
+
+        sourceBuffer.addEventListener(
+            'updateend',
+            function () {
+                log(label + ': ' + trackName + ' chunk ' + chunkCount + ' appended (' + Math.round(nextByte / totalBytes * 100) + '%), buffered ahead ' + getBufferedSecondsAhead().toFixed(1) + 's');
+
+                if (!hasAppendedFirstChunk) {
+                    hasAppendedFirstChunk = true;
+                    onFirstChunkAppended();
+                }
+
+                requestNextChunk();
+            }
+        );
+
+        sourceBuffer.addEventListener(
+            'error',
+            function () {
+                logFail(label + ': SourceBuffer error event for ' + trackName);
+            }
+        );
+
+        requestNextChunk();
+    }
+
+    function playThroughMediaSourceInChunks(label, tracks) {
+        if (!MediaSourceType) {
+            logFail(label + ': no MediaSource');
+            return;
+        }
+
+        log('--- ' + label + ' (chunks) --- before: ' + describeVideo());
+
+        const mediaSource = new MediaSourceType();
+        var tracksWaitingFirstChunk = tracks.length;
+        var tracksStillStreaming = tracks.length;
+        var hasStarted = false;
+
+        function endStreamWhenIdle() {
+            try {
+                mediaSource.endOfStream();
+                logOk(label + ': endOfStream OK, duration ' + video.duration);
+            } catch (error) {
+                setTimeout(endStreamWhenIdle, 300);
+            }
+        }
+
+        function onFirstChunkAppended() {
+            tracksWaitingFirstChunk = tracksWaitingFirstChunk - 1;
+
+            if (tracksWaitingFirstChunk === 0) {
+                logOk(label + ': first chunks in - calling play()');
+
+                const playResult = video.play();
+
+                if (playResult && playResult.then) {
+                    playResult.then(
+                        function () {
+                            logOk(label + ': play() resolved');
+                        },
+                        function (error) {
+                            logFail(label + ': play() rejected -> ' + error);
+                        }
+                    );
+                }
+            }
+        }
+
+        function onTrackFinished() {
+            tracksStillStreaming = tracksStillStreaming - 1;
+
+            if (tracksStillStreaming === 0) {
+                endStreamWhenIdle();
+            }
+        }
+
+        function onSourceOpen() {
+            if (hasStarted) {
+                return;
+            }
+
+            hasStarted = true;
+            logOk(label + ': sourceopen');
+
+            for (var i = 0; i < tracks.length; i++) {
+                streamTrackInChunks(label, mediaSource, tracks[i], onFirstChunkAppended, onTrackFinished);
+            }
+        }
+
+        mediaSource.addEventListener('sourceopen', onSourceOpen);
+        mediaSource.addEventListener('webkitsourceopen', onSourceOpen);
+
+        try {
+            video.src = urlApi.createObjectURL(mediaSource);
+            log(label + ': MediaSource attached');
+        } catch (error) {
+            logFail(label + ': attaching MediaSource FAILED -> ' + error);
+        }
+
+        video.scrollIntoView();
+    }
+
     // |--------------------------| CSS Experiments |-----------------------------|
 
     function addStyleOverride(label, cssText) {
@@ -349,9 +540,9 @@
         }
     );
     addButton(
-        'D. Video mais longo (autoplay)',
+        'D. Video mais longo (em partes)',
         function () {
-            playThroughMediaSource('D', [{ url: longestMp4boxVideoFile, type: videoOnlyType }, { url: longestMp4boxAudioFile, type: audioOnlyType }], true);
+            playThroughMediaSourceInChunks('D', [{ url: longestMp4boxVideoFile, type: videoOnlyType }, { url: longestMp4boxAudioFile, type: audioOnlyType }]);
         }
     );
     addButton(
