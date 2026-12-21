@@ -1,15 +1,3 @@
-// |-------------------------| 🎬 Empty Video Sources 🎬 |---------------------------|
-
-(function () {
-    const videos = document.querySelectorAll('video');
-
-    for (var i = 1; i < videos.length; i++) {
-        const video = videos[i];
-
-        video.setAttribute('src', '');
-    }
-})();
-
 // |---------------------------| 🎬 Video MSE Fallback 🎬 |---------------------------|
 
 (function () {
@@ -164,7 +152,7 @@
     function switchVideoToMediaSource(video) {
         const isSourceNotSupported = video.error && video.error.code === sourceNotSupportedErrorCode;
 
-        if (!isSourceNotSupported || hasClass(video, 'mse-fallback') || !video.getAttribute('src')) {
+        if (!isSourceNotSupported || hasClass(video, 'mse-fallback')) {
             return;
         }
 
