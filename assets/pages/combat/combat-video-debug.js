@@ -300,8 +300,36 @@
         logOk(label + ': ' + disabledCount + ' stylesheets disabled - now press D');
     }
 
+    function removeOtherVideos(label) {
+        const allVideos = document.querySelectorAll('video');
+        var removedCount = 0;
+
+        for (var i = 0; i < allVideos.length; i++) {
+            const otherVideo = allVideos[i];
+
+            if (otherVideo === video) {
+                continue;
+            }
+
+            otherVideo.pause();
+            otherVideo.removeAttribute('src');
+            otherVideo.load();
+            otherVideo.parentNode.removeChild(otherVideo);
+
+            removedCount = removedCount + 1;
+        }
+
+        logOk(label + ': ' + removedCount + ' other videos stopped and removed - now press D');
+    }
+
     // |------------------------------| Start |---------------------------------|
 
+    addButton(
+        'I. Sem outros videos',
+        function () {
+            removeOtherVideos('I');
+        }
+    );
     addButton(
         'A. MSE combinado (1 arquivo)',
         function () {
