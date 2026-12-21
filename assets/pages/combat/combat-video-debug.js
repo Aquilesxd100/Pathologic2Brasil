@@ -308,6 +308,37 @@
         request.send();
     }
 
+    function readDurationFromFirstChunk(chunkData) {
+        const bytes = new Uint8Array(chunkData);
+        const dataView = new DataView(chunkData);
+        const searchLimit = Math.min(bytes.length - 40, 4096);
+
+        for (var i = 0; i < searchLimit; i++) {
+            const isMvhdBox =
+                bytes[i] === 0x6D && bytes[i + 1] === 0x76 && bytes[i + 2] === 0x68 && bytes[i + 3] === 0x64;
+
+            if (!isMvhdBox) {
+                continue;
+            }
+
+            const version = bytes[i + 4];
+            var timescale;
+            var duration;
+
+            if (version === 0) {
+                timescale = dataView.getUint32(i + 16);
+                duration = dataView.getUint32(i + 20);
+            } else {
+                timescale = dataView.getUint32(i + 24);
+                duration = dataView.getUint32(i + 28) * 4294967296 + dataView.getUint32(i + 32);
+            }
+
+            return timescale && duration ? duration / timescale : null;
+        }
+
+        return null;
+    }
+
     function getBufferedSecondsAhead() {
         const bufferedRanges = video.buffered;
 
@@ -318,7 +349,7 @@
         return bufferedRanges.end(bufferedRanges.length - 1) - video.currentTime;
     }
 
-    function streamTrackInChunks(label, mediaSource, track, onFirstChunkAppended, onTrackFinished) {
+    function streamTrackInChunks(label, mediaSource, track, onDurationFound, onFirstChunkAppended, onTrackFinished) {
         const trackName = track.type.indexOf('video') === 0 ? 'video' : 'audio';
         var sourceBuffer;
 
@@ -355,6 +386,18 @@
                     totalBytes = fileTotalBytes;
                     nextByte = nextByte + chunkData.byteLength;
                     chunkCount = chunkCount + 1;
+
+                    if (chunkCount === 1) {
+                        const durationInSeconds = readDurationFromFirstChunk(chunkData);
+
+                        durationInSeconds
+                        ? logOk(label + ': ' + trackName + ' duration read from file: ' + durationInSeconds + 's')
+                        : logFail(label + ': ' + trackName + ' duration not found in file');
+
+                        if (durationInSeconds) {
+                            onDurationFound(durationInSeconds);
+                        }
+                    }
 
                     try {
                         appendToSourceBuffer(sourceBuffer, chunkData);
@@ -411,6 +454,26 @@
             }
         }
 
+        var longestTrackDuration = 0;
+
+        function applyDuration() {
+            try {
+                mediaSource.duration = longestTrackDuration;
+                logOk(label + ': MediaSource duration set to ' + longestTrackDuration + 's');
+            } catch (error) {
+                setTimeout(applyDuration, 100);
+            }
+        }
+
+        function onDurationFound(trackDuration) {
+            if (trackDuration <= longestTrackDuration) {
+                return;
+            }
+
+            longestTrackDuration = trackDuration;
+            applyDuration();
+        }
+
         function onFirstChunkAppended() {
             tracksWaitingFirstChunk = tracksWaitingFirstChunk - 1;
 
@@ -449,7 +512,7 @@
             logOk(label + ': sourceopen');
 
             for (var i = 0; i < tracks.length; i++) {
-                streamTrackInChunks(label, mediaSource, tracks[i], onFirstChunkAppended, onTrackFinished);
+                streamTrackInChunks(label, mediaSource, tracks[i], onDurationFound, onFirstChunkAppended, onTrackFinished);
             }
         }
 
