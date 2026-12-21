@@ -1,3 +1,15 @@
+// |-------------------------| 🎬 Empty Video Sources 🎬 |---------------------------|
+
+(function () {
+    const videos = document.querySelectorAll('video');
+
+    for (var i = 1; i < videos.length; i++) {
+        const video = videos[i];
+
+        video.setAttribute('src', '');
+    }
+})();
+
 // |---------------------------| 🎬 Video MSE Fallback 🎬 |---------------------------|
 
 (function () {
@@ -102,10 +114,6 @@
         var hasAppendedFirstChunk = false;
 
         function requestNextChunk() {
-            if (mediaSource.readyState !== 'open') {
-                return;
-            }
-
             if (fileTotalBytes !== null && nextByte >= fileTotalBytes) {
                 onTrackFinished();
                 return;
@@ -128,10 +136,6 @@
                         if (durationInSeconds) {
                             onDurationFound(durationInSeconds);
                         }
-                    }
-
-                    if (mediaSource.readyState !== 'open') {
-                        return;
                     }
 
                     fileTotalBytes = totalBytes;
@@ -157,19 +161,20 @@
         requestNextChunk();
     }
 
-    function getOriginalVideoUrl(video) {
-        if (!video.getAttribute('data-original-src')) {
-            video.setAttribute('data-original-src', video.getAttribute('src'));
+    function switchVideoToMediaSource(video) {
+        const isSourceNotSupported = video.error && video.error.code === sourceNotSupportedErrorCode;
+
+        if (!isSourceNotSupported || hasClass(video, 'mse-fallback') || !video.getAttribute('src')) {
+            return;
         }
 
-        return video.getAttribute('data-original-src');
-    }
-
-    function switchVideoToMediaSource(video, wasPlayRequested) {
         video.classList.add('mse-fallback');
 
-        const videoUrl = getOriginalVideoUrl(video);
+        const videoUrl = video.getAttribute('src');
         const mediaSource = new MediaSourceType();
+
+        // Read before the new src is set, which resets paused to true
+        const wasPlayRequested = !video.paused;
 
         const tracks = [
             { fileUrl: getTrackFileUrl(videoUrl, 'video'), mimeType: videoTrackMimeType },
@@ -247,81 +252,23 @@
         video.src = urlApi.createObjectURL(mediaSource);
     }
 
-// |-------------------------| 🎬 One Live Video At A Time 🎬 |-------------------------|
-
-    const videos = document.querySelectorAll('video');
-
-    function detachVideo(video) {
-        getOriginalVideoUrl(video);
-        video.pause();
-
-        if (hasClass(video, 'mse-fallback')) {
-            video.classList.remove('mse-fallback');
-            urlApi.revokeObjectURL(video.src);
-        }
-
-        video.removeAttribute('src');
-        video.load();
-        video.classList.add('detached-video');
-    }
-
-    // Every video with a source holds one of the TV's few media players, and the playing one freezes without them
-    function detachOtherVideos(activeVideo) {
-        for (var i = 0; i < videos.length; i++) {
-            const video = videos[i];
-
-            if (video !== activeVideo && !hasClass(video, 'detached-video')) {
-                detachVideo(video);
-            }
-        }
-    }
-
-    function onVideoSourceError(video) {
-        const isSourceNotSupported = video.error && video.error.code === sourceNotSupportedErrorCode;
-
-        if (!isSourceNotSupported || hasClass(video, 'mse-fallback') || hasClass(video, 'detached-video')) {
-            return;
-        }
-
-        // Read before the new src is set, which resets paused to true
-        const wasPlayRequested = !video.paused;
-
-        detachOtherVideos(video);
-        switchVideoToMediaSource(video, wasPlayRequested);
-    }
-
-    function onDetachedVideoPlay(video) {
-        if (!hasClass(video, 'detached-video')) {
-            return;
-        }
-
-        video.classList.remove('detached-video');
-        detachOtherVideos(video);
-        switchVideoToMediaSource(video, true);
-    }
-
-    function watchVideo(video) {
+    function watchVideoForSourceError(video) {
         video.addEventListener(
             'error',
             function () {
-                onVideoSourceError(video);
-            }
-        );
-
-        video.addEventListener(
-            'play',
-            function () {
-                onDetachedVideoPlay(video);
+                switchVideoToMediaSource(video);
             }
         );
 
         // The video may have failed before this script ran
-        onVideoSourceError(video);
+        switchVideoToMediaSource(video);
     }
+
+    const videos = document.querySelectorAll('video');
 
     for (var i = 0; i < videos.length; i++) {
         const video = videos[i];
 
-        watchVideo(video);
+        watchVideoForSourceError(video);
     }
 })();
