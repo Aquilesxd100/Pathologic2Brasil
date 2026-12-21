@@ -275,6 +275,31 @@
         video.scrollIntoView();
     }
 
+    // |--------------------------| CSS Experiments |-----------------------------|
+
+    function addStyleOverride(label, cssText) {
+        const styleElement = document.createElement('style');
+
+        styleElement.innerHTML = cssText;
+        document.head.appendChild(styleElement);
+
+        logOk(label + ': applied - now press D');
+    }
+
+    function disableAllStylesheets(label) {
+        const styleSheets = document.styleSheets;
+        var disabledCount = 0;
+
+        for (var i = 0; i < styleSheets.length; i++) {
+            const styleSheet = styleSheets[i];
+
+            styleSheet.disabled = true;
+            disabledCount = disabledCount + 1;
+        }
+
+        logOk(label + ': ' + disabledCount + ' stylesheets disabled - now press D');
+    }
+
     // |------------------------------| Start |---------------------------------|
 
     addButton(
@@ -305,6 +330,27 @@
         'E. Video 1 via mp4box.js',
         function () {
             playThroughMediaSource('E', [{ url: meleeMp4boxVideoFile, type: videoOnlyType }, { url: meleeMp4boxAudioFile, type: audioOnlyType }]);
+        }
+    );
+    addButton(
+        'F. Sem fundo fixo',
+        function () {
+            addStyleOverride('F', 'body { background-attachment: scroll !important; }');
+        }
+    );
+    addButton(
+        'G. Sem sombras/filtros',
+        function () {
+            addStyleOverride(
+                'G',
+                '*, *::before, *::after { box-shadow: none !important; filter: none !important; -webkit-filter: none !important; }'
+            );
+        }
+    );
+    addButton(
+        'H. Sem CSS do site',
+        function () {
+            disableAllStylesheets('H');
         }
     );
     addButton(
