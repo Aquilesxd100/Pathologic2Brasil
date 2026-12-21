@@ -258,3 +258,131 @@ function closePrivacyModal() {
         800
     );
 };
+
+// |-------------------------------| Video Sources |-------------------------------|	
+
+(function () {
+    const videos = document.querySelectorAll('video');
+
+    function loadVideoOnPlay(playedVideo) {
+        const videoSource = playedVideo.getAttribute('data-src');
+
+        if (playedVideo.getAttribute('src') || !videoSource) {
+            return;
+        }
+
+        playedVideo.setAttribute('src', videoSource);
+        playedVideo.play();
+    }
+
+    function watchVideoPlay(video) {
+        video.addEventListener(
+            'play',
+            function () {
+                loadVideoOnPlay(video);
+            }
+        );
+
+        // A video without a src has its controls disabled, so only a click on it reaches the page
+        video.addEventListener(
+            'click',
+            function () {
+                loadVideoOnPlay(video);
+            }
+        );
+    }
+
+    for (var i = 0; i < videos.length; i++) {
+        const video = videos[i];
+        const videoSource = video.getAttribute('data-src');
+
+        if (!videoSource) {
+            continue;
+        }
+
+        watchVideoPlay(video);
+
+        // The TV freezes with videos whose src is in the HTML, but not when the src is set from here
+        video.setAttribute('src', videoSource);
+    }
+})();
+
+// |----------------------------| Video Blob Fallback |----------------------------|	
+
+(function () {
+    const urlApi = window.URL || window.webkitURL;
+
+    if (!urlApi || !urlApi.createObjectURL) {
+        return;
+    }
+
+    const sourceNotSupportedErrorCode = 4;
+
+    function hasClass(element, className) {
+        return (' ' + element.className + ' ').indexOf(' ' + className + ' ') !== -1;
+    }
+
+    // The TV's player can't load the video over HTTPS, but the page can, and the player reads the downloaded copy
+    function playDownloadedVideo(video, videoUrl) {
+        const request = new XMLHttpRequest();
+
+        request.open('GET', videoUrl, true);
+        request.responseType = 'blob';
+
+        request.onload = function () {
+            if (request.status !== 200 || !request.response || !request.response.size) {
+                return;
+            }
+
+            video.src = urlApi.createObjectURL(request.response);
+            video.play();
+        };
+
+        request.send();
+    }
+
+    function switchVideoToBlob(video) {
+        const isSourceNotSupported = video.error && video.error.code === sourceNotSupportedErrorCode;
+
+        if (!isSourceNotSupported || hasClass(video, 'blob-fallback') || !video.getAttribute('src')) {
+            return;
+        }
+
+        video.classList.add('blob-fallback');
+
+        const videoUrl = video.getAttribute('src');
+
+        if (!video.paused) {
+            playDownloadedVideo(video, videoUrl);
+            return;
+        }
+
+        // The download only starts on play, so the TV doesn't fetch every video of the page at once
+        function onFirstPlay() {
+            video.removeEventListener('play', onFirstPlay);
+            playDownloadedVideo(video, videoUrl);
+        }
+
+        video.addEventListener('play', onFirstPlay);
+    }
+
+    function watchVideoForSourceError(video) {
+        video.addEventListener(
+            'error',
+            function () {
+                switchVideoToBlob(video);
+            }
+        );
+
+        // The video may have failed before this script ran
+        switchVideoToBlob(video);
+    }
+
+    const videos = document.querySelectorAll('video');
+
+    for (var i = 0; i < videos.length; i++) {
+        const video = videos[i];
+
+        watchVideoForSourceError(video);
+    }
+})();
