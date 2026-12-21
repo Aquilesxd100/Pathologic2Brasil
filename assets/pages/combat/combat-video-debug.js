@@ -11,8 +11,8 @@
     const audioOnlyType = 'audio/mp4; codecs="mp4a.40.2"';
     const videoOnly720pType = 'video/mp4; codecs="avc1.4d401f"';
 
-    const firearmsMp4boxVideoFile = videosBasePath + 'debug-firearms-step-2-mp4box-video-only.mp4';
-    const firearmsMp4boxAudioFile = videosBasePath + 'debug-firearms-step-2-mp4box-audio-only.mp4';
+    const longestMp4boxVideoFile = videosBasePath + 'debug-longest-mp4box-video-only.mp4';
+    const longestMp4boxAudioFile = videosBasePath + 'debug-longest-mp4box-audio-only.mp4';
     const meleeMp4boxVideoFile = videosBasePath + 'debug-melee-step-1-mp4box-video-only.mp4';
     const meleeMp4boxAudioFile = videosBasePath + 'debug-melee-step-1-mp4box-audio-only.mp4';
     const mediaErrorNames = { 1: 'ABORTED', 2: 'NETWORK', 3: 'DECODE', 4: 'SRC_NOT_SUPPORTED' };
@@ -349,9 +349,9 @@
         }
     );
     addButton(
-        'D. Copia do teste 6 (autoplay)',
+        'D. Video mais longo (autoplay)',
         function () {
-            playThroughMediaSource('D', [{ url: firearmsMp4boxVideoFile, type: videoOnlyType }, { url: firearmsMp4boxAudioFile, type: audioOnlyType }], true);
+            playThroughMediaSource('D', [{ url: longestMp4boxVideoFile, type: videoOnlyType }, { url: longestMp4boxAudioFile, type: audioOnlyType }], true);
         }
     );
     addButton(
