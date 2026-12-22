@@ -542,22 +542,23 @@ function closePrivacyModal() {
     const sourceNotSupportedErrorCode = 4;
     const videos = document.querySelectorAll('video');
 
-
     for (var i = 0; i < videos.length; i++) {
-        const video = videos[i];
-
         // Watches for video errors, to activate the fallback when the browser can't play the source normally (as happens on some old TVs)
-        video.addEventListener(
+        videos[i].addEventListener(
             'error',
-            function () {
-                const isSourceNotSupportedError = 
+            function (event) {
+                const video = event.currentTarget;
+
+                const isSourceNotSupportedError =
                     video.error && video.error.code === sourceNotSupportedErrorCode;
 
-                if (isSourceNotSupportedError) {
-                    alert(video.paused)
-                    convertVideoToMSEPlayer(video); // Runs once per video (when the user tries to play it)
+                const isAlreadyMSEPlayer = video.getAttribute('src').indexOf('blob:') === 0;
+
+                // Runs once per video, when its source fails to load
+                if (isSourceNotSupportedError && !isAlreadyMSEPlayer) {
+                    convertVideoToMSEPlayer(video);
                 }
             }
-        );        
+        );
     }
 })();
