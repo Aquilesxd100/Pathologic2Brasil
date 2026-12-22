@@ -352,8 +352,28 @@ function closePrivacyModal() {
         return null;
     }
 
+    // TEST - Remove this block
+    var testConvertedVideosCount = 0;
+    var testConvertedVideosNames = '';
+    var testAlertTimeout = null;
+
+    function testCountConvertedVideo(video) {
+        testConvertedVideosCount = testConvertedVideosCount + 1;
+        testConvertedVideosNames = testConvertedVideosNames + '\n' + video.getAttribute('src').split('/').pop();
+
+        // Waits 3 seconds without new conversions, to show all of them in a single alert
+        clearTimeout(testAlertTimeout);
+
+        testAlertTimeout = setTimeout(
+            function () {
+                alert('Total converted: ' + testConvertedVideosCount + testConvertedVideosNames);
+            },
+            3000
+        );
+    }
+
     function convertVideoToMSEPlayer(video) {
-        alert('converting: ' + video.getAttribute('src').split('/').pop()); // TEST - Remove this
+        testCountConvertedVideo(video); // TEST - Remove this
 
         const videoUrl = video.getAttribute('src');
         const mediaSource = new mediaSourceType();
