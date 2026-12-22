@@ -352,22 +352,6 @@ function closePrivacyModal() {
         return null;
     }
 
-    function getBufferedSecondsAhead(video) {
-        const bufferedRanges = video.buffered;
-
-        if (!bufferedRanges.length) {
-            return 0;
-        }
-
-        return bufferedRanges.end(bufferedRanges.length - 1) - video.currentTime;
-    }
-
-    function appendToSourceBuffer(sourceBuffer, chunkData) {
-        sourceBuffer.appendBuffer
-        ? sourceBuffer.appendBuffer(chunkData)
-        : sourceBuffer.append(new Uint8Array(chunkData));
-    }
-
     function streamTrackInChunks(video, mediaSource, track, onFirstChunkAppended, onTrackFinished) {
         const sourceBuffer = mediaSource.addSourceBuffer(track.mimeType);
 
@@ -385,10 +369,16 @@ function closePrivacyModal() {
                 return;
             }
 
-            const maxSecondsBufferedAhead = 20;            
+            const maxSecondsBufferedAhead = 20;
+            const bufferedRanges = video.buffered;
+
+            const secondsBufferedAhead =
+                bufferedRanges.length
+                ? bufferedRanges.end(bufferedRanges.length - 1) - video.currentTime
+                : 0;
 
             // Only keeps a few seconds ahead of playback, so the TV doesn't run out of memory
-            if (getBufferedSecondsAhead(video) > maxSecondsBufferedAhead) {
+            if (secondsBufferedAhead > maxSecondsBufferedAhead) {
                 setTimeout(requestNextChunk, 1000);
                 return;
             }
@@ -412,7 +402,9 @@ function closePrivacyModal() {
                     fileTotalBytes = totalBytes;
                     nextByte = nextByte + chunkData.byteLength;
 
-                    appendToSourceBuffer(sourceBuffer, chunkData);
+                    sourceBuffer.appendBuffer
+                    ? sourceBuffer.appendBuffer(chunkData)
+                    : sourceBuffer.append(new Uint8Array(chunkData));
                 }
             );
         }
@@ -445,18 +437,6 @@ function closePrivacyModal() {
         var tracksWaitingFirstChunk = tracks.length;
         var tracksStillStreaming = tracks.length;
 
-        function getUpdatingSourceBuffer() {
-            for (var i = 0; i < mediaSource.sourceBuffers.length; i++) {
-                const sourceBuffer = mediaSource.sourceBuffers[i];
-
-                if (sourceBuffer.updating) {
-                    return sourceBuffer;
-                }
-            }
-
-            return null;
-        }
-
         function onSourceBufferIdle(event) {
             const sourceBuffer = event.target;
 
@@ -470,11 +450,13 @@ function closePrivacyModal() {
                 return;
             }
 
-            const updatingSourceBuffer = getUpdatingSourceBuffer();
+            for (var i = 0; i < mediaSource.sourceBuffers.length; i++) {
+                const sourceBuffer = mediaSource.sourceBuffers[i];
 
-            if (updatingSourceBuffer) {
-                updatingSourceBuffer.addEventListener('updateend', onSourceBufferIdle);
-                return;
+                if (sourceBuffer.updating) {
+                    sourceBuffer.addEventListener('updateend', onSourceBufferIdle);
+                    return;
+                }
             }
 
             // The browser already knows the duration when a track is fully loaded, and refuses a shorter one
@@ -489,7 +471,7 @@ function closePrivacyModal() {
             tracksWaitingFirstChunk = tracksWaitingFirstChunk - 1;
 
             if (tracksWaitingFirstChunk === 0) {
-                applyDurationWhenIdle();
+                // applyDurationWhenIdle();
                 video.play();
             }
         }
@@ -523,18 +505,7 @@ function closePrivacyModal() {
             }
         }
 
-        // Read before the new src is set, which resets paused to true
-        const wasPlayRequested = !video.paused;
-
-        function onMediaSourceOpen() {
-            if (wasPlayRequested) {
-                startStreaming();
-            }
-        }
-
         video.addEventListener('play', startStreaming);
-        mediaSource.addEventListener('sourceopen', onMediaSourceOpen);
-        mediaSource.addEventListener('webkitsourceopen', onMediaSourceOpen);
 
         video.src = urlApi.createObjectURL(mediaSource);
     }
