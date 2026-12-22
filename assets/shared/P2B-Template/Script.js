@@ -352,160 +352,140 @@ function closePrivacyModal() {
         return null;
     }
 
-    function streamTrackInChunks(video, mediaSource, track, onFirstChunkAppended, onTrackFinished) {
-        const sourceBuffer = mediaSource.addSourceBuffer(track.mimeType);
-
-        var nextByte = 0;
-        var fileTotalBytes = null;
-        var hasAppendedFirstChunk = false;
-
-        function requestNextChunk() {
-            if (mediaSource.readyState !== 'open') {
-                return;
-            }
-
-            if (fileTotalBytes !== null && nextByte >= fileTotalBytes) {
-                onTrackFinished();
-                return;
-            }
-
-            const maxSecondsBufferedAhead = 20;
-            const bufferedRanges = video.buffered;
-
-            const secondsBufferedAhead =
-                bufferedRanges.length
-                ? bufferedRanges.end(bufferedRanges.length - 1) - video.currentTime
-                : 0;
-
-            // Only keeps a few seconds ahead of playback, so the TV doesn't run out of memory
-            if (secondsBufferedAhead > maxSecondsBufferedAhead) {
-                setTimeout(requestNextChunk, 1000);
-                return;
-            }
-
-            const chunkSizeInMegabytes = 1;
-            const chunkSizeInBytes = chunkSizeInMegabytes * 1024 * 1024;            
-
-            downloadRange(
-                track.fileUrl,
-                nextByte,
-                nextByte + chunkSizeInBytes - 1,
-                function (chunkData, totalBytes) {
-                    if (fileTotalBytes === null) {
-                        track.duration = readDurationFromFirstChunk(chunkData);
-                    }
-
-                    if (mediaSource.readyState !== 'open') {
-                        return;
-                    }
-
-                    fileTotalBytes = totalBytes;
-                    nextByte = nextByte + chunkData.byteLength;
-
-                    sourceBuffer.appendBuffer
-                    ? sourceBuffer.appendBuffer(chunkData)
-                    : sourceBuffer.append(new Uint8Array(chunkData));
-                }
-            );
-        }
-
-        sourceBuffer.addEventListener(
-            'updateend',
-            function () {
-                if (!hasAppendedFirstChunk) {
-                    hasAppendedFirstChunk = true;
-                    onFirstChunkAppended();
-                }
-
-                requestNextChunk();
-            }
-        );
-
-        requestNextChunk();
-    }    
-
     function convertVideoToMSEPlayer(video) {
         const videoUrl = video.getAttribute('src');
         const mediaSource = new mediaSourceType();
 
-        // The video is split into two tracks, one for the image and other for the audio
-        const tracks = [
-            { fileUrl: getTrackFileUrl(videoUrl, 'video'), mimeType: 'video/mp4; codecs="avc1.640028"' },
-            { fileUrl: getTrackFileUrl(videoUrl, 'audio'), mimeType: 'audio/mp4; codecs="mp4a.40.2"' }
-        ];
+        // The video is split into two tracks, one for the image and the other for the audio
+        const videoTrack = {
+            fileUrl: getTrackFileUrl(videoUrl, 'video'),
+            mimeType: 'video/mp4; codecs="avc1.640028"'
+        };
 
-        var tracksWaitingFirstChunk = tracks.length;
-        var tracksStillStreaming = tracks.length;
+        const audioTrack = {
+            fileUrl: getTrackFileUrl(videoUrl, 'audio'),
+            mimeType: 'audio/mp4; codecs="mp4a.40.2"'
+        };
 
-        function onSourceBufferIdle(event) {
-            const sourceBuffer = event.target;
-
-            sourceBuffer.removeEventListener('updateend', onSourceBufferIdle);
-            applyDurationWhenIdle();
-        }
-
-        // The duration can't be changed while a track is still appending a chunk
-        function applyDurationWhenIdle() {
-            if (mediaSource.readyState !== 'open') {
-                return;
-            }
-
-            for (var i = 0; i < mediaSource.sourceBuffers.length; i++) {
-                const sourceBuffer = mediaSource.sourceBuffers[i];
-
-                if (sourceBuffer.updating) {
-                    sourceBuffer.addEventListener('updateend', onSourceBufferIdle);
-                    return;
-                }
-            }
-
-            // The browser already knows the duration when a track is fully loaded, and refuses a shorter one
-            const videoTrack = tracks[0];
-
-            if (videoTrack.duration > mediaSource.duration) {
-                mediaSource.duration = videoTrack.duration;
-            }
-        }
-
-        function onFirstChunkAppended() {
-            tracksWaitingFirstChunk = tracksWaitingFirstChunk - 1;
-
-            if (tracksWaitingFirstChunk === 0) {
-                // applyDurationWhenIdle();
-                video.play();
-            }
-        }
+        var tracksWaitingFirstChunk = 2;
+        var tracksStillStreaming = 2;
 
         function endStreamWhenIdle() {
             try {
                 mediaSource.endOfStream();
             } catch (error) {
+                alert("é caiu no catch man")
                 setTimeout(endStreamWhenIdle, 300);
             }
         }
 
-        function onTrackFinished() {
-            tracksStillStreaming = tracksStillStreaming - 1;
+        function streamTrackInChunks(track) {
+            const sourceBuffer = mediaSource.addSourceBuffer(track.mimeType);
 
-            if (tracksStillStreaming === 0) {
-                endStreamWhenIdle();
+            var nextByte = 0;
+            var fileTotalBytes = null;
+            var hasAppendedFirstChunk = false;
+
+            function requestNextChunk() {
+                if (mediaSource.readyState !== 'open') {
+                    return;
+                }
+
+                if (fileTotalBytes !== null && nextByte >= fileTotalBytes) {
+                    tracksStillStreaming = tracksStillStreaming - 1;
+
+                    if (tracksStillStreaming === 0) {
+                        endStreamWhenIdle();
+                    }
+
+                    return;
+                }
+
+                const maxSecondsBufferedAhead = 20;
+                const bufferedRanges = video.buffered;
+
+                const secondsBufferedAhead =
+                    bufferedRanges.length
+                    ? bufferedRanges.end(bufferedRanges.length - 1) - video.currentTime
+                    : 0;
+
+                // Only keeps a few seconds ahead of playback, so the TV doesn't run out of memory
+                if (secondsBufferedAhead > maxSecondsBufferedAhead) {
+                    setTimeout(requestNextChunk, 1000);
+                    return;
+                }
+
+                const chunkSizeInMegabytes = 1;
+                const chunkSizeInBytes = chunkSizeInMegabytes * 1024 * 1024;
+
+                downloadRange(
+                    track.fileUrl,
+                    nextByte,
+                    nextByte + chunkSizeInBytes - 1,
+                    function (chunkData, totalBytes) {
+                        if (fileTotalBytes === null) {
+                            track.duration = readDurationFromFirstChunk(chunkData);
+                        }
+
+                        if (mediaSource.readyState !== 'open') {
+                            return;
+                        }
+
+                        fileTotalBytes = totalBytes;
+                        nextByte = nextByte + chunkData.byteLength;
+
+                        sourceBuffer.appendBuffer
+                        ? sourceBuffer.appendBuffer(chunkData)
+                        : sourceBuffer.append(new Uint8Array(chunkData));
+                    }
+                );
             }
+
+            track.requestNextChunk = requestNextChunk;
+
+            sourceBuffer.addEventListener(
+                'updateend',
+                function () {
+                    if (hasAppendedFirstChunk) {
+                        requestNextChunk();
+                        return;
+                    }
+
+                    hasAppendedFirstChunk = true;
+                    tracksWaitingFirstChunk = tracksWaitingFirstChunk - 1;
+
+                    if (tracksWaitingFirstChunk > 0) {
+                        return;
+                    }
+
+                    // Old TVs don't get the duration from the file by themselves. It's set here because no track is
+                    // appending a chunk at this moment, which would make the browser throw an error
+                    if (videoTrack.duration > mediaSource.duration) {
+                        mediaSource.duration = videoTrack.duration;
+                    }
+
+                    video.play();
+
+                    videoTrack.requestNextChunk();
+                    audioTrack.requestNextChunk();
+                }
+            );
+
+            requestNextChunk();
         }
 
         // The download only starts on play, so the TV doesn't fetch every video of the page at once
-        function startStreaming() {
-            if (mediaSource.readyState !== 'open' || mediaSource.sourceBuffers.length > 0) {
-                return;
+        video.addEventListener(
+            'play',
+            function () {
+                if (mediaSource.readyState !== 'open' || mediaSource.sourceBuffers.length > 0) {
+                    return;
+                }
+
+                streamTrackInChunks(videoTrack);
+                streamTrackInChunks(audioTrack);
             }
-
-            for (var i = 0; i < tracks.length; i++) {
-                const track = tracks[i];
-
-                streamTrackInChunks(video, mediaSource, track, onFirstChunkAppended, onTrackFinished);
-            }
-        }
-
-        video.addEventListener('play', startStreaming);
+        );
 
         video.src = urlApi.createObjectURL(mediaSource);
     }
