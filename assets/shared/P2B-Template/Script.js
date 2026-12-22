@@ -353,6 +353,8 @@ function closePrivacyModal() {
     }
 
     function convertVideoToMSEPlayer(video) {
+        alert('converting: ' + video.getAttribute('src').split('/').pop()); // TEST - Remove this
+
         const videoUrl = video.getAttribute('src');
         const mediaSource = new mediaSourceType();
 
@@ -465,21 +467,18 @@ function closePrivacyModal() {
             requestNextChunk();
         }
 
-        // The download only starts on the first play, so the TV doesn't fetch every video of the page at once
-        function startStreaming() {
-            video.removeEventListener('play', startStreaming);
+        // The download only starts on play, so the TV doesn't fetch every video of the page at once
+        video.addEventListener(
+            'play',
+            function () {
+                if (mediaSource.readyState !== 'open' || mediaSource.sourceBuffers.length > 0) {
+                    return;
+                }
 
-            // The media source may still be opening when the user presses play
-            if (mediaSource.readyState !== 'open') {
-                setTimeout(startStreaming, 100);
-                return;
+                streamTrackInChunks(videoTrack);
+                streamTrackInChunks(audioTrack);
             }
-
-            streamTrackInChunks(videoTrack);
-            streamTrackInChunks(audioTrack);
-        }
-
-        video.addEventListener('play', startStreaming);
+        );
 
         video.src = urlApi.createObjectURL(mediaSource);
     }
