@@ -259,38 +259,11 @@ function closePrivacyModal() {
     );
 };
 
-// |-------------------------------| Video Sources |-------------------------------|	
+// |----------------------| Old TVs Video Freeze Workaround |----------------------|	
 
+// All videos start with an empty src that is filled here. This is a workaround for a bug in older TVs.
 (function () {
     const videos = document.querySelectorAll('video');
-
-    function loadVideoOnPlay(playedVideo) {
-        const videoSource = playedVideo.getAttribute('data-src');
-
-        if (playedVideo.getAttribute('src') || !videoSource) {
-            return;
-        }
-
-        playedVideo.setAttribute('src', videoSource);
-        playedVideo.play();
-    }
-
-    function watchVideoPlay(video) {
-        video.addEventListener(
-            'play',
-            function () {
-                loadVideoOnPlay(video);
-            }
-        );
-
-        // A video without a src has its controls disabled, so only a click on it reaches the page
-        video.addEventListener(
-            'click',
-            function () {
-                loadVideoOnPlay(video);
-            }
-        );
-    }
 
     for (var i = 0; i < videos.length; i++) {
         const video = videos[i];
@@ -300,39 +273,29 @@ function closePrivacyModal() {
             continue;
         }
 
-        watchVideoPlay(video);
-
-        // The TV freezes with videos whose src is in the HTML, but not when the src is set from here
         video.setAttribute('src', videoSource);
     }
 })();
 
-// |----------------------------| Video MSE Fallback |-----------------------------|	
+// |---------------------------| Old TVs MSE Fallback |----------------------------|	
 
+// Old TVs may not play videos under normal circumstances. It is suspected that GitHub enforces HTTPS, which is not supported by some of these devices.
+// This fallback retrieves the video using XMLHttpRequests and splits it into chunks to prevent older TVs from overloading
 (function () {
-    const MediaSourceType = window.MediaSource || window.WebKitMediaSource;
+    const mediaSourceType = window.MediaSource || window.WebKitMediaSource;
     const urlApi = window.URL || window.webkitURL;
 
-    if (!MediaSourceType || !urlApi || !urlApi.createObjectURL) {
+    if (!mediaSourceType || !urlApi || !urlApi.createObjectURL) {
         return;
     }
 
-    const videoTrackMimeType = 'video/mp4; codecs="avc1.640028"';
-    const audioTrackMimeType = 'audio/mp4; codecs="mp4a.40.2"';
-    const sourceNotSupportedErrorCode = 4;
-    const chunkSizeInBytes = 1048576;
-    const maxSecondsBufferedAhead = 20;
-
-    function hasClass(element, className) {
-        return (' ' + element.className + ' ').indexOf(' ' + className + ' ') !== -1;
-    }
-
-    function getTrackFileUrl(videoUrl, trackName) {
+    function getTrackFileUrl(videoUrl, trackType) {
         const lastSlashIndex = videoUrl.lastIndexOf('/');
+
         const folderUrl = videoUrl.substring(0, lastSlashIndex + 1);
         const fileName = videoUrl.substring(lastSlashIndex + 1).replace('.mp4', '');
 
-        return folderUrl + 'mse/' + fileName + '-' + trackName + '.mp4';
+        return folderUrl + 'mse/' + fileName + '-' + trackType + '.mp4';
     }
 
     function downloadRange(fileUrl, startByte, endByte, onDownloaded) {
@@ -349,10 +312,12 @@ function closePrivacyModal() {
                 return;
             }
 
+            // Some servers don't support Range requests and return the whole file instead of a part of it,
+            // which changes how he obtain the file's total size
             const contentRange = request.getResponseHeader('Content-Range');
             const fileTotalBytes =
                 contentRange
-                ? parseInt(contentRange.split('/')[1], 10)
+                ? Number(contentRange.split('/')[1], 10)
                 : request.response.byteLength;
 
             onDownloaded(request.response, fileTotalBytes);
@@ -403,7 +368,7 @@ function closePrivacyModal() {
         : sourceBuffer.append(new Uint8Array(chunkData));
     }
 
-    function streamTrackInChunks(video, mediaSource, track, onDurationFound, onFirstChunkAppended, onTrackFinished) {
+    function streamTrackInChunks(video, mediaSource, track, onFirstChunkAppended, onTrackFinished) {
         const sourceBuffer = mediaSource.addSourceBuffer(track.mimeType);
 
         var nextByte = 0;
@@ -420,11 +385,16 @@ function closePrivacyModal() {
                 return;
             }
 
+            const maxSecondsBufferedAhead = 20;            
+
             // Only keeps a few seconds ahead of playback, so the TV doesn't run out of memory
             if (getBufferedSecondsAhead(video) > maxSecondsBufferedAhead) {
                 setTimeout(requestNextChunk, 1000);
                 return;
             }
+
+            const chunkSizeInMegabytes = 1;
+            const chunkSizeInBytes = chunkSizeInMegabytes * 1024 * 1024;            
 
             downloadRange(
                 track.fileUrl,
@@ -432,11 +402,7 @@ function closePrivacyModal() {
                 nextByte + chunkSizeInBytes - 1,
                 function (chunkData, totalBytes) {
                     if (fileTotalBytes === null) {
-                        const durationInSeconds = readDurationFromFirstChunk(chunkData);
-
-                        if (durationInSeconds) {
-                            onDurationFound(durationInSeconds);
-                        }
+                        track.duration = readDurationFromFirstChunk(chunkData);
                     }
 
                     if (mediaSource.readyState !== 'open') {
@@ -464,53 +430,66 @@ function closePrivacyModal() {
         );
 
         requestNextChunk();
-    }
+    }    
 
-    function switchVideoToMediaSource(video) {
-        const isSourceNotSupported = video.error && video.error.code === sourceNotSupportedErrorCode;
-
-        if (!isSourceNotSupported || hasClass(video, 'mse-fallback') || !video.getAttribute('src')) {
-            return;
-        }
-
-        video.classList.add('mse-fallback');
-
+    function convertVideoToMSEPlayer(video) {
         const videoUrl = video.getAttribute('src');
-        const mediaSource = new MediaSourceType();
+        const mediaSource = new mediaSourceType();
 
-        // Read before the new src is set, which resets paused to true
-        const wasPlayRequested = !video.paused;
-
+        // The video is split into two tracks, one for the image and other for the audio
         const tracks = [
-            { fileUrl: getTrackFileUrl(videoUrl, 'video'), mimeType: videoTrackMimeType },
-            { fileUrl: getTrackFileUrl(videoUrl, 'audio'), mimeType: audioTrackMimeType }
+            { fileUrl: getTrackFileUrl(videoUrl, 'video'), mimeType: 'video/mp4; codecs="avc1.640028"' },
+            { fileUrl: getTrackFileUrl(videoUrl, 'audio'), mimeType: 'audio/mp4; codecs="mp4a.40.2"' }
         ];
 
-        var longestTrackDuration = 0;
         var tracksWaitingFirstChunk = tracks.length;
         var tracksStillStreaming = tracks.length;
 
-        function applyDuration() {
-            try {
-                mediaSource.duration = longestTrackDuration;
-            } catch (error) {
-                setTimeout(applyDuration, 100);
+        function getUpdatingSourceBuffer() {
+            for (var i = 0; i < mediaSource.sourceBuffers.length; i++) {
+                const sourceBuffer = mediaSource.sourceBuffers[i];
+
+                if (sourceBuffer.updating) {
+                    return sourceBuffer;
+                }
             }
+
+            return null;
         }
 
-        function onDurationFound(trackDuration) {
-            if (trackDuration <= longestTrackDuration) {
+        function onSourceBufferIdle(event) {
+            const sourceBuffer = event.target;
+
+            sourceBuffer.removeEventListener('updateend', onSourceBufferIdle);
+            applyDurationWhenIdle();
+        }
+
+        // The duration can't be changed while a track is still appending a chunk
+        function applyDurationWhenIdle() {
+            if (mediaSource.readyState !== 'open') {
                 return;
             }
 
-            longestTrackDuration = trackDuration;
-            applyDuration();
+            const updatingSourceBuffer = getUpdatingSourceBuffer();
+
+            if (updatingSourceBuffer) {
+                updatingSourceBuffer.addEventListener('updateend', onSourceBufferIdle);
+                return;
+            }
+
+            // The browser already knows the duration when a track is fully loaded, and refuses a shorter one
+            const videoTrack = tracks[0];
+
+            if (videoTrack.duration > mediaSource.duration) {
+                mediaSource.duration = videoTrack.duration;
+            }
         }
 
         function onFirstChunkAppended() {
             tracksWaitingFirstChunk = tracksWaitingFirstChunk - 1;
 
             if (tracksWaitingFirstChunk === 0) {
+                applyDurationWhenIdle();
                 video.play();
             }
         }
@@ -540,9 +519,12 @@ function closePrivacyModal() {
             for (var i = 0; i < tracks.length; i++) {
                 const track = tracks[i];
 
-                streamTrackInChunks(video, mediaSource, track, onDurationFound, onFirstChunkAppended, onTrackFinished);
+                streamTrackInChunks(video, mediaSource, track, onFirstChunkAppended, onTrackFinished);
             }
         }
+
+        // Read before the new src is set, which resets paused to true
+        const wasPlayRequested = !video.paused;
 
         function onMediaSourceOpen() {
             if (wasPlayRequested) {
@@ -557,23 +539,25 @@ function closePrivacyModal() {
         video.src = urlApi.createObjectURL(mediaSource);
     }
 
-    function watchVideoForSourceError(video) {
-        video.addEventListener(
-            'error',
-            function () {
-                switchVideoToMediaSource(video);
-            }
-        );
-
-        // The video may have failed before this script ran
-        switchVideoToMediaSource(video);
-    }
-
+    const sourceNotSupportedErrorCode = 4;
     const videos = document.querySelectorAll('video');
+
 
     for (var i = 0; i < videos.length; i++) {
         const video = videos[i];
 
-        watchVideoForSourceError(video);
+        // Watches for video errors, to activate the fallback when the browser can't play the source normally (as happens on some old TVs)
+        video.addEventListener(
+            'error',
+            function () {
+                const isSourceNotSupportedError = 
+                    video.error && video.error.code === sourceNotSupportedErrorCode;
+
+                if (isSourceNotSupportedError) {
+                    alert(video.paused)
+                    convertVideoToMSEPlayer(video); // Runs once per video (when the user tries to play it)
+                }
+            }
+        );        
     }
 })();
