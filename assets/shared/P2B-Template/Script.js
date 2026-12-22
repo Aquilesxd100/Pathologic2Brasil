@@ -370,15 +370,6 @@ function closePrivacyModal() {
         var tracksWaitingFirstChunk = 2;
         var tracksStillStreaming = 2;
 
-        function endStreamWhenIdle() {
-            try {
-                mediaSource.endOfStream();
-            } catch (error) {
-                alert("é caiu no catch man")
-                setTimeout(endStreamWhenIdle, 300);
-            }
-        }
-
         function streamTrackInChunks(track) {
             const sourceBuffer = mediaSource.addSourceBuffer(track.mimeType);
 
@@ -395,7 +386,7 @@ function closePrivacyModal() {
                     tracksStillStreaming = tracksStillStreaming - 1;
 
                     if (tracksStillStreaming === 0) {
-                        endStreamWhenIdle();
+                        mediaSource.endOfStream();
                     }
 
                     return;
@@ -474,18 +465,21 @@ function closePrivacyModal() {
             requestNextChunk();
         }
 
-        // The download only starts on play, so the TV doesn't fetch every video of the page at once
-        video.addEventListener(
-            'play',
-            function () {
-                if (mediaSource.readyState !== 'open' || mediaSource.sourceBuffers.length > 0) {
-                    return;
-                }
+        // The download only starts on the first play, so the TV doesn't fetch every video of the page at once
+        function startStreaming() {
+            video.removeEventListener('play', startStreaming);
 
-                streamTrackInChunks(videoTrack);
-                streamTrackInChunks(audioTrack);
+            // The media source may still be opening when the user presses play
+            if (mediaSource.readyState !== 'open') {
+                setTimeout(startStreaming, 100);
+                return;
             }
-        );
+
+            streamTrackInChunks(videoTrack);
+            streamTrackInChunks(audioTrack);
+        }
+
+        video.addEventListener('play', startStreaming);
 
         video.src = urlApi.createObjectURL(mediaSource);
     }
