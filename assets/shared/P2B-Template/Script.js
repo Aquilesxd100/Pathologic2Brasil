@@ -465,13 +465,9 @@ function closePrivacyModal() {
             requestNextChunk();
         }
 
-        // The download only starts on the first play, so the TV doesn't fetch every video of the page at once
+        // The download only starts on play, so the TV doesn't fetch every video of the page at once
         function startStreaming() {
-            video.removeEventListener('play', startStreaming);
-
-            // The media source may only open after the user presses play
-            if (mediaSource.readyState !== 'open') {
-                setTimeout(startStreaming, 100);
+            if (mediaSource.readyState !== 'open' || mediaSource.sourceBuffers.length > 0) {
                 return;
             }
 
@@ -479,7 +475,19 @@ function closePrivacyModal() {
             streamTrackInChunks(audioTrack);
         }
 
-        video.addEventListener('play', startStreaming);
+        // Old TVs only try to load most of the videos when the user presses play, so the error happens after the click.
+        // It has to be read before the new src is set, which pauses the video
+        const wasPlayRequested = !video.paused;
+
+        function onMediaSourceOpen() {
+            if (wasPlayRequested) {
+                startStreaming();
+            }
+        }
+
+        //video.addEventListener('play', startStreaming);
+        mediaSource.addEventListener('sourceopen', onMediaSourceOpen);
+        mediaSource.addEventListener('webkitsourceopen', onMediaSourceOpen);
 
         video.src = urlApi.createObjectURL(mediaSource);
     }
@@ -487,33 +495,23 @@ function closePrivacyModal() {
     const sourceNotSupportedErrorCode = 4;
     const videos = document.querySelectorAll('video');
 
-    // Old TVs only try to load one video when the page opens, and the others only fail when they are played.
-    // All of them are converted on the first error, so the user's first click isn't wasted on the conversion
-    function convertAllVideosToMSEPlayer() {
-        for (var i = 0; i < videos.length; i++) {
-            const video = videos[i];
-
-            // Without the listeners, the conversion can't happen more than once
-            video.removeEventListener('error', onVideoError);
-            convertVideoToMSEPlayer(video);
-        }
-    }
-
-    function onVideoError(event) {
-        const video = event.currentTarget;
-
-        const isSourceNotSupportedError =
-            video.error && video.error.code === sourceNotSupportedErrorCode;
-
-        if (isSourceNotSupportedError) {
-            convertAllVideosToMSEPlayer();
-        }
-    }
-
-    // Watches for video errors, to activate the fallback when the browser can't play the source normally (as happens on some old TVs)
     for (var i = 0; i < videos.length; i++) {
-        const video = videos[i];
+        // Watches for video errors, to activate the fallback when the browser can't play the source normally (as happens on some old TVs)
+        videos[i].addEventListener(
+            'error',
+            function (event) {
+                const video = event.currentTarget;
 
-        video.addEventListener('error', onVideoError);
+                const isSourceNotSupportedError =
+                    video.error && video.error.code === sourceNotSupportedErrorCode;
+
+                const isAlreadyMSEPlayer = video.getAttribute('src').indexOf('blob:') === 0;
+
+                // Runs once per video, when its source fails to load
+                if (isSourceNotSupportedError && !isAlreadyMSEPlayer) {
+                    convertVideoToMSEPlayer(video);
+                }
+            }
+        );
     }
 })();
