@@ -259,6 +259,24 @@ function closePrivacyModal() {
     );
 };
 
+// |----------------------| Old TVs Video Freeze Workaround |----------------------|	
+
+// All videos start with an empty src that is filled here. This is a workaround for a bug in older TVs.
+(function () {
+    const videos = document.querySelectorAll('video');
+
+    for (var i = 0; i < videos.length; i++) {
+        const video = videos[i];
+        const videoSource = video.getAttribute('data-src');
+
+        if (!videoSource) {
+            continue;
+        }
+
+        video.setAttribute('src', videoSource);
+    }
+})();
+
 // |---------------------------| Old TVs MSE Fallback |----------------------------|	
 
 // Old TVs may not play videos under normal circumstances. It is suspected that GitHub enforces HTTPS, which is not supported by some of these devices.
@@ -267,7 +285,9 @@ function closePrivacyModal() {
     const mediaSourceType = window.MediaSource || window.WebKitMediaSource;
     const urlApi = window.URL || window.webkitURL;
 
-    const isMSESupported = mediaSourceType && urlApi && urlApi.createObjectURL;
+    if (!mediaSourceType || !urlApi || !urlApi.createObjectURL) {
+        return;
+    }
 
     function getTrackFileUrl(videoUrl, trackType) {
         const lastSlashIndex = videoUrl.lastIndexOf('/');
@@ -332,29 +352,7 @@ function closePrivacyModal() {
         return null;
     }
 
-    // TEST - Remove this block
-    var testConvertedVideosCount = 0;
-    var testConvertedVideosNames = '';
-    var testAlertTimeout = null;
-
-    function testCountConvertedVideo(video) {
-        testConvertedVideosCount = testConvertedVideosCount + 1;
-        testConvertedVideosNames = testConvertedVideosNames + '\n' + video.getAttribute('src').split('/').pop();
-
-        // Waits 3 seconds without new conversions, to show all of them in a single alert
-        clearTimeout(testAlertTimeout);
-
-        testAlertTimeout = setTimeout(
-            function () {
-                alert('Total converted: ' + testConvertedVideosCount + testConvertedVideosNames);
-            },
-            3000
-        );
-    }
-
     function convertVideoToMSEPlayer(video) {
-        testCountConvertedVideo(video); // TEST - Remove this
-
         const videoUrl = video.getAttribute('src');
         const mediaSource = new mediaSourceType();
 
@@ -467,18 +465,21 @@ function closePrivacyModal() {
             requestNextChunk();
         }
 
-        // The download only starts on play, so the TV doesn't fetch every video of the page at once
-        video.addEventListener(
-            'play',
-            function () {
-                if (mediaSource.readyState !== 'open' || mediaSource.sourceBuffers.length > 0) {
-                    return;
-                }
+        // The download only starts on the first play, so the TV doesn't fetch every video of the page at once
+        function startStreaming() {
+            video.removeEventListener('play', startStreaming);
 
-                streamTrackInChunks(videoTrack);
-                streamTrackInChunks(audioTrack);
+            // The media source may only open after the user presses play
+            if (mediaSource.readyState !== 'open') {
+                setTimeout(startStreaming, 100);
+                return;
             }
-        );
+
+            streamTrackInChunks(videoTrack);
+            streamTrackInChunks(audioTrack);
+        }
+
+        video.addEventListener('play', startStreaming);
 
         video.src = urlApi.createObjectURL(mediaSource);
     }
@@ -486,33 +487,33 @@ function closePrivacyModal() {
     const sourceNotSupportedErrorCode = 4;
     const videos = document.querySelectorAll('video');
 
+    // Old TVs only try to load one video when the page opens, and the others only fail when they are played.
+    // All of them are converted on the first error, so the user's first click isn't wasted on the conversion
+    function convertAllVideosToMSEPlayer() {
+        for (var i = 0; i < videos.length; i++) {
+            const video = videos[i];
+
+            // Without the listeners, the conversion can't happen more than once
+            video.removeEventListener('error', onVideoError);
+            convertVideoToMSEPlayer(video);
+        }
+    }
+
+    function onVideoError(event) {
+        const video = event.currentTarget;
+
+        const isSourceNotSupportedError =
+            video.error && video.error.code === sourceNotSupportedErrorCode;
+
+        if (isSourceNotSupportedError) {
+            convertAllVideosToMSEPlayer();
+        }
+    }
+
+    // Watches for video errors, to activate the fallback when the browser can't play the source normally (as happens on some old TVs)
     for (var i = 0; i < videos.length; i++) {
-        if (isMSESupported) {
-            // Watches for video errors, to activate the fallback when the browser can't play the source normally (as happens on some old TVs)
-            videos[i].addEventListener(
-                'error',
-                function (event) {
-                    const video = event.currentTarget;
-
-                    const isSourceNotSupportedError =
-                        video.error && video.error.code === sourceNotSupportedErrorCode;
-
-                    const isAlreadyMSEPlayer = video.getAttribute('src').indexOf('blob:') === 0;
-
-                    // Runs once per video, when its source fails to load
-                    if (isSourceNotSupportedError && !isAlreadyMSEPlayer) {
-                        convertVideoToMSEPlayer(video);
-                    }
-                }
-            );
-        }
-
-        // All videos start without a src, which is filled here. This is a workaround for a freeze bug in older TVs.
         const video = videos[i];
-        const videoSource = video.getAttribute('data-src');
 
-        if (videoSource) {
-            video.setAttribute('src', videoSource);
-        }
+        video.addEventListener('error', onVideoError);
     }
 })();
