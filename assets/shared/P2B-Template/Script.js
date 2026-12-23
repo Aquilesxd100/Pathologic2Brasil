@@ -259,20 +259,6 @@ function closePrivacyModal() {
     );
 };
 
-// |----------------------| Old TVs Video Freeze Workaround |----------------------|	
-
-// All videos start with an empty src that is filled here. This is a workaround for a bug in older TVs.
-(function () {
-    const videos = document.querySelectorAll('video');
-
-    for (var i = 0; i < videos.length; i++) {
-        const video = videos[i];
-        const videoSource = video.getAttribute('data-src');
-
-        video.setAttribute('src', videoSource);
-    }
-})();
-
 // |---------------------------| Old TVs MSE Fallback |----------------------------|	
 
 // Old TVs may not play videos under normal circumstances. It is suspected that GitHub enforces HTTPS, which is not supported by some of these devices.
