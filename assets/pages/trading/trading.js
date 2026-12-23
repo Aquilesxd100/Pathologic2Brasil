@@ -1215,11 +1215,6 @@ function resetTrade(resetButton) {
 const audioContextType = window.AudioContext || window.webkitAudioContext;
 const audioContext = audioContextType ? new audioContextType() : null;
 
-// iPhones mute the Web Audio API on silent mode without this
-if (navigator.audioSession) {
-    navigator.audioSession.type = 'playback';
-}
-
 function loadSoundEffect(audioData) {
     const request = new XMLHttpRequest();
 
