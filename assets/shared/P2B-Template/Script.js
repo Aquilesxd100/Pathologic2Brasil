@@ -465,29 +465,13 @@ function closePrivacyModal() {
             requestNextChunk();
         }
 
-        // The download only starts on play, so the TV doesn't fetch every video of the page at once
         function startStreaming() {
-            if (mediaSource.readyState !== 'open' || mediaSource.sourceBuffers.length > 0) {
-                return;
-            }
-
             streamTrackInChunks(videoTrack);
             streamTrackInChunks(audioTrack);
         }
 
-        // Old TVs only try to load most of the videos when the user presses play, so the error happens after the click.
-        // It has to be read before the new src is set, which pauses the video
-        const wasPlayRequested = !video.paused;
-
-        function onMediaSourceOpen() {
-            if (wasPlayRequested) {
-                startStreaming();
-            }
-        }
-
-        //video.addEventListener('play', startStreaming);
-        mediaSource.addEventListener('sourceopen', onMediaSourceOpen);
-        mediaSource.addEventListener('webkitsourceopen', onMediaSourceOpen);
+        mediaSource.addEventListener('sourceopen', startStreaming);
+        mediaSource.addEventListener('webkitsourceopen', startStreaming);
 
         video.src = urlApi.createObjectURL(mediaSource);
     }
@@ -505,10 +489,13 @@ function closePrivacyModal() {
                 const isSourceNotSupportedError =
                     video.error && video.error.code === sourceNotSupportedErrorCode;
 
+                // Errors that happen before the user presses play are ignored, so the TV doesn't fetch the video on page load
+                const wasPlayRequested = !video.paused;
+
                 const isAlreadyMSEPlayer = video.getAttribute('src').indexOf('blob:') === 0;
 
-                // Runs once per video, when its source fails to load
-                if (isSourceNotSupportedError && !isAlreadyMSEPlayer) {
+                // Runs once per video, when its source fails to load after the user presses play
+                if (isSourceNotSupportedError && wasPlayRequested && !isAlreadyMSEPlayer) {
                     convertVideoToMSEPlayer(video);
                 }
             }
