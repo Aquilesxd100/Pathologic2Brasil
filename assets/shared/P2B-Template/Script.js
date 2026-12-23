@@ -436,12 +436,22 @@ function closePrivacyModal() {
         }
 
         function startStreaming() {
+            video.removeEventListener('play', startStreaming);
+
             streamTrackInChunks(videoTrack);
             streamTrackInChunks(audioTrack);
         }
 
-        mediaSource.addEventListener('sourceopen', startStreaming);
-        mediaSource.addEventListener('webkitsourceopen', startStreaming);
+        const wasPlayRequested = !video.paused;
+
+        if (wasPlayRequested) {
+            // The video failed after the user pressed play, so it starts as soon as the media source opens
+            mediaSource.addEventListener('sourceopen', startStreaming);
+            mediaSource.addEventListener('webkitsourceopen', startStreaming);
+        } else {
+            // The video failed on page load, so it waits for the user to press play
+            video.addEventListener('play', startStreaming);
+        }
 
         video.src = urlApi.createObjectURL(mediaSource);
     }
@@ -459,13 +469,10 @@ function closePrivacyModal() {
                 const isSourceNotSupportedError =
                     video.error && video.error.code === sourceNotSupportedErrorCode;
 
-                // Errors that happen before the user presses play are ignored (the TV triggers them inconsistently on page load)
-                const wasPlayRequested = !video.paused;
-
                 const isAlreadyMSEPlayer = video.getAttribute('src').indexOf('blob:') === 0;
 
-                // Runs once per video, when its source fails to load after the user presses play
-                if (isSourceNotSupportedError && wasPlayRequested && !isAlreadyMSEPlayer) {
+                // Runs once per video, when its source fails to load
+                if (isSourceNotSupportedError && !isAlreadyMSEPlayer) {
                     convertVideoToMSEPlayer(video);
                 }
             }
