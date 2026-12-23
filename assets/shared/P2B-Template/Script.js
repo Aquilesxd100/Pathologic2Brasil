@@ -269,10 +269,6 @@ function closePrivacyModal() {
         const video = videos[i];
         const videoSource = video.getAttribute('data-src');
 
-        if (!videoSource) {
-            continue;
-        }
-
         video.setAttribute('src', videoSource);
     }
 })();
@@ -298,7 +294,7 @@ function closePrivacyModal() {
         return folderUrl + 'mse/' + fileName + '-' + trackType + '.mp4';
     }
 
-    function downloadRange(fileUrl, startByte, endByte, onDownloaded) {
+    function downloadFileChunk(fileUrl, startByte, endByte, onDownloaded) {
         const request = new XMLHttpRequest();
 
         request.open('GET', fileUrl, true);
@@ -313,43 +309,17 @@ function closePrivacyModal() {
             }
 
             // Some servers don't support Range requests and return the whole file instead of a part of it,
-            // which changes how he obtain the file's total size
+            // which changes how we obtain the file's total size
             const contentRange = request.getResponseHeader('Content-Range');
             const fileTotalBytes =
                 contentRange
-                ? Number(contentRange.split('/')[1], 10)
+                ? Number(contentRange.split('/')[1])
                 : request.response.byteLength;
 
             onDownloaded(request.response, fileTotalBytes);
         };
 
         request.send();
-    }
-
-    function readDurationFromFirstChunk(chunkData) {
-        const bytes = new Uint8Array(chunkData);
-        const dataView = new DataView(chunkData);
-        const searchLimit = Math.min(bytes.length - 40, 4096);
-
-        for (var i = 0; i < searchLimit; i++) {
-            const isMvhdBox =
-                bytes[i] === 0x6D && bytes[i + 1] === 0x76 && bytes[i + 2] === 0x68 && bytes[i + 3] === 0x64;
-
-            if (!isMvhdBox) {
-                continue;
-            }
-
-            const version = bytes[i + 4];
-            const timescale = dataView.getUint32(version === 0 ? i + 16 : i + 24);
-            const duration =
-                version === 0
-                ? dataView.getUint32(i + 20)
-                : dataView.getUint32(i + 28) * 4294967296 + dataView.getUint32(i + 32);
-
-            return timescale && duration ? duration / timescale : null;
-        }
-
-        return null;
     }
 
     function convertVideoToMSEPlayer(video) {
@@ -374,15 +344,14 @@ function closePrivacyModal() {
             const sourceBuffer = mediaSource.addSourceBuffer(track.mimeType);
 
             var nextByte = 0;
-            var fileTotalBytes = null;
-            var hasAppendedFirstChunk = false;
+            var fileTotalBytes = Infinity;
 
             function requestNextChunk() {
                 if (mediaSource.readyState !== 'open') {
                     return;
                 }
 
-                if (fileTotalBytes !== null && nextByte >= fileTotalBytes) {
+                if (nextByte >= fileTotalBytes) {
                     tracksStillStreaming = tracksStillStreaming - 1;
 
                     if (tracksStillStreaming === 0) {
@@ -409,17 +378,18 @@ function closePrivacyModal() {
                 const chunkSizeInMegabytes = 1;
                 const chunkSizeInBytes = chunkSizeInMegabytes * 1024 * 1024;
 
-                downloadRange(
+                downloadFileChunk(
                     track.fileUrl,
                     nextByte,
                     nextByte + chunkSizeInBytes - 1,
                     function (chunkData, totalBytes) {
-                        if (fileTotalBytes === null) {
-                            track.duration = readDurationFromFirstChunk(chunkData);
-                        }
+                        const isFirstChunk = nextByte === 0;
 
-                        if (mediaSource.readyState !== 'open') {
-                            return;
+                        if (isFirstChunk) {
+                            const dataView = new DataView(chunkData);
+
+                            // All the files in the mse folders store their timescale at byte 60 and their duration at byte 64
+                            track.duration = dataView.getUint32(64) / dataView.getUint32(60);
                         }
 
                         fileTotalBytes = totalBytes;
@@ -437,12 +407,12 @@ function closePrivacyModal() {
             sourceBuffer.addEventListener(
                 'updateend',
                 function () {
-                    if (hasAppendedFirstChunk) {
+                    if (tracksWaitingFirstChunk === 0) {
                         requestNextChunk();
                         return;
                     }
 
-                    hasAppendedFirstChunk = true;
+                    // Each track only requests its second chunk after both have their first one
                     tracksWaitingFirstChunk = tracksWaitingFirstChunk - 1;
 
                     if (tracksWaitingFirstChunk > 0) {
@@ -489,7 +459,7 @@ function closePrivacyModal() {
                 const isSourceNotSupportedError =
                     video.error && video.error.code === sourceNotSupportedErrorCode;
 
-                // Errors that happen before the user presses play are ignored, so the TV doesn't fetch the video on page load
+                // Errors that happen before the user presses play are ignored (the TV triggers them inconsistently on page load)
                 const wasPlayRequested = !video.paused;
 
                 const isAlreadyMSEPlayer = video.getAttribute('src').indexOf('blob:') === 0;
