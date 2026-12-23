@@ -1211,19 +1211,52 @@ function resetTrade(resetButton) {
 
 // |---------------------------| 🔊 Sound Effects 🔊 |-----------------------------|
 
-function playSoundEffect(audioType) {
-    const soundPlayer = document.getElementById('sound-player');
+// Uses the Web Audio API because old TVs can't play audio elements over HTTPS
+const audioContextType = window.AudioContext || window.webkitAudioContext;
+const audioContext = audioContextType ? new audioContextType() : null;
 
+function loadSoundEffect(audioData) {
+    const request = new XMLHttpRequest();
+
+    request.open('GET', audioData.filePath, true);
+    request.responseType = 'arraybuffer';
+
+    request.onload = function () {
+        audioContext.decodeAudioData(
+            request.response,
+            function (audioBuffer) {
+                audioData.buffer = audioBuffer;
+            }
+        );
+    };
+
+    request.send();
+}
+
+if (audioContext) {
+    audioList.forEach(loadSoundEffect);
+}
+
+function playSoundEffect(audioType) {
     const audiosOfTypeList = audioList.filter(
         function (audioData) {
             return audioData.type === audioType;
         }
     );
 
+    // Some audios have multiple variants, so each interaction plays one randomly
     const audioData = audiosOfTypeList[Math.floor(Math.random() * audiosOfTypeList.length)];
 
-    soundPlayer.src = audioData.filePath;
-    soundPlayer.play();
+    // Browsers keep the audio suspended until the user clicks on something
+    if (audioContext.state === 'suspended') {
+        audioContext.resume();
+    }
+
+    const audioSource = audioContext.createBufferSource();
+
+    audioSource.buffer = audioData.buffer;
+    audioSource.connect(audioContext.destination);
+    audioSource.start(0);
 }
 
 // |---------------------------| 💬 Item Info Modal 💬 |---------------------------|
@@ -1369,17 +1402,6 @@ function hideItemInfoModal() {
             preloadContainer.appendChild(itemImg);
         }
 
-        // Sound effects
-        for (idx = 0; idx < audioList.length; idx++) {
-            const audioData = audioList[idx];
-
-            const audio = document.createElement('audio');
-            audio.preload = 'auto';
-            audio.src = audioData.filePath;
-
-            preloadContainer.appendChild(audio);
-        }
-
         // App interface images
         const genericAppImgFileNames = [
             'close-item-button.svg',
@@ -1424,8 +1446,7 @@ function hideItemInfoModal() {
             }
         }
 
-        // The loader only waits for images,
-        // audios are not checked because some browsers refuse to preload them
+        // The loader only waits for images
         for (var idx = 0; idx < imagesToLoad.length; idx++) {
             if (imagesToLoad[idx].complete) {
                 onImageLoad();
