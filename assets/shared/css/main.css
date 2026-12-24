@@ -551,11 +551,11 @@ a:hover {
 
         /* Header and Character Picture Cells */
         .npc-trade-table th {
-            padding: 10.4rem;
+            padding: 10.4rem 6rem;
             border: 6rem solid #000000;
             background-image: url('../img/table-background.jpg');
             font-family: frizquadrata;
-            font-size: calc(5px + 36rem);
+            font-size: calc(3px + 37rem);
             text-shadow: 3rem 0 0 rgb(0, 0, 0), -3rem 0 0 rgb(0, 0, 0), 0 3rem 0 rgb(0, 0, 0), 0 -3rem 0 rgb(0, 0, 0), 1.68rem 1.68rem 0 rgb(0, 0, 0), -1.68rem -1.68rem 0 rgb(0, 0, 0), 1.68rem -1.68rem 0 rgb(0, 0, 0), -1.68rem 1.68rem 0 rgb(0, 0, 0);
         }
 
@@ -598,9 +598,12 @@ a:hover {
 
         .npc-trade-table td img {
             display: block;
-            width: calc(8px + 90rem);
+            width: 100%;
+            min-width: calc(8px + 90rem);
             height: calc(8px + 90rem);
             border: 2.5rem solid #292929;
+            background-color: #080808;
+            box-shadow: 0 0 0 3rem #000000;
         }
 
         /* Item's Name Cell (Interest in and May Have) */
@@ -1008,7 +1011,9 @@ a:hover {
         .npc-trade-table td img {
             height: 100%;
             width: 100%;
+            min-width: 0;
             border-width: 6rem;
+            box-shadow: none;
         }
 
         /* Item Range Value Text is smaller to avoid overflow (Ex: 1-35) */
