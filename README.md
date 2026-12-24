@@ -39,3 +39,23 @@ from loading at all. These are the ones I found:
 - `display: flex`
 - `filter`
 - the `:has()` pseudo-class
+
+**Video and audio**
+
+My TV can't play video or audio files over HTTPS, which GitHub Pages always uses, and it
+freezes when a page loads several videos at once. So:
+
+- Write `data-src` instead of `src` on every `<video>`.
+  `assets/shared/P2B-Template/Script.js` fills in the `src` after the page is built.
+- Give every video its two fallback files: `videos/<name>.mp4` needs
+  `videos/mse/<name>-video.mp4` and `videos/mse/<name>-audio.mp4`. When the TV fails to play
+  the original, the script streams these two in small chunks.
+- Make sure the fallback files store their duration in their first bytes: the timescale at
+  byte 60 and the duration at byte 64. The TV can't get the duration by itself, so the script
+  reads it from there (duration / timescale = seconds).
+- On pages with videos, allow `blob:` in the `media-src` of the `Content-Security-Policy`,
+  because the fallback needs it.
+- Play sounds with the Web Audio API, never with `<audio>`, as in
+  `assets/pages/trading/trading.js`.
+
+The exact format of the fallback files is in the "Videos" section of `CLAUDE.md`.

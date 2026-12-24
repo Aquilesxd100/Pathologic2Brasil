@@ -29,7 +29,8 @@ old-style pages and their `_js/` scripts are gone from this branch (they live on
   `assets/pages/trading/trading.js` *(the trade app; most recent)*
 
 All of them use the shared `assets/shared/css/main.css`, `assets/shared/js/globalVariables.js`,
-`assets/shared/js/utils.js` and the template component in `assets/shared/P2B-Template/`.
+`assets/shared/js/utils.js` and the template component in `assets/shared/P2B-Template/`, which
+also holds the site-wide page reveal and video code (see "Page loading, security and media").
 
 **Page structure:** each content block is an `<article>` (with its `<header>`, and an optional
 `<footer>`) that holds one or more `<section>`s — never the other way round. `main.css` styles
@@ -51,17 +52,18 @@ apply to all work in the repo.
 
 ## Hard rules
 
-1. **English everywhere** — function names, variable names, CSS class names, comments. The
-   only exception is file names, which keep their current Portuguese names.
+1. **English everywhere** — function names, variable names, CSS class names, comments and
+   file names (kebab-case). The only Portuguese file names left are the PT pages at the repo
+   root (`comida.html`) and the PT guide cards in `assets/shared/img/guide-cards/`.
 2. **Quotes:** `'single quotes'` for strings in CSS, JS and HTML attributes alike. Use
    `"double quotes"` only when the string content itself contains a single quote — e.g.
    `"click('option2')"`. Never touch double quotes inside visible page text.
-3. **The site must run on an old TV browser.** Everything listed under Reminders in
-   `README.md` is off-limits:
+3. **The site must run on an old TV browser.** Everything listed under "Old browser
+   rules" in `README.md` is off-limits:
    - **JS** — no `let`, template literals, `class`, arrow functions, `replaceAll`,
      `contains`, `async`/`await`, `fetch`, `["…"]` property names, `!!`, `?.`, `.find()`.
      `const`, `var`, `function`, `switch`, `querySelectorAll`, `classList` are fine.
-   - **CSS** — no `display: flex`. `filter` is the one allowed exception, and only with a
+   - **CSS** — no `display: flex` and no `:has()`. `filter` is the one allowed exception, and only with a
      `-webkit-filter` copy **directly below** the standard declaration. Same for
      `transform` / `-webkit-transform`.
 4. **Shared files change only on request:** `assets/shared/css/main.css`,
@@ -233,14 +235,15 @@ dropping it quietly and meeting it again later as a bug.
 - **Decorative `<img>`s the new HTML dropped** (border strips) → recreate as
   `::before` / `::after` with `background-image` + `background-size: 100% 100%`.
 - **YouTube `<iframe>` embeds** → replaced by a local video inside a wrapper:
-  `<div class='video-wrapper'><video src='videos/<name>.mp4' title='…' preload='metadata' controls></video></div>`.
-  `main.css` already styles `div.video-wrapper` and its `<video>`; page CSS adds layout only.
+  `<div class='video-wrapper'><video data-src='./assets/pages/<page>/videos/<name>.mp4' title='…' preload='metadata' controls></video></div>`.
+  Always `data-src`, never `src` (see "Videos" below). `main.css` already styles `div.video-wrapper` and its `<video>`; page CSS adds layout only.
   No `<iframe>` in page content (the throwaway mobile-test harness is the one exception).
 - **`flecha_texto*.png` arrow bullets** → the inline arrow `<svg>` from `mapa.html` (header of
   `#selected-marker-summary-article`). Its first `<path>` `fill` is the arrow colour and must
   match the old PNG it replaces (`flecha_texto_verde` → `#00D900`; sample the rest from the
   image); the second path is the black outline. Inside `ol.step-list` plaques there is no arrow in the HTML at all: `main.css` draws it on
   `li::before` from `assets/shared/img/step-arrow.svg`, so the old `<img>` is just dropped.
+  A white arrow before a `p` or `li` is the shared `.arrow-prefix` class, with no `<svg>`.
 - **`<ol>` / `<ul>` markers** → not styleable on the TV. Use `list-style: none` +
   `counter-reset` on the list and `content: counter(name) '.'; counter-increment: name` on
   `li::before`.
@@ -263,6 +266,22 @@ dropping it quietly and meeting it again later as a bug.
   transition "does not fire" — that is this bug, and this is its fix. `assets/shared/P2B-Template/Script.js`
   uses the same helper the other way round, paired with `.disable-transition`, to change
   state *without* animating.
+
+### Fractional sizes
+
+`rem` and `calc()` sizes are rarely whole pixels, and browsers round them differently: old
+ones round table columns up but not the image inside, so a 1–2px strip of the background
+shows through. When an image must cover its cell or box:
+
+- let the image fill the container (`width: 100%`, plus a `min-width` when the image is what
+  sizes the column) instead of repeating the container's size on both;
+- cover what is left with a `box-shadow` in the border colour, and give the image a
+  `background-color` that matches its artwork; reset both on mobile if they are not needed;
+- leave slack around text that shares a column with an image. Safari on iPad appears to draw
+  the synthetic bold of `frizquadrata` (it has no bold file) wider than Chrome does, about
+  1/24 of the font size per letter.
+
+Check a sweep of widths, not only 1280 and 1920: the strip comes and goes with the rounding.
 
 ### Transitions vs. animations
 
@@ -289,7 +308,7 @@ Click animations are defined in the page's own CSS file, following commit `32185
 
 Check before writing anything new: `.hide`, `.hide-on-desktop`, `.hide-on-mobile`,
 `.padded-container`, `.border-top`, `.border-bottom`, `.margin-bottom`, `.underlined`,
-`.font-bug-fix`, `.disable-transition`, and the shared `section` / `article`
+`.font-bug-fix`, `.disable-transition`, `.arrow-prefix`, and the shared `section` / `article`
 / `header` / `h1` / `h2` base styles.
 
 ### Shared content components (`main.css`)
@@ -308,7 +327,8 @@ beyond page-specific layout.
   right after a `table.items-table` it sits close to the table.
 
 - **Video — `div.video-wrapper > video`.** The local video that replaces a YouTube embed
-  (see "Techniques that replace banned features" above); page CSS adds layout only.
+  (see "Techniques that replace banned features" above), loaded through `data-src` (see
+  "Videos" below); page CSS adds layout only.
 
 - **Section images — `section picture` / `section figure`.** An image placed in a section
   goes inside a `<picture>` (with a `<source>` for the mobile version, when there is one),
@@ -355,7 +375,7 @@ beyond page-specific layout.
   			<li>Escolha um bom local de caça…</li>
   		</ul>
   		<div class='video-wrapper'>
-  			<video src='./assets/pages/<page>/videos/step-1-prepare.mp4' title='Prepare-se' preload='metadata' controls></video>
+  			<video data-src='./assets/pages/<page>/videos/step-1-prepare.mp4' title='Prepare-se' preload='metadata' controls></video>
   		</div>
   	</li>
   </ol>
@@ -369,8 +389,8 @@ beyond page-specific layout.
   - Item-list row: `quantity-cell` + icon + name. Combination row: icons + `equal-cell` +
     result icon.
   - The icons of an item-list row (the items a task requires) come from the page's
-    `img/required-items/`; combination icons come from `assets/shared/img/items/` (see
-    "Item images").
+    `img/required-items/`; combination icons, and the ingredient rows of the recipes page,
+    come from `assets/shared/img/items/display/` (see "Item images").
   - Never duplicate a table for desktop and mobile. When the desktop layout shows two
     tables side by side, write two `table.items-table`s; the shared CSS centres and
     stacks them, and the page CSS puts them side by side on desktop
@@ -394,14 +414,14 @@ beyond page-specific layout.
   <table class='items-table'>
   	<tr>
   		<td>
-  			<img src='./assets/shared/img/items/twyre.jpg' alt='Twyre Marrom'>
+  			<img src='./assets/shared/img/items/display/twyre.jpg' alt='Twyre Marrom'>
   		</td>
   		<td>
-  			<img src='./assets/shared/img/items/water-bottle.jpg' alt='Garrafa de Água'>
+  			<img src='./assets/shared/img/items/display/water-bottle.jpg' alt='Garrafa de Água'>
   		</td>
   		<td class='equal-cell'>=</td>
   		<td>
-  			<img src='./assets/shared/img/items/yas.jpg' alt='Infusão "Yas"'>
+  			<img src='./assets/shared/img/items/display/yas.jpg' alt='Infusão "Yas"'>
   		</td>
   	</tr>
   </table>
@@ -423,6 +443,11 @@ beyond page-specific layout.
     `1-35`); it drops the padding and, on mobile, uses a smaller font so the range fits.
   - Item icons are `<img>`s with `alt` set to the item's name, on their own line (hard
     rule 10).
+  - The desktop sizes are tuned so the table background never shows around an image: the
+    item `img` fills its cell (`width: 100%` with a `min-width`), and its `box-shadow` and
+    `background-color` cover the leftover fraction of a pixel. The header font and side
+    padding keep "Personagem" narrower than the portrait; if it gets wider, gaps open beside
+    the portrait. See "Fractional sizes" before changing any of them.
   - On desktop every cell has a fixed width, so all the NPC tables on a page share the same
     column widths; the portrait is as tall as two item rows. On mobile the table becomes a
     grid: the portrait sits on the left with up to three "may have" items beside it (from
@@ -586,6 +611,61 @@ files is a false positive — that is how every refactored page works.
 
 ---
 
+## Page loading, security and media
+
+### Page reveal and skeleton screen
+
+`main.css` keeps the page hidden until `<html>` gets the `page-loaded` class. `P2B-Template.js`
+adds it once every `<img>` and CSS background image has loaded or failed, and shows
+`#skeleton-loading-screen` (markup in `PTBR-Index.html` / `EN-Index.html`, styles at the end of
+`main.css`) only while some image is still loading.
+
+- A page that loads `main.css` without a working `<p2b-template>` stays blank. A blank page
+  usually means the template failed to load or a script threw before the reveal.
+- In automated tests, wait for `html.page-loaded` before measuring or taking screenshots.
+- Images that a page script adds later are not waited for; the trade app has its own loader.
+
+### Content Security Policy
+
+Every page has a `Content-Security-Policy` `<meta>` right after `<meta charset>`, with
+`default-src 'none'` and only same-origin sources allowed. Copy it from an existing page. Its
+`content` uses double quotes because the value contains single quotes (hard rule 2).
+
+- Pages **with** videos use `media-src 'self' blob:` (`combate.html`, `dinheiro.html`,
+  `mapa.html` and their EN versions); the others use `media-src 'self'`.
+- Anything external (CDN, font, embed, analytics) is blocked, and so are `data:` images. Do
+  not loosen the policy without asking.
+
+### Videos
+
+The old TV (Samsung Tizen 2.4) cannot play media over HTTPS and freezes when several videos
+load at once. `assets/shared/P2B-Template/Script.js` works around both, so every video needs:
+
+1. **`data-src` instead of `src`** on the `<video>`. The script copies it into `src` after the
+   template is in place. A `<video>` without `data-src` ends up with a broken source.
+2. **Two split files for the fallback**, in an `mse/` folder beside the original:
+   `videos/<name>.mp4` needs `videos/mse/<name>-video.mp4` and `videos/mse/<name>-audio.mp4`.
+   When the browser fails with error code 4, the script streams these in 1MB chunks through
+   Media Source Extensions. They are fragmented MP4s, H.264 High 4.0 (`avc1.640028`) and
+   AAC-LC (`mp4a.40.2`), with the timescale at byte 60 and the duration at byte 64: the
+   script reads those offsets and codecs directly.
+3. **`blob:` in the page's `media-src`** (above).
+
+The tool that made the split files is not in the repo. When a video is added or replaced
+without them, say so in the report: it will play everywhere except on the TV.
+
+The fallback was settled by testing on the real TV. Do not simplify it (the `wasPlayRequested`
+branch, the per-video conversion, the order of the first chunks) without a new TV test.
+
+### Sound effects
+
+No `<audio>` elements, for the same HTTPS reason. The trade app downloads its MP3s with
+`XMLHttpRequest` and plays them through the Web Audio API — see `loadSoundEffect` and
+`playSoundEffect` in `assets/pages/trading/trading.js`. iPhones in silent mode mute these
+sounds; that is a known limitation.
+
+---
+
 ## Item images
 
 `assets/shared/img/items/` is the single home for **every item image** on the site — the
@@ -594,10 +674,15 @@ the item images of the trade app (`trocas.html` / `en/trading.html`). Pages and 
 app all read them from there; no page keeps item images in its own
 `assets/pages/<page>/img/` folder, except for required items (below).
 
-- **Naming.** Every item image was moved into `items/` during the refactor (with `git mv`,
-  kebab-case name, Portuguese name kept: `sucata_metalica.jpg` → `metal-scrap.jpg`). A
-  new item image follows the same naming.
-- **One file per item.** If the item is already in `items/`, point at that file instead of
+- **Two versions, by folder.** `items/` holds the 110×110 icons on a flat dark background,
+  used by the NPC trade tables and the trade app. `items/display/` holds the 150×150 pictures
+  on a smoky background, used by the recipes page. An item may exist in both.
+- **No border in the image.** The grey frame comes from the CSS. An icon in `items/` is the
+  bare item on a plain `#080808` background up to the edge; if a picture has a frame baked
+  in, paint over it with that colour.
+- **Naming.** English, kebab-case: `sucata_metalica.jpg` → `metal-scrap.jpg`. Move and rename
+  with `git mv`.
+- **One file per item in each folder.** If the item is already in `items/`, point at that file instead of
   adding a second copy. If two versions of the same item differ (size, crop, artwork),
   ask which one to keep.
 - **Update every reference** to a moved or renamed image in the same step — in every page,
@@ -610,13 +695,16 @@ app all read them from there; no page keeps item images in its own
   option buttons (`assets/pages/map/img/icons/`).
 - **Required items go in the page's `img/required-items/`.** The icons of the items a task
   requires — the item-list rows of a `table.items-table` (`quantity-cell` + icon + name) —
-  are not moved to `items/`. They go in the page's own `img/required-items/`, like
+  are not moved to `items/` (the recipes page is the exception: it uses `items/display/`). They go in the page's own `img/required-items/`, like
   `assets/pages/money/img/required-items/` (`revolver.jpg`, `ammo.jpg`, `scalpel.jpg`,
   `empty-bottle.jpg`). When more than one page uses the same required-item image, it goes
   in `assets/shared/img/required-items/` instead.
 - The conclusion picture that closes the guides is shared too:
   `assets/shared/img/conclusion.jpg` and `conclusion-mobile.jpg`. Pages point at these files
   and never keep their own copy.
+- **Format, for every image on the site:** JPG for opaque pictures, PNG only when the image
+  needs transparency. Compress new images before adding them; the page stays hidden until
+  they load.
 
 ---
 
@@ -650,8 +738,17 @@ grep -n -A1 'filter:' assets/pages/<page>/<page>.css
 # line endings
 file <ptpage>.html assets/pages/<page>/<page>.css assets/pages/<page>/<page>.js en/<enpage>.html
 
-# every referenced image actually exists
+# every referenced image and video actually exists (src also matches data-src)
 grep -oE "url\('[^']+'\)|src='[^']+'" assets/pages/<page>/<page>.css <ptpage>.html
+
+# every page has a CSP — must return nothing
+grep -L 'Content-Security-Policy' *.html en/*.html
+
+# no video with a plain src, no <audio> — must return nothing
+grep -nE '<video[^>]* src=|<audio' *.html en/*.html
+
+# pages with videos allow blob: — must return nothing
+grep -l '<video' *.html en/*.html | xargs grep -L "media-src 'self' blob:"
 ```
 
 `P2B-Template.js` XHRs its markup from `window.location.origin + '/assets/shared/P2B-Template'`

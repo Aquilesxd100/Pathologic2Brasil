@@ -40,7 +40,7 @@ deprecated click-animation system — `git show master:_css/estrutura.css` and
 
 ## 2. Read before writing anything
 
-- `README.md` — the compatibility reminder list. **Mandatory.**
+- `README.md` — the "Old browser rules" list. **Mandatory.**
 - `CLAUDE.md` — tells you which pages are already refactored and therefore usable as references.
 - Commit `32185b6` (`git show 32185b6`) — the **primary** template for file organization,
   section ordering, banner comment style, and naming. If a reference page disagrees with
@@ -54,8 +54,9 @@ deprecated click-animation system — `git show master:_css/estrutura.css` and
   (`assets/pages/shmowders/shmowders.css`, the reference for `table.npc-trade-table` and
   section headers with a day box), `comida.html` (`assets/pages/food/food.css`),
   `combate.html` (`assets/pages/combat/combat.css`, the reference for `ol.step-list` with
-  videos) and `receitas.html` (`assets/pages/recipes/recipes.css`,
-  `assets/pages/recipes/recipes.js`). Their content uses `<article>`s containing `<section>`s — see
+  videos), `receitas.html` (`assets/pages/recipes/recipes.css`,
+  `assets/pages/recipes/recipes.js`) and `trocas.html` (`assets/pages/trading/trading.css`,
+  `assets/pages/trading/trading.js`, the trade app). Their content uses `<article>`s containing `<section>`s — see
   "Page structure" in `CLAUDE.md`.
 - Shared code you must reuse (edit only on request, hard rule 4): `assets/shared/css/main.css`, `assets/shared/js/utils.js`,
   `assets/shared/js/globalVariables.js`.
@@ -63,8 +64,9 @@ deprecated click-animation system — `git show master:_css/estrutura.css` and
 
 ## 3. Hard rules
 
-1. **English everywhere** — function names, variable names, CSS class names, comments.
-   The only exception is file names, which keep their current (Portuguese) names.
+1. **English everywhere** — function names, variable names, CSS class names, comments and
+   file names. The only exceptions are the PT page's own file name at the repo root and the
+   PT guide cards in `assets/shared/img/guide-cards/`.
 2. **Quotes:** `'single quotes'` for strings, in CSS, JS and HTML attributes alike. Use
    `"double quotes"` only when the string content itself contains a single quote —
    e.g. `"click('option2')"`. Never touch double quotes inside visible page text.
@@ -73,7 +75,7 @@ deprecated click-animation system — `git show master:_css/estrutura.css` and
    - JS — no `let`, template literals, `class`, arrow functions, `replaceAll`,
      `contains`, `async`/`await`, `fetch`, `["…"]` property names, `!!`, `?.`, `.find()`.
      `const`, `var`, `function`, `switch`, `querySelectorAll`, `classList` are fine.
-   - CSS — no `display: flex`. `filter` is the one allowed exception, and only with a
+   - CSS — no `display: flex` and no `:has()`. `filter` is the one allowed exception, and only with a
      `-webkit-filter` copy **directly below** the standard declaration. Do the same for
      `transform` / `-webkit-transform`.
 4. **Shared files change only on request.** Edit `assets/shared/css/main.css`,
@@ -82,7 +84,7 @@ deprecated click-animation system — `git show master:_css/estrutura.css` and
    own initiative belongs in one of them, leave it in the page file and **name it in your
    final report**.
 5. **Never edit the reference pages** (`index.html`, `tudo.html`, `resultados.html`,
-   `mapa.html`, `dinheiro.html`, `podinzins.html`, `comida.html`, `combate.html`, `receitas.html` and their EN versions) or
+   `mapa.html`, `dinheiro.html`, `podinzins.html`, `comida.html`, `combate.html`, `receitas.html`, `trocas.html` and their EN versions) or
    their CSS/JS.
    Read only — except the path updates for files moved to `assets/shared/` (item
    images and any file used by more than one page; section 6).
@@ -152,6 +154,9 @@ step: the PT page, `assets/pages/<page>/<page>.css` and, when the page has behav
 Copy the head of `mapa.html`, with single quotes throughout:
 
 - `<html lang='pt-br'>` and the page's own `<meta>` tags and `<title>`, text unchanged.
+- The `Content-Security-Policy` `<meta>`, right after `<meta charset>`, copied as it is
+  (double quotes included). Copy it from `mapa.html` when the page has videos
+  (`media-src 'self' blob:`) and from `comida.html` when it has none (`media-src 'self'`).
 - The favicon, then `./assets/shared/css/main.css`, then the page stylesheet at its final
   path `./assets/pages/<page>/<page>.css` (it may not exist yet — it is created later in
   this step, see "Writing the stylesheet").
@@ -254,8 +259,8 @@ class names and markup exactly.
 | `modo-desktop` / `modo-mobile` | `hide-on-mobile` / `hide-on-desktop` — or, better, remove the duplicated markup and let the CSS reflow one copy |
 | colour spans (`#menku`, `span.amarelo`…) | a colour utility class — `.cyan-color` *(shared utility, `#BFEDEF`, colour only)*; any size or spacing goes in a page class next to it |
 | numbered `<p><span>1.</span>…` lines | `<ol><li>` |
-| YouTube `<iframe>` | `<div class='video-wrapper'><video src='./assets/pages/<page>/videos/<english-kebab-name>.mp4' title='…' preload='metadata' controls></video></div>`, with the title in the page's language |
-| `flecha_texto*.png` arrow `<img>` | inside `ol.step-list` plaques: nothing — `main.css` draws the arrow on `li::before`; anywhere else: the inline arrow `<svg>` from `mapa.html` (see the arrow bullet technique in section 7) |
+| YouTube `<iframe>` | `<div class='video-wrapper'><video data-src='./assets/pages/<page>/videos/<english-kebab-name>.mp4' title='…' preload='metadata' controls></video></div>` (`data-src`, never `src`), with the title in the page's language |
+| `flecha_texto*.png` arrow `<img>` | inside `ol.step-list` plaques: nothing — `main.css` draws the arrow on `li::before`; a white arrow before a `p` or `li`: the shared `.arrow-prefix` class; anywhere else: the inline arrow `<svg>` from `mapa.html` (see the arrow bullet technique in section 7) |
 | links (`a.link`, `<a><span>…</span></a>`) | a plain `<a href='./<page>.html'>text</a>` — no inner `<span>`, no class; `main.css` styles every `a` |
 
 Never duplicate a table for desktop and mobile — write it once, split into several
@@ -339,8 +344,14 @@ no behaviour gets no script; say so in the checkpoint.
 ### Check before the checkpoint
 
 ```bash
-# single quotes on every attribute — must return nothing
-grep -nE '=\"' $1
+# single quotes on every attribute (the CSP is the one exception) — must return nothing
+grep -nE '=\"' $1 | grep -v 'Content-Security-Policy'
+
+# the page has a CSP — must print 1
+grep -c 'Content-Security-Policy' $1
+
+# no video with a plain src, no <audio> — must return nothing
+grep -nE '<video[^>]* src=|<audio' $1
 
 # every <img> has an alt — must return nothing
 grep -nE '<img ' $1 | grep -v "alt='"
@@ -406,6 +417,7 @@ Every file that belongs to the page moves into the project structure introduced 
 assets/
   shared/              used by more than one page — css/, js/, img/, fonts/, P2B-Template/
     img/items/         every item image on the site, for all pages and the trade app
+      display/         the larger 150x150 versions on a smoky background (recipes page)
     img/required-items/  required-item icons used by more than one page
     img/portraits/     NPC portraits used by more than one page
     img/conclusion.jpg  the guides' closing picture (+ conclusion-mobile.jpg), shared by all pages
@@ -417,6 +429,7 @@ assets/
       icons/           real icons only (see "Icons" below)
       required-items/  icons of the items a task requires (see "Required items" below)
     videos/            the local videos that replace the old YouTube embeds
+      mse/             <name>-video.mp4 and <name>-audio.mp4, the split files for the old TV
 ```
 
 - **Item images go to `assets/shared/img/items/`** — see "Item images" in `CLAUDE.md`.
@@ -424,7 +437,10 @@ assets/
   there in this step, **even when no other page uses it**: unlike the rule below, an item
   image is always shared. Required items are the exception (next bullet). Old sources: `_imagens/_icones/`,
   `_imagens/_icones/itens_catalogados/` and, for the trade app, `_imagens/app_trocas/itens/`.
-  - If the item is already in `items/`, point at that file instead of moving a second
+  - Icons for the NPC tables and the trade app go in `items/` itself (110×110, flat `#080808`
+    background, no frame drawn in the image: the CSS adds it). The larger pictures on a smoky
+    background go in `items/display/` (150×150).
+  - If the item is already in the matching folder, point at that file instead of moving a second
     copy. If two old copies of the same item differ (size, crop, artwork), ask which one
     to keep.
   - Update every reference to the moved image in the same step — every page, refactored or
@@ -471,7 +487,7 @@ assets/
   around an area (for example `maps/sacrifice-map.jpg` on the food page or
   `maps/playground-area.jpg` on the Shmowders page). Language variants (`-en`) and mobile
   versions (`-mobile`) go with it. Any other map picture stays directly in `img/`, even
-  when its name starts with `mapa-`: full or zoomed town maps (`full-map.png`), maps
+  when its name starts with `mapa-`: full or zoomed town maps (`full-map.jpg`), maps
   with only markers or icons and no label (`children-map.jpg`), and screenshots that
   combine a map crop with game footage (`cache-1.jpg`). Look at each image before moving
   it, and ask when unsure.
@@ -482,18 +498,23 @@ assets/
   photos and map pictures stay in `img/` (or `img/maps/`), however small they are or
   whatever the old folder they came from was called (`_imagens/_icones/`). A page with
   no real icons has no `icons/` folder.
-- **Kebab-case file names.** Underscores become hyphens and the Portuguese name stays
-  (hard rule 1): `mesa_mobile.jpg` → `img/surgical-table-mobile.jpg`,
-  `garrafa_vazia.jpg` → `assets/shared/img/items/garrafa-vazia.jpg`.
+- **English kebab-case file names** (hard rule 1): `mesa_mobile.jpg` →
+  `img/surgical-table-mobile.jpg`, `sucata_metalica.jpg` →
+  `assets/shared/img/items/metal-scrap.jpg`.
+- **Image format.** JPG for opaque pictures, PNG only when the image needs transparency.
+  Compress large images: the page stays hidden until every image has loaded.
 - **Page CSS / JS.** They live at `assets/pages/<page>/<page>.css` and `<page>.js`. Both
   were already created there in step 1; only the CSS `url()` paths and the image paths the
   script builds change here. If the old
   page used a stylesheet or script that other pages still load (`_css/padrao.css`), do not
   move or edit it: the new file holds only what this page needs, and the old one stays as it is.
 - **Videos.** The `.mp4` files replacing YouTube embeds go in `videos/` with English
-  kebab-case names that match the `<video src>` in the HTML. If the user drops the
+  kebab-case names that match the `<video data-src>` in the HTML. If the user drops the
   downloads somewhere else in the repo (for example at the root), match each one to its
   step through the YouTube id in the file name and the old embed URL, then move it there.
+  Each video also needs its two split files in `videos/mse/` for the old TV — see "Videos" in
+  `CLAUDE.md` for the exact format. The tool that makes them is not in the repo: if they are
+  missing, list them in the report and ask the user for them.
 - **Update every reference** to a moved file: `./assets/pages/<page>/…` in the PT page,
   `../assets/pages/<page>/…` in the EN page, and paths relative to the stylesheet
   (`img/…`) inside the page CSS. Update the EN page's image paths in the same step, even
@@ -603,7 +624,7 @@ rule quietly and meeting it again later as a bug.
 - **Decorative `<img>` elements the new HTML dropped** (border strips) →
   recreate them as `::before` / `::after` with `background-image` + `background-size: 100% 100%`.
 - **YouTube `<iframe>` embeds** → gone. The new HTML replaces each one with a local video:
-  `<div class='video-wrapper'><video src='videos/<name>.mp4' title='…' preload='metadata' controls></video></div>`.
+  `<div class='video-wrapper'><video data-src='./assets/pages/<page>/videos/<name>.mp4' title='…' preload='metadata' controls></video></div>`.
   `main.css` already gives `div.video-wrapper` its width, margin, border and shadow and
   makes the `<video>` fill it, so drop every old `iframe` / `.video` rule (fixed sizes,
   aspect-ratio padding hacks) and only add page-specific layout on
@@ -647,6 +668,12 @@ rule quietly and meeting it again later as a bug.
   `assets/shared/P2B-Template/Script.js` uses the same helper the other way round, pairing it with
   `.disable-transition` to change state *without* animating.
 
+- **Image that must cover its cell or box** → follow "Fractional sizes" in `CLAUDE.md`.
+  Repeating the same `calc()` size on the cell and the image leaves a 1–2px strip of
+  background on the TV.
+- **`<audio>`** → the Web Audio API, as in `playSoundEffect` in
+  `assets/pages/trading/trading.js`. The TV cannot play media elements over HTTPS.
+
 ### Transitions and animations
 
 Use a `transition` for anything that moves between two states — fades, reveals, slides,
@@ -675,7 +702,7 @@ pattern in commit `32185b6`:
 
 Check before writing anything new: `.hide`, `.hide-on-desktop`, `.hide-on-mobile`,
 `.padded-container`, `.border-top`, `.border-bottom`, `.margin-bottom`, `.underlined`,
-`.font-bug-fix`, `.cyan-color`, `.disable-transition`, the shared `section` / `article` / `header` / `h1` / `h2` base styles,
+`.font-bug-fix`, `.cyan-color`, `.disable-transition`, `.arrow-prefix`, the shared `section` / `article` / `header` / `h1` / `h2` base styles,
 and the shared content components listed in `CLAUDE.md`.
 
 **Links** are styled globally by the `a {}` rule in `main.css` (green `#00FF00`). Write a
@@ -761,6 +788,7 @@ The EN page must use **the same ids and classes as the PT page** so that one CSS
 one JS file serve both. Rebuild it to mirror the new PT structure exactly, then:
 
 - `lang='en'`, English `<title>` and meta content
+- the same `Content-Security-Policy` `<meta>` as the PT page
 - `../` prefix on every asset, stylesheet, script and image path
 - reuse the existing English copy from the old EN page verbatim — do not retranslate
 - single quotes throughout
@@ -830,6 +858,23 @@ file $1 assets/pages/<page>/<page>.css assets/pages/<page>/<page>.js en/<enpage>
 # every referenced image and video actually exists, and moved files show as renames (R)
 grep -oE "url\('[^']+'\)|src='[^']+'" assets/pages/<page>/<page>.css $1
 
+# both pages have a CSP — must return nothing
+grep -L 'Content-Security-Policy' $1 en/<enpage>.html
+
+# every video uses data-src, no <audio> — must return nothing
+grep -nE '<video[^>]* src=|<audio' $1 en/<enpage>.html
+
+# pages with videos allow blob: — must return nothing
+grep -l '<video' $1 en/<enpage>.html | xargs -r grep -L "media-src 'self' blob:"
+
+# every video has its split files for the TV — must return nothing
+for v in assets/pages/<page>/videos/*.mp4; do
+  [ -e "$v" ] || continue
+  for t in video audio; do
+    f="$(dirname "$v")/mse/$(basename "$v" .mp4)-$t.mp4"; [ -e "$f" ] || echo "missing: $f"
+  done
+done
+
 # no leftover YouTube embeds or arrow-bullet images — must return nothing
 grep -nE '<iframe|flecha_texto' $1 en/<enpage>.html assets/pages/<page>/<page>.css
 
@@ -843,7 +888,7 @@ Run the tag-walking script from the step 1 check again on both pages: no
 Then check it in a browser. `P2B-Template.js` XHRs its markup from
 `window.location.origin + '/assets/shared/P2B-Template'` (with the repo name in between on
 GitHub Pages), so the page **must be served from the repo root** — a `file://` open will not render the shell. Start a small static server on a spare
-port, load the page, and confirm: template shell loads, each interactive control responds,
+port, load the page, wait for `html.page-loaded` (the page is hidden until then), and confirm: template shell loads, each interactive control responds,
 the click animation fires, dynamic titles/text switch language correctly, every video
 loads and plays, and every arrow `<svg>` sits on its text line in the right colour.
 
@@ -877,5 +922,5 @@ Tell the user, concisely:
   you did not put it there without a request
 - any Portuguese classes still sitting in the HTML that your new CSS deliberately does not
   target
-- any leftover `<iframe>`, missing `videos/*.mp4`, or arrow `<svg>` whose fill does not
+- any leftover `<iframe>`, missing `videos/*.mp4` or `videos/mse/*.mp4`, or arrow `<svg>` whose fill does not
   match the old `flecha_texto*.png`
